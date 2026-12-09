@@ -533,3 +533,19 @@ Reset settings to defaults... = Ayarları varsayılana sıfırla...
 Reset settings to defaults = Ayarları varsayılana sıfırla
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = Tüm Taskbar Vitals ayarları varsayılanlara sıfırlansın mı?\n\nDiliniz, pil geçmişiniz ve Windows başlangıç ayarınız korunacaktır.
 Settings have been reset to defaults. = Ayarlar varsayılan değerlere sıfırlandı.
+
+# Headset microphone auto-switch
+Headset microphone = Kulaklık mikrofonu
+Auto-switch microphone with headset = Kulaklık durumuna göre mikrofonu otomatik değiştir
+Switch to the headset mic when connected and to the secondary mic when disconnected = Kulaklık bağlandığında kulaklık mikrofonuna, bağlantısı kesildiğinde ikincil mikrofona geç
+Secondary microphone = İkincil mikrofon
+Not set = Ayarlanmadı
+Used when your headset is turned on and connected = Kulaklık açık ve bağlıyken kullanılır
+Used when your headset is turned off or disconnected = Kulaklık kapalı veya bağlantısı kesikken kullanılır
+Currently disconnected = Şu anda bağlı değil
+Default playback = Varsayılan ses çıkışı
+Default playback device = Varsayılan ses çıkış cihazı
+Switch to default shortcut = Varsayılana geçiş kısayolu
+Select a default playback device first = Önce varsayılan bir ses çıkış cihazı seçin
+Preferred audio output switched to when pressing the shortcut = Kısayola basıldığında geçilecek tercih edilen ses çıkışı
+Global keyboard shortcut to switch audio output to the default playback device = Ses çıkışını varsayılan cihaza geçiren genel klavye kısayolu

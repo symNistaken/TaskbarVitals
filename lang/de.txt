@@ -532,3 +532,19 @@ Reset settings to defaults... = Einstellungen auf Standard zurücksetzen...
 Reset settings to defaults = Einstellungen auf Standard zurücksetzen
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = Alle Taskbar Vitals-Einstellungen auf die Standardwerte zurücksetzen?\n\nSprache, Batterieverlauf und Windows-Autostart-Einstellung bleiben erhalten.
 Settings have been reset to defaults. = Einstellungen wurden auf Standardwerte zurückgesetzt.
+
+# Headset microphone auto-switch
+Headset microphone = Headset-Mikrofon
+Auto-switch microphone with headset = Mikrofon mit dem Headset automatisch wechseln
+Switch to the headset mic when connected and to the secondary mic when disconnected = Bei verbundenem Headset zum Headset-Mikrofon und bei getrenntem zum Zweitmikrofon wechseln
+Secondary microphone = Zweitmikrofon
+Not set = Nicht festgelegt
+Used when your headset is turned on and connected = Wird verwendet, wenn das Headset eingeschaltet und verbunden ist
+Used when your headset is turned off or disconnected = Wird verwendet, wenn das Headset ausgeschaltet oder getrennt ist
+Currently disconnected = Derzeit nicht verbunden
+Default playback = Standardwiedergabe
+Default playback device = Standard-Wiedergabegerät
+Switch to default shortcut = Tastenkürzel für Standardgerät
+Select a default playback device first = Wähle zuerst ein Standard-Wiedergabegerät
+Preferred audio output switched to when pressing the shortcut = Bevorzugte Audioausgabe, zu der das Tastenkürzel wechselt
+Global keyboard shortcut to switch audio output to the default playback device = Globales Tastenkürzel, das die Audioausgabe auf das Standard-Wiedergabegerät umschaltet

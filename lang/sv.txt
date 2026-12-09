@@ -540,3 +540,19 @@ Reset settings to defaults... = Återställ inställningar till standard...
 Reset settings to defaults = Återställ inställningar till standard
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = Återställ alla inställningar i Taskbar Vitals till standardvärdena?\n\nDitt språk, batterihistorik och autostart med Windows behålls.
 Settings have been reset to defaults. = Inställningarna har återställts till standardvärdena.
+
+# Headset microphone auto-switch
+Headset microphone = Headsetmikrofon
+Auto-switch microphone with headset = Byt mikrofon automatiskt med headsetet
+Switch to the headset mic when connected and to the secondary mic when disconnected = Byter till headsetets mikrofon när det är anslutet och till reservmikrofonen när det är frånkopplat
+Secondary microphone = Reservmikrofon
+Not set = Inte angiven
+Used when your headset is turned on and connected = Används när headsetet är på och anslutet
+Used when your headset is turned off or disconnected = Används när headsetet är avstängt eller frånkopplat
+Currently disconnected = Inte ansluten just nu
+Default playback = Standarduppspelning
+Default playback device = Standardenhet för uppspelning
+Switch to default shortcut = Kortkommando till standardenheten
+Select a default playback device first = Välj först en standardenhet för uppspelning
+Preferred audio output switched to when pressing the shortcut = Önskad ljudutgång som kortkommandot byter till
+Global keyboard shortcut to switch audio output to the default playback device = Globalt kortkommando som byter ljudutgången till standardenheten för uppspelning

@@ -541,3 +541,19 @@ Reset settings to defaults... = Restablecer configuración predeterminada...
 Reset settings to defaults = Restablecer configuración predeterminada
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = ¿Restablecer toda la configuración de Taskbar Vitals a los valores predeterminados?\n\nSe conservarán tu idioma, el historial de batería y el inicio con Windows.
 Settings have been reset to defaults. = La configuración se ha restablecido a los valores predeterminados.
+
+# Headset microphone auto-switch
+Headset microphone = Micrófono de los auriculares
+Auto-switch microphone with headset = Cambiar el micrófono automáticamente con los auriculares
+Switch to the headset mic when connected and to the secondary mic when disconnected = Usar el micrófono de los auriculares al conectarlos y el micrófono secundario al desconectarlos
+Secondary microphone = Micrófono secundario
+Not set = Sin configurar
+Used when your headset is turned on and connected = Se usa cuando los auriculares están encendidos y conectados
+Used when your headset is turned off or disconnected = Se usa cuando los auriculares están apagados o desconectados
+Currently disconnected = Desconectado ahora
+Default playback = Reproducción predeterminada
+Default playback device = Dispositivo de reproducción predeterminado
+Switch to default shortcut = Atajo para cambiar al predeterminado
+Select a default playback device first = Elige primero un dispositivo de reproducción predeterminado
+Preferred audio output switched to when pressing the shortcut = Salida de audio preferida a la que se cambia al pulsar el atajo
+Global keyboard shortcut to switch audio output to the default playback device = Atajo de teclado global para cambiar la salida de audio al dispositivo de reproducción predeterminado

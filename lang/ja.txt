@@ -532,3 +532,19 @@ Reset settings to defaults... = 設定を既定値に戻す...
 Reset settings to defaults = 設定を既定値に戻す
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = Taskbar Vitals のすべての設定を既定値にリセットしますか？\n\n言語、バッテリー履歴、Windows 起動時の自動実行設定は保持されます。
 Settings have been reset to defaults. = 設定を既定値にリセットしました。
+
+# Headset microphone auto-switch
+Headset microphone = ヘッドセットのマイク
+Auto-switch microphone with headset = ヘッドセットに合わせてマイクを自動で切り替える
+Switch to the headset mic when connected and to the secondary mic when disconnected = ヘッドセットの接続時はヘッドセットのマイクに、切断時はサブマイクに切り替えます
+Secondary microphone = サブマイク
+Not set = 未設定
+Used when your headset is turned on and connected = ヘッドセットの電源が入り、接続されているときに使用
+Used when your headset is turned off or disconnected = ヘッドセットの電源が切れているか、切断されているときに使用
+Currently disconnected = 現在未接続
+Default playback = 既定の再生
+Default playback device = 既定の再生デバイス
+Switch to default shortcut = 既定に切り替えるショートカット
+Select a default playback device first = 先に既定の再生デバイスを選択してください
+Preferred audio output switched to when pressing the shortcut = ショートカットを押したときに切り替える音声出力
+Global keyboard shortcut to switch audio output to the default playback device = 音声出力を既定の再生デバイスに切り替えるグローバル ショートカット

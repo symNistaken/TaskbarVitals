@@ -533,3 +533,19 @@ Reset settings to defaults... = إعادة تعيين الإعدادات إلى 
 Reset settings to defaults = إعادة تعيين الإعدادات إلى الافتراضية
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = هل تريد إعادة تعيين جميع إعدادات Taskbar Vitals إلى قيمها الافتراضية؟\n\nسيتم الاحتفاظ باللغة وسجل البطارية وإعداد بدء التشغيل مع Windows.
 Settings have been reset to defaults. = تمت إعادة تعيين الإعدادات إلى القيم الافتراضية.
+
+# Headset microphone auto-switch
+Headset microphone = ميكروفون سماعة الرأس
+Auto-switch microphone with headset = تبديل الميكروفون تلقائيًا مع سماعة الرأس
+Switch to the headset mic when connected and to the secondary mic when disconnected = التبديل إلى ميكروفون السماعة عند اتصالها وإلى الميكروفون الثانوي عند فصلها
+Secondary microphone = الميكروفون الثانوي
+Not set = غير محدد
+Used when your headset is turned on and connected = يُستخدم عندما تكون سماعة الرأس قيد التشغيل ومتصلة
+Used when your headset is turned off or disconnected = يُستخدم عندما تكون سماعة الرأس مطفأة أو غير متصلة
+Currently disconnected = غير متصل حاليًا
+Default playback = التشغيل الافتراضي
+Default playback device = جهاز التشغيل الافتراضي
+Switch to default shortcut = اختصار التبديل إلى الافتراضي
+Select a default playback device first = اختر جهاز تشغيل افتراضيًا أولًا
+Preferred audio output switched to when pressing the shortcut = مخرج الصوت المفضل الذي يتم التبديل إليه عند الضغط على الاختصار
+Global keyboard shortcut to switch audio output to the default playback device = اختصار لوحة مفاتيح عام لتبديل مخرج الصوت إلى جهاز التشغيل الافتراضي

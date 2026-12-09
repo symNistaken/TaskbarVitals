@@ -533,3 +533,19 @@ Reset settings to defaults... = אפס הגדרות לברירת המחדל...
 Reset settings to defaults = אפס הגדרות לברירת המחדל
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = לאפס את כל הגדרות Taskbar Vitals לברירת המחדל?\n\nהשפה, היסטוריית הסוללה והגדרת ההפעלה עם Windows יישמרו.
 Settings have been reset to defaults. = ההגדרות אופסו לברירת המחדל.
+
+# Headset microphone auto-switch
+Headset microphone = מיקרופון האוזניות
+Auto-switch microphone with headset = החלפת מיקרופון אוטומטית לפי האוזניות
+Switch to the headset mic when connected and to the secondary mic when disconnected = מעבר למיקרופון האוזניות כשהן מחוברות ולמיקרופון המשני כשהן מנותקות
+Secondary microphone = מיקרופון משני
+Not set = לא הוגדר
+Used when your headset is turned on and connected = בשימוש כשהאוזניות דלוקות ומחוברות
+Used when your headset is turned off or disconnected = בשימוש כשהאוזניות כבויות או מנותקות
+Currently disconnected = מנותק כעת
+Default playback = השמעה ברירת מחדל
+Default playback device = התקן השמעה ברירת מחדל
+Switch to default shortcut = קיצור מעבר לברירת המחדל
+Select a default playback device first = בחר קודם התקן השמעה ברירת מחדל
+Preferred audio output switched to when pressing the shortcut = פלט השמע המועדף שאליו עוברים בלחיצה על הקיצור
+Global keyboard shortcut to switch audio output to the default playback device = קיצור מקלדת גלובלי להעברת פלט השמע להתקן ההשמעה של ברירת המחדל

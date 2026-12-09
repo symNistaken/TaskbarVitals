@@ -542,3 +542,19 @@ Reset settings to defaults... = بازنشانی تنظیمات به پیش‌ف
 Reset settings to defaults = بازنشانی تنظیمات به پیش‌فرض
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = آیا همه تنظیمات Taskbar Vitals به مقادیر پیش‌فرض بازنشانی شوند؟\n\nزبان، تاریخچه باتری و تنظیم اجرای خودکار با ویندوز حفظ خواهد شد.
 Settings have been reset to defaults. = تنظیمات به مقادیر پیش‌فرض بازنشانی شد.
+
+# Headset microphone auto-switch
+Headset microphone = میکروفون هدست
+Auto-switch microphone with headset = تغییر خودکار میکروفون همراه با هدست
+Switch to the headset mic when connected and to the secondary mic when disconnected = هنگام اتصال هدست به میکروفون هدست و هنگام قطع آن به میکروفون دوم تغییر می‌کند
+Secondary microphone = میکروفون دوم
+Not set = تنظیم نشده
+Used when your headset is turned on and connected = وقتی هدست روشن و متصل است استفاده می‌شود
+Used when your headset is turned off or disconnected = وقتی هدست خاموش یا قطع است استفاده می‌شود
+Currently disconnected = اکنون متصل نیست
+Default playback = پخش پیش‌فرض
+Default playback device = دستگاه پخش پیش‌فرض
+Switch to default shortcut = میان‌بر تغییر به پیش‌فرض
+Select a default playback device first = ابتدا یک دستگاه پخش پیش‌فرض انتخاب کنید
+Preferred audio output switched to when pressing the shortcut = خروجی صدای دلخواه که با فشردن میان‌بر به آن تغییر می‌کند
+Global keyboard shortcut to switch audio output to the default playback device = میان‌بر سراسری صفحه‌کلید برای تغییر خروجی صدا به دستگاه پخش پیش‌فرض

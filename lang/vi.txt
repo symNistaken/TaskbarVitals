@@ -545,3 +545,19 @@ Reset settings to defaults... = Khôi phục cài đặt mặc định...
 Reset settings to defaults = Khôi phục cài đặt mặc định
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = Khôi phục toàn bộ cài đặt Taskbar Vitals về mặc định?\n\nNgôn ngữ, lịch sử pin và tùy chọn khởi động cùng Windows sẽ được giữ lại.
 Settings have been reset to defaults. = Cài đặt đã được khôi phục về mặc định.
+
+# Headset microphone auto-switch
+Headset microphone = Micro tai nghe
+Auto-switch microphone with headset = Tự động chuyển micro theo tai nghe
+Switch to the headset mic when connected and to the secondary mic when disconnected = Chuyển sang micro tai nghe khi kết nối và sang micro phụ khi ngắt kết nối
+Secondary microphone = Micro phụ
+Not set = Chưa đặt
+Used when your headset is turned on and connected = Dùng khi tai nghe đang bật và đã kết nối
+Used when your headset is turned off or disconnected = Dùng khi tai nghe tắt hoặc ngắt kết nối
+Currently disconnected = Hiện chưa kết nối
+Default playback = Phát mặc định
+Default playback device = Thiết bị phát mặc định
+Switch to default shortcut = Phím tắt chuyển sang mặc định
+Select a default playback device first = Hãy chọn thiết bị phát mặc định trước
+Preferred audio output switched to when pressing the shortcut = Đầu ra âm thanh ưu tiên khi nhấn phím tắt
+Global keyboard shortcut to switch audio output to the default playback device = Phím tắt toàn cục để chuyển đầu ra âm thanh sang thiết bị phát mặc định

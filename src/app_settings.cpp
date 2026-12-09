@@ -203,6 +203,27 @@ std::wstring LoadWidgetMonitor() {
 void SaveWidgetMonitor(const std::wstring& v) {
     RegSetKeyValueW(HKEY_CURRENT_USER, kSettingsKey, L"WidgetMonitor", REG_SZ, v.c_str(), (DWORD)((v.size() + 1) * sizeof(wchar_t)));
 }
+std::wstring LoadStringSetting(const wchar_t* name, const wchar_t* defaultVal) {
+    wchar_t buf[512] = {};
+    DWORD size = sizeof(buf) - sizeof(wchar_t);
+    if (RegGetValueW(HKEY_CURRENT_USER, kSettingsKey, name, RRF_RT_REG_SZ, nullptr, buf, &size) == ERROR_SUCCESS && buf[0])
+        return buf;
+    return defaultVal ? defaultVal : L"";
+}
+void SaveStringSetting(const wchar_t* name, const std::wstring& v) {
+    if (v.empty()) RegDeleteKeyValueW(HKEY_CURRENT_USER, kSettingsKey, name);
+    else RegSetKeyValueW(HKEY_CURRENT_USER, kSettingsKey, name, REG_SZ, v.c_str(), (DWORD)((v.size() + 1) * sizeof(wchar_t)));
+}
+int LoadIntSetting(const wchar_t* name, int defaultVal) {
+    DWORD v = 0, sz = sizeof(v);
+    if (RegGetValueW(HKEY_CURRENT_USER, kSettingsKey, name, RRF_RT_REG_DWORD, nullptr, &v, &sz) == ERROR_SUCCESS)
+        return static_cast<int>(v);
+    return defaultVal;
+}
+void SaveIntSetting(const wchar_t* name, int v) {
+    DWORD dv = static_cast<DWORD>(v);
+    RegSetKeyValueW(HKEY_CURRENT_USER, kSettingsKey, name, REG_DWORD, &dv, sizeof(dv));
+}
 
 bool LoadStacked() { return LoadBoolSetting(L"StackedLayout", false); }
 void SaveStacked(bool on) { SaveBoolSetting(L"StackedLayout", on); }
@@ -445,6 +466,7 @@ settings_port::SettingsSnapshot BuildCurrentSettingsSnapshot() {
     s.autoCheckUpdates = updates::AutomaticSetting();
     s.pollLessFullscreen = g_pollLessFullscreen.load();
     s.localApiPipe = g_localApiPipe;
+    s.autoMicSwitch = g_autoMicSwitch.load();
 
     s.taskbarOffset = LoadTaskbarOffset();
     s.verticalPlace = static_cast<int>(g_verticalPlace);
@@ -459,9 +481,16 @@ settings_port::SettingsSnapshot BuildCurrentSettingsSnapshot() {
     s.quietHours = static_cast<int>(g_quietHours);
     s.eveningReminderHour = g_eveningReminderHour;
     s.uiTheme = static_cast<int>(g_uiTheme);
+    s.playbackHotkey = g_playbackHotkey;
     s.systemOrder = g_systemOrder;
 
     s.widgetMonitor = g_widgetMonitor;
+    s.headsetMicId = g_headsetMicId;
+    s.headsetMicName = g_headsetMicName;
+    s.secondaryMicId = g_secondaryMicId;
+    s.secondaryMicName = g_secondaryMicName;
+    s.defaultPlaybackId = g_defaultPlaybackId;
+    s.defaultPlaybackName = g_defaultPlaybackName;
     s.language = i18n::Choice();
     s.ignoreDevices = ignore_devices::FormatList(ignore_devices::Parse(LoadIgnoreDevicesRaw()));
     s.hiddenDevices = g_hidden;
@@ -497,6 +526,7 @@ void ApplyImportedSettings(const settings_port::ParsedSettings& parsed) {
     if (has.autoCheckUpdates) updates::SetAutomaticSetting(v.autoCheckUpdates);
     if (has.pollLessFullscreen) SetPollLessFullscreen(v.pollLessFullscreen);
     if (has.localApiPipe) SetLocalApiPipe(v.localApiPipe);
+    if (has.autoMicSwitch) { g_autoMicSwitch.store(v.autoMicSwitch); SaveBoolSetting(L"AutoMicSwitch", v.autoMicSwitch); }
 
     if (has.taskbarOffset) SaveTaskbarOffset(v.taskbarOffset);
     if (has.verticalPlace) {
@@ -537,11 +567,21 @@ void ApplyImportedSettings(const settings_port::ParsedSettings& parsed) {
     if (has.quietHours) SetQuietHours(quiet_hours::ClampMode(v.quietHours));
     if (has.eveningReminderHour) SetEveningReminderHour(v.eveningReminderHour);
     if (has.uiTheme) SetUiTheme(fluent::ClampThemePreset(v.uiTheme));
+    if (has.playbackHotkey) {
+        g_playbackHotkey = (v.playbackHotkey >= 0 && v.playbackHotkey < kPlaybackHotkeyCount) ? v.playbackHotkey : 0;
+        SaveIntSetting(L"PlaybackHotkey", g_playbackHotkey);
+    }
     if (has.systemOrder) {
         g_systemOrder = v.systemOrder;
         SaveSystemOrder();
     }
     if (has.widgetMonitor) SetWidgetMonitor(v.widgetMonitor);
+    if (has.headsetMicId) { g_headsetMicId = v.headsetMicId; SaveStringSetting(L"HeadsetMicId", g_headsetMicId); }
+    if (has.headsetMicName) { g_headsetMicName = v.headsetMicName; SaveStringSetting(L"HeadsetMicName", g_headsetMicName); }
+    if (has.secondaryMicId) { g_secondaryMicId = v.secondaryMicId; SaveStringSetting(L"SecondaryMicId", g_secondaryMicId); }
+    if (has.secondaryMicName) { g_secondaryMicName = v.secondaryMicName; SaveStringSetting(L"SecondaryMicName", g_secondaryMicName); }
+    if (has.defaultPlaybackId) { g_defaultPlaybackId = v.defaultPlaybackId; SaveStringSetting(L"DefaultPlaybackId", g_defaultPlaybackId); }
+    if (has.defaultPlaybackName) { g_defaultPlaybackName = v.defaultPlaybackName; SaveStringSetting(L"DefaultPlaybackName", g_defaultPlaybackName); }
     if (has.language) i18n::SetChoice(v.language);
     if (has.ignoreDevices) {
         SaveIgnoreDevicesRaw(v.ignoreDevices);
@@ -589,6 +629,8 @@ void ApplyImportedSettings(const settings_port::ParsedSettings& parsed) {
 
     ApplyStripOptions();
     Reconcile();
+    SyncAutoMicSwitch(true);
+    SyncPlaybackHotkey();
     TickSystemReadings(true);
     RedrawAll();
     UpdateWidget();
@@ -623,6 +665,7 @@ void ResetSettingsToDefaults() {
         parsed.has.autoCheckUpdates = true;
         parsed.has.pollLessFullscreen = true;
         parsed.has.localApiPipe = true;
+        parsed.has.autoMicSwitch = true;
         parsed.has.taskbarOffset = true;
         parsed.has.verticalPlace = true;
         parsed.has.pollIntervalSeconds = true;
@@ -636,8 +679,15 @@ void ResetSettingsToDefaults() {
         parsed.has.quietHours = true;
         parsed.has.eveningReminderHour = true;
         parsed.has.uiTheme = true;
+        parsed.has.playbackHotkey = true;
         parsed.has.systemOrder = true;
         parsed.has.widgetMonitor = true;
+        parsed.has.headsetMicId = true;
+        parsed.has.headsetMicName = true;
+        parsed.has.secondaryMicId = true;
+        parsed.has.secondaryMicName = true;
+        parsed.has.defaultPlaybackId = true;
+        parsed.has.defaultPlaybackName = true;
         // Intentionally preserve current UI language (parsed.has.language = false).
         parsed.has.language = false;
         parsed.has.ignoreDevices = true;

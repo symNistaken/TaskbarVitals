@@ -545,3 +545,19 @@ Reset settings to defaults... = 설정을 기본값으로 재설정...
 Reset settings to defaults = 설정을 기본값으로 재설정
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = 모든 Taskbar Vitals 설정을 기본값으로 재설정할까요?\n\n언어, 배터리 기록 및 Windows 시작 시 실행 설정은 유지됩니다.
 Settings have been reset to defaults. = 설정이 기본값으로 재설정되었습니다.
+
+# Headset microphone auto-switch
+Headset microphone = 헤드셋 마이크
+Auto-switch microphone with headset = 헤드셋에 따라 마이크 자동 전환
+Switch to the headset mic when connected and to the secondary mic when disconnected = 헤드셋이 연결되면 헤드셋 마이크로, 연결이 끊기면 보조 마이크로 전환합니다
+Secondary microphone = 보조 마이크
+Not set = 설정 안 됨
+Used when your headset is turned on and connected = 헤드셋이 켜져 있고 연결되어 있을 때 사용
+Used when your headset is turned off or disconnected = 헤드셋이 꺼져 있거나 연결이 끊겼을 때 사용
+Currently disconnected = 현재 연결 안 됨
+Default playback = 기본 재생
+Default playback device = 기본 재생 장치
+Switch to default shortcut = 기본 장치로 전환 단축키
+Select a default playback device first = 먼저 기본 재생 장치를 선택하세요
+Preferred audio output switched to when pressing the shortcut = 단축키를 누르면 전환되는 선호 오디오 출력
+Global keyboard shortcut to switch audio output to the default playback device = 오디오 출력을 기본 재생 장치로 전환하는 전역 단축키

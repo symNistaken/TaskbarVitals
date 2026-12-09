@@ -532,3 +532,19 @@ Reset settings to defaults... = Сбросить настройки по умо�
 Reset settings to defaults = Сбросить настройки по умолчанию
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = Сбросить все настройки Taskbar Vitals к значениям по умолчанию?\n\nЯзык, история батарей и автозапуск Windows будут сохранены.
 Settings have been reset to defaults. = Настройки сброшены к значениям по умолчанию.
+
+# Headset microphone auto-switch
+Headset microphone = Микрофон гарнитуры
+Auto-switch microphone with headset = Автоматически переключать микрофон вместе с гарнитурой
+Switch to the headset mic when connected and to the secondary mic when disconnected = Переключаться на микрофон гарнитуры при подключении и на дополнительный микрофон при отключении
+Secondary microphone = Дополнительный микрофон
+Not set = Не задано
+Used when your headset is turned on and connected = Используется, когда гарнитура включена и подключена
+Used when your headset is turned off or disconnected = Используется, когда гарнитура выключена или отключена
+Currently disconnected = Сейчас не подключено
+Default playback = Воспроизведение по умолчанию
+Default playback device = Устройство воспроизведения по умолчанию
+Switch to default shortcut = Сочетание клавиш для переключения
+Select a default playback device first = Сначала выберите устройство воспроизведения по умолчанию
+Preferred audio output switched to when pressing the shortcut = Предпочитаемый аудиовыход, на который переключает сочетание клавиш
+Global keyboard shortcut to switch audio output to the default playback device = Глобальное сочетание клавиш для переключения звука на устройство воспроизведения по умолчанию

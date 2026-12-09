@@ -541,3 +541,19 @@ Reset settings to defaults... = 重置为默认设置...
 Reset settings to defaults = 重置为默认设置
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = 要将所有 Taskbar Vitals 设置重置为默认值吗？\n\n您的语言、电池历史记录和 Windows 开机自启设置将被保留。
 Settings have been reset to defaults. = 设置已重置为默认值。
+
+# Headset microphone auto-switch
+Headset microphone = 耳机麦克风
+Auto-switch microphone with headset = 随耳机自动切换麦克风
+Switch to the headset mic when connected and to the secondary mic when disconnected = 耳机连接时切换到耳机麦克风，断开时切换到备用麦克风
+Secondary microphone = 备用麦克风
+Not set = 未设置
+Used when your headset is turned on and connected = 耳机开启并连接时使用
+Used when your headset is turned off or disconnected = 耳机关闭或断开时使用
+Currently disconnected = 当前未连接
+Default playback = 默认播放
+Default playback device = 默认播放设备
+Switch to default shortcut = 切换到默认设备的快捷键
+Select a default playback device first = 请先选择默认播放设备
+Preferred audio output switched to when pressing the shortcut = 按下快捷键时切换到的首选音频输出
+Global keyboard shortcut to switch audio output to the default playback device = 将音频输出切换到默认播放设备的全局快捷键

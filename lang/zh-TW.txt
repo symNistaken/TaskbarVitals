@@ -541,3 +541,19 @@ Reset settings to defaults... = 重設為預設值...
 Reset settings to defaults = 重設為預設值
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = 要將所有 Taskbar Vitals 設定重設為預設值嗎？\n\n您的語言、電池歷史紀錄與 Windows 開機啟動設定將會保留。
 Settings have been reset to defaults. = 設定已重設為預設值。
+
+# Headset microphone auto-switch
+Headset microphone = 耳機麥克風
+Auto-switch microphone with headset = 隨耳機自動切換麥克風
+Switch to the headset mic when connected and to the secondary mic when disconnected = 耳機連線時切換到耳機麥克風，中斷時切換到備用麥克風
+Secondary microphone = 備用麥克風
+Not set = 未設定
+Used when your headset is turned on and connected = 耳機開啟並連線時使用
+Used when your headset is turned off or disconnected = 耳機關閉或中斷連線時使用
+Currently disconnected = 目前未連線
+Default playback = 預設播放
+Default playback device = 預設播放裝置
+Switch to default shortcut = 切換到預設裝置的快速鍵
+Select a default playback device first = 請先選擇預設播放裝置
+Preferred audio output switched to when pressing the shortcut = 按下快速鍵時切換到的偏好音訊輸出
+Global keyboard shortcut to switch audio output to the default playback device = 將音訊輸出切換到預設播放裝置的全域快速鍵

@@ -541,3 +541,19 @@ Reset settings to defaults... = รีเซ็ตการตั้งค่า
 Reset settings to defaults = รีเซ็ตการตั้งค่าเป็นค่าเริ่มต้น
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = ต้องการรีเซ็ตการตั้งค่า Taskbar Vitals ทั้งหมดเป็นค่าเริ่มต้นหรือไม่?\n\nภาษา ประวัติแบตเตอรี่ และการเปิดอัตโนมัติพร้อม Windows จะยังคงอยู่
 Settings have been reset to defaults. = รีเซ็ตการตั้งค่าเป็นค่าเริ่มต้นเรียบร้อยแล้ว
+
+# Headset microphone auto-switch
+Headset microphone = ไมโครโฟนของหูฟัง
+Auto-switch microphone with headset = สลับไมโครโฟนอัตโนมัติตามหูฟัง
+Switch to the headset mic when connected and to the secondary mic when disconnected = ใช้ไมค์ของหูฟังเมื่อเชื่อมต่อ และใช้ไมค์สำรองเมื่อตัดการเชื่อมต่อ
+Secondary microphone = ไมโครโฟนสำรอง
+Not set = ยังไม่ได้ตั้งค่า
+Used when your headset is turned on and connected = ใช้เมื่อหูฟังเปิดอยู่และเชื่อมต่อแล้ว
+Used when your headset is turned off or disconnected = ใช้เมื่อหูฟังปิดอยู่หรือไม่ได้เชื่อมต่อ
+Currently disconnected = ไม่ได้เชื่อมต่อในขณะนี้
+Default playback = การเล่นเริ่มต้น
+Default playback device = อุปกรณ์เล่นเสียงเริ่มต้น
+Switch to default shortcut = ทางลัดสลับไปยังค่าเริ่มต้น
+Select a default playback device first = เลือกอุปกรณ์เล่นเสียงเริ่มต้นก่อน
+Preferred audio output switched to when pressing the shortcut = เอาต์พุตเสียงที่ต้องการซึ่งจะสลับไปเมื่อกดทางลัด
+Global keyboard shortcut to switch audio output to the default playback device = ทางลัดแป้นพิมพ์ทั่วระบบสำหรับสลับเอาต์พุตเสียงไปยังอุปกรณ์เล่นเสียงเริ่มต้น

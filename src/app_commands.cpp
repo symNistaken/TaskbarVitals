@@ -60,6 +60,7 @@
 #include "diskmon.h"
 #include "gpumon.h"
 #include "laptopbat.h"
+#include "mic_switch.h"
 #include "netmon.h"
 #include "sysmon.h"
 #include "system_order.h"
@@ -448,6 +449,54 @@ void SetQuietHours(quiet_hours::Mode mode) {
     SaveQuietHours(mode);
 }
 
+void SetAutoMicSwitch(bool on) {
+    g_autoMicSwitch.store(on);
+    SaveBoolSetting(L"AutoMicSwitch", on);
+    SyncAutoMicSwitch(true);
+}
+
+void SetHeadsetMic(const std::wstring& id, const std::wstring& name) {
+    g_headsetMicId = id;
+    g_headsetMicName = name;
+    SaveStringSetting(L"HeadsetMicId", id);
+    SaveStringSetting(L"HeadsetMicName", name);
+    SyncAutoMicSwitch(true);
+}
+
+void SetSecondaryMic(const std::wstring& id, const std::wstring& name) {
+    g_secondaryMicId = id;
+    g_secondaryMicName = name;
+    SaveStringSetting(L"SecondaryMicId", id);
+    SaveStringSetting(L"SecondaryMicName", name);
+    SyncAutoMicSwitch(true);
+}
+
+void SetDefaultPlayback(const std::wstring& id, const std::wstring& name) {
+    g_defaultPlaybackId = id;
+    g_defaultPlaybackName = name;
+    SaveStringSetting(L"DefaultPlaybackId", id);
+    SaveStringSetting(L"DefaultPlaybackName", name);
+    SyncPlaybackHotkey();
+}
+
+void SetPlaybackHotkey(int idx) {
+    g_playbackHotkey = (idx >= 0 && idx < kPlaybackHotkeyCount) ? idx : 0;
+    SaveIntSetting(L"PlaybackHotkey", g_playbackHotkey);
+    SyncPlaybackHotkey();
+}
+
+std::wstring PlaybackHotkeyLabel(int idx) {
+    switch (idx) {
+        case 1: return L"Ctrl + Alt + H";
+        case 2: return L"Ctrl + Alt + P";
+        case 3: return L"Ctrl + Alt + F9";
+        case 4: return L"Ctrl + Shift + H";
+        case 5: return L"Ctrl + Shift + F9";
+        case 0:
+        default: return T(L"Off");
+    }
+}
+
 int ActiveTaskbarPreset() {
     if (g_wantWidget && !g_twoRows && !g_stacked && !g_ringStyle && !g_showPercentSign &&
         !g_brandColors && !g_systemColors && !AnyReading()) {
@@ -677,6 +726,8 @@ struct MenuModel {
     std::vector<i18n::Language> languages;
     std::vector<widget::MonitorOption> monitors;
     std::vector<ignore_devices::VidPid> ignored;
+    std::vector<mic_switch::CaptureDevice> mics;
+    std::vector<mic_switch::CaptureDevice> playbacks;
 };
 
 std::wstring FormatDurationLabel(DWORD seconds) {
@@ -841,6 +892,10 @@ void RunCommand(UINT cmd, const MenuModel& model) {
             g_cleanRamHeavy = !g_cleanRamHeavy;
             SaveBoolSetting(L"CleanRamHeavy", g_cleanRamHeavy);
             break;
+        case ID_AUTO_MIC_SWITCH: SetAutoMicSwitch(!g_autoMicSwitch.load()); break;
+        case ID_HEADSET_MIC_CLEAR: SetHeadsetMic(L"", L""); break;
+        case ID_SECONDARY_MIC_CLEAR: SetSecondaryMic(L"", L""); break;
+        case ID_DEFAULT_PLAYBACK_CLEAR: SetDefaultPlayback(L"", L""); break;
         case ID_MODE_WIDGET:
         case ID_MODE_MYFINDER:
             if (g_myFinder != (cmd == ID_MODE_MYFINDER)) {
@@ -912,7 +967,7 @@ void RunCommand(UINT cmd, const MenuModel& model) {
                 cmd, ARRAYSIZE(POSITION_OFFSETS), alerts::kChargeLimitCount, evening_reminder::kHourCount,
                 ARRAYSIZE(kOsdMenuModes), ARRAYSIZE(TEMP_PRESETS), ARRAYSIZE(sysmon::kTempAlertOptions),
                 ARRAYSIZE(POLL_SECONDS), ARRAYSIZE(SYS_POLL_SECONDS), languages.size(), monitors.size(),
-                model.ignored.size());
+                model.ignored.size(), model.mics.size(), model.playbacks.size(), kPlaybackHotkeyCount);
             switch (indexed.kind) {
                 case command_routing::IndexedRangeKind::TaskbarOffsetPreset:
                     SetTaskbarOffset(POSITION_OFFSETS[indexed.index]);
@@ -960,6 +1015,24 @@ void RunCommand(UINT cmd, const MenuModel& model) {
                     UnignoreDevice(vp.vid, vp.pid);
                     break;
                 }
+                case command_routing::IndexedRangeKind::HeadsetMic: {
+                    const auto& m = model.mics[indexed.index];
+                    SetHeadsetMic(m.id, m.name);
+                    break;
+                }
+                case command_routing::IndexedRangeKind::SecondaryMic: {
+                    const auto& m = model.mics[indexed.index];
+                    SetSecondaryMic(m.id, m.name);
+                    break;
+                }
+                case command_routing::IndexedRangeKind::DefaultPlayback: {
+                    const auto& p = model.playbacks[indexed.index];
+                    SetDefaultPlayback(p.id, p.name);
+                    break;
+                }
+                case command_routing::IndexedRangeKind::PlaybackHotkey:
+                    SetPlaybackHotkey(static_cast<int>(indexed.index));
+                    break;
                 case command_routing::IndexedRangeKind::None:
                 default:
                     break;
@@ -1049,6 +1122,10 @@ void PanelBuild(panel::Model& out) {
     if (g_panelModel.languages.size() > 64) g_panelModel.languages.resize(64);
     g_panelModel.monitors = widget::OtherMonitors();
     if (g_panelModel.monitors.size() > 31) g_panelModel.monitors.resize(31);
+    g_panelModel.mics = mic_switch::ListCaptureDevices();
+    if (g_panelModel.mics.size() > 32) g_panelModel.mics.resize(32);
+    g_panelModel.playbacks = mic_switch::ListPlaybackDevices();
+    if (g_panelModel.playbacks.size() > 32) g_panelModel.playbacks.resize(32);
 
     auto addHeader = [](std::vector<panel::Row>& list, const std::wstring& title, int group = 0) {
         panel::Row r;
@@ -1418,6 +1495,27 @@ void PanelBuild(panel::Model& out) {
     addChoice(gen, ID_POPUP_LANG, T(L"Language"), CurrentLanguageLabel(g_panelModel.languages), false, true);
     addToggle(gen, ID_AUTOSTART, T(L"Start with Windows"), AutostartEnabled());
 
+    addHeader(gen, T(L"Headset microphone"));
+    addToggle(gen, ID_AUTO_MIC_SWITCH, T(L"Auto-switch microphone with headset"), g_autoMicSwitch.load(), false, false, true, 0,
+              T(L"Switch to the headset mic when connected and to the secondary mic when disconnected"));
+    const std::wstring headsetMicLabel = g_headsetMicId.empty()
+        ? std::wstring(T(L"Not set"))
+        : mic_switch::DisplayNameForId(g_panelModel.mics, g_headsetMicId, g_headsetMicName);
+    const std::wstring secondaryMicLabel = g_secondaryMicId.empty()
+        ? std::wstring(T(L"Not set"))
+        : mic_switch::DisplayNameForId(g_panelModel.mics, g_secondaryMicId, g_secondaryMicName);
+    addChoice(gen, ID_POPUP_HEADSET_MIC, T(L"Headset microphone"), headsetMicLabel, !g_autoMicSwitch.load());
+    addChoice(gen, ID_POPUP_SECONDARY_MIC, T(L"Secondary microphone"), secondaryMicLabel, !g_autoMicSwitch.load());
+
+    addHeader(gen, T(L"Default playback"));
+    const std::wstring defaultPlaybackLabel = g_defaultPlaybackId.empty()
+        ? std::wstring(T(L"Not set"))
+        : mic_switch::DisplayNameForId(g_panelModel.playbacks, g_defaultPlaybackId, g_defaultPlaybackName);
+    addChoice(gen, ID_POPUP_DEFAULT_PLAYBACK, T(L"Default playback device"), defaultPlaybackLabel, false, true);
+    addChoice(gen, ID_POPUP_PLAYBACK_HOTKEY, T(L"Switch to default shortcut"), PlaybackHotkeyLabel(g_playbackHotkey),
+              g_defaultPlaybackId.empty(), false, 0,
+              g_defaultPlaybackId.empty() ? T(L"Select a default playback device first") : L"");
+
     addHeader(gen, T(L"Advanced & Backup"));
     addToggle(gen, ID_LOCAL_API_PIPE, T(L"Local JSON pipe (\\\\.\\pipe\\TaskbarVitals)"), g_localApiPipe, false, false, true);
     addAction(gen, ID_EXPORT_SETTINGS, T(L"Export settings..."));
@@ -1786,6 +1884,71 @@ bool PanelBuildSubpage(UINT popupId, panel::SubpageModel& out) {
                    g_quietHours == quiet_hours::Mode::Night00To08);
             addOpt(panel::OptionKind::Radio, T(L"During full-screen apps"), ID_QUIET_HOURS_FULLSCREEN,
                    g_quietHours == quiet_hours::Mode::FullscreenOnly);
+            return true;
+
+        case ID_POPUP_HEADSET_MIC:
+        case ID_POPUP_SECONDARY_MIC: {
+            const bool isHeadset = (popupId == ID_POPUP_HEADSET_MIC);
+            out.title = isHeadset ? T(L"Headset microphone") : T(L"Secondary microphone");
+            out.subtitle = isHeadset
+                ? T(L"Used when your headset is turned on and connected")
+                : T(L"Used when your headset is turned off or disconnected");
+            g_panelModel.mics = mic_switch::ListCaptureDevices();
+            if (g_panelModel.mics.size() > 32) g_panelModel.mics.resize(32);
+            const std::wstring& curId = isHeadset ? g_headsetMicId : g_secondaryMicId;
+            const std::wstring& curName = isHeadset ? g_headsetMicName : g_secondaryMicName;
+            const UINT clearId = isHeadset ? ID_HEADSET_MIC_CLEAR : ID_SECONDARY_MIC_CLEAR;
+            const UINT baseId = isHeadset ? ID_HEADSET_MIC_FIRST : ID_SECONDARY_MIC_FIRST;
+            addOpt(panel::OptionKind::Radio, T(L"Not set"), clearId, curId.empty());
+            if (!g_panelModel.mics.empty()) addOpt(panel::OptionKind::Separator, L"", 0);
+            bool found = curId.empty();
+            for (UINT i = 0; i < g_panelModel.mics.size(); ++i) {
+                const auto& m = g_panelModel.mics[i];
+                const bool sel = (m.id == curId);
+                if (sel) found = true;
+                addOpt(panel::OptionKind::Radio, m.name, baseId + i, sel, false, false,
+                       m.active ? L"" : T(L"Currently disconnected"));
+            }
+            if (!found) {
+                addOpt(panel::OptionKind::Radio,
+                       curName.empty() ? curId : curName,
+                       0, true, true, false, T(L"Currently disconnected"));
+            }
+            return true;
+        }
+
+        case ID_POPUP_DEFAULT_PLAYBACK: {
+            out.title = T(L"Default playback device");
+            out.subtitle = T(L"Preferred audio output switched to when pressing the shortcut");
+            g_panelModel.playbacks = mic_switch::ListPlaybackDevices();
+            if (g_panelModel.playbacks.size() > 32) g_panelModel.playbacks.resize(32);
+            addOpt(panel::OptionKind::Radio, T(L"Not set"), ID_DEFAULT_PLAYBACK_CLEAR, g_defaultPlaybackId.empty());
+            if (!g_panelModel.playbacks.empty()) addOpt(panel::OptionKind::Separator, L"", 0);
+            bool found = g_defaultPlaybackId.empty();
+            for (UINT i = 0; i < g_panelModel.playbacks.size(); ++i) {
+                const auto& p = g_panelModel.playbacks[i];
+                const bool sel = (p.id == g_defaultPlaybackId);
+                if (sel) found = true;
+                addOpt(panel::OptionKind::Radio, p.name, ID_DEFAULT_PLAYBACK_FIRST + i, sel, false, false,
+                       p.active ? L"" : T(L"Currently disconnected"));
+            }
+            if (!found) {
+                addOpt(panel::OptionKind::Radio,
+                       g_defaultPlaybackName.empty() ? g_defaultPlaybackId : g_defaultPlaybackName,
+                       0, true, true, false, T(L"Currently disconnected"));
+            }
+            return true;
+        }
+
+        case ID_POPUP_PLAYBACK_HOTKEY:
+            out.title = T(L"Switch to default shortcut");
+            out.subtitle = T(L"Global keyboard shortcut to switch audio output to the default playback device");
+            addOpt(panel::OptionKind::Radio, T(L"Off"), ID_PLAYBACK_HOTKEY_FIRST, g_playbackHotkey == 0);
+            addOpt(panel::OptionKind::Separator, L"", 0);
+            for (int i = 1; i < kPlaybackHotkeyCount; ++i) {
+                addOpt(panel::OptionKind::Radio, PlaybackHotkeyLabel(i), ID_PLAYBACK_HOTKEY_FIRST + i,
+                       g_playbackHotkey == i);
+            }
             return true;
 
         default:

@@ -541,3 +541,19 @@ Reset settings to defaults... = Beállítások visszaállítása alapértelmezet
 Reset settings to defaults = Beállítások visszaállítása alapértelmezettre
 Reset all Taskbar Vitals settings to their defaults?\n\nYour language, battery history, and Windows startup setting will be kept. = Visszaállítja a Taskbar Vitals összes beállítását az alapértelmezettre?\n\nA nyelv, az akkumulátor-előzmények és a Windows indítási beállítás megmarad.
 Settings have been reset to defaults. = A beállítások visszaálltak az alapértelmezett értékekre.
+
+# Headset microphone auto-switch
+Headset microphone = Headset mikrofon
+Auto-switch microphone with headset = Mikrofon automatikus váltása a headsettel
+Switch to the headset mic when connected and to the secondary mic when disconnected = Csatlakoztatáskor a headset mikrofonjára, leválasztáskor a másodlagos mikrofonra vált
+Secondary microphone = Másodlagos mikrofon
+Not set = Nincs beállítva
+Used when your headset is turned on and connected = Akkor használt, ha a headset be van kapcsolva és csatlakozik
+Used when your headset is turned off or disconnected = Akkor használt, ha a headset ki van kapcsolva vagy nincs csatlakoztatva
+Currently disconnected = Jelenleg nincs csatlakoztatva
+Default playback = Alapértelmezett lejátszás
+Default playback device = Alapértelmezett lejátszóeszköz
+Switch to default shortcut = Billentyűparancs az alapértelmezetthez
+Select a default playback device first = Előbb válassz alapértelmezett lejátszóeszközt
+Preferred audio output switched to when pressing the shortcut = Az előnyben részesített hangkimenet, amelyre a billentyűparancs vált
+Global keyboard shortcut to switch audio output to the default playback device = Globális billentyűparancs, amely a hangkimenetet az alapértelmezett lejátszóeszközre váltja

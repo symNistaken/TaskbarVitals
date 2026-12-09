@@ -108,7 +108,10 @@ void TestIndexedCommands() {
                                     /*sysPollCount*/ 4,
                                     /*langCount*/ 20,
                                     /*monitorCount*/ 3,
-                                    /*ignoredCount*/ 5);
+                                    /*ignoredCount*/ 5,
+                                    /*micCount*/ 4,
+                                    /*playbackCount*/ 4,
+                                    /*playbackHotkeyCount*/ 6);
     };
 
     assert(dec(ID_POSITION_FIRST).kind == IndexedRangeKind::TaskbarOffsetPreset && dec(ID_POSITION_FIRST).index == 0);
@@ -153,6 +156,18 @@ void TestIndexedCommands() {
 
     assert(dec(ID_UNIGNORE_FIRST).kind == IndexedRangeKind::Unignore && dec(ID_UNIGNORE_FIRST + 4u).index == 4);
     assert(dec(ID_UNIGNORE_FIRST + 5u).kind == IndexedRangeKind::None);
+
+    assert(dec(ID_HEADSET_MIC_FIRST).kind == IndexedRangeKind::HeadsetMic && dec(ID_HEADSET_MIC_FIRST + 3u).index == 3);
+    assert(dec(ID_HEADSET_MIC_FIRST + 4u).kind == IndexedRangeKind::None);
+
+    assert(dec(ID_SECONDARY_MIC_FIRST).kind == IndexedRangeKind::SecondaryMic && dec(ID_SECONDARY_MIC_FIRST + 3u).index == 3);
+    assert(dec(ID_SECONDARY_MIC_FIRST + 4u).kind == IndexedRangeKind::None);
+
+    assert(dec(ID_DEFAULT_PLAYBACK_FIRST).kind == IndexedRangeKind::DefaultPlayback && dec(ID_DEFAULT_PLAYBACK_FIRST + 3u).index == 3);
+    assert(dec(ID_DEFAULT_PLAYBACK_FIRST + 4u).kind == IndexedRangeKind::None);
+
+    assert(dec(ID_PLAYBACK_HOTKEY_FIRST).kind == IndexedRangeKind::PlaybackHotkey && dec(ID_PLAYBACK_HOTKEY_FIRST + 5u).index == 5);
+    assert(dec(ID_PLAYBACK_HOTKEY_FIRST + 6u).kind == IndexedRangeKind::None);
 
     assert(dec(ID_REFRESH).kind == IndexedRangeKind::None);
 }
