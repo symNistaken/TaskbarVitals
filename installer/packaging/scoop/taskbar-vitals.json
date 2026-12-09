@@ -6,7 +6,7 @@
     "architecture":  {
                          "64bit":  {
                                        "url":  "https://github.com/symNistaken/TaskbarVitals/releases/download/v2.3.0/TaskbarVitals-2.3.0-portable.zip",
-                                       "hash":  "c7ed81431f42e4e1e43f7314454ca57f243b20d5cfd346bce2c5e0e5b2cba3a6"
+                                       "hash":  "fb4172b942b041bed18a1da7f575b1c4fd56c77a77465c80ad5121b9710e6ee6"
                                    }
                      },
     "bin":  "TaskbarVitals.exe",
