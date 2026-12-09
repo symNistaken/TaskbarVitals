@@ -553,21 +553,32 @@ Used when your headset is turned off or disconnected = 耳机关闭或断开时�
 Currently disconnected = 当前未连接
 Default playback = 默认播放
 Default playback device = 默认播放设备
-Switch to default shortcut = 切换到默认设备的快捷键
 Select a default playback device first = 请先选择默认播放设备
 Preferred audio output switched to when pressing the shortcut = 按下快捷键时切换到的首选音频输出
-Global keyboard shortcut to switch audio output to the default playback device = 将音频输出切换到默认播放设备的全局快捷键
+Global keyboard shortcut that switches the audio output = 切换音频输出的全局快捷键
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = 保持音箱唤醒
 Plays an inaudible sound so the speaker does not beep while idle = 播放听不见的声音，防止音箱空闲时发出提示音
 
 # Second playback device and custom shortcut
-Second playback device = 第二个播放设备
-The shortcut switches between this device and the default playback device = 快捷键在此设备和默认播放设备之间切换
-Switches between the two playback devices = 在两个播放设备之间切换
+Other playback devices = 其他播放设备
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = 快捷键从默认播放设备开始，依次切换到此处开启的设备，并跳过未连接的设备
+Each press moves to the next connected device = 每按一次切换到下一个已连接的设备
 Set shortcut... = 设置快捷键...
 Playback shortcut = 播放快捷键
 Press the keys you want to use: = 按下要使用的按键：
 Use Ctrl or Alt with a key, or a function key. = 请将 Ctrl 或 Alt 与一个键组合使用，或使用功能键。
 This shortcut is already used by another program. Choose another one. = 此快捷键已被其他程序占用。请选择其他快捷键。
+
+# Switching between several devices
+Microphones to switch between = 要切换的麦克风
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = 快捷键依次切换此处开启的麦克风，并跳过未连接的麦克风
+Microphone shortcut = 麦克风快捷键
+Global keyboard shortcut that switches the microphone = 切换麦克风的全局快捷键
+Select microphones first = 请先选择麦克风
+Show the new device when switching = 切换时显示新设备
+Shows the name of the new playback device or microphone in a corner of the screen = 在屏幕角落显示新播放设备或麦克风的名称
+You already use this shortcut for the other switch. Choose another one. = 此快捷键已用于另一个切换。请选择其他快捷键。
+Device no longer available = 设备已不可用
+{count} selected = 已选 {count} 个

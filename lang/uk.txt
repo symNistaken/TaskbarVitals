@@ -557,21 +557,32 @@ Used when your headset is turned off or disconnected = Використовує�
 Currently disconnected = Зараз не підключено
 Default playback = Відтворення за замовчуванням
 Default playback device = Пристрій відтворення за замовчуванням
-Switch to default shortcut = Комбінація клавіш для перемикання
 Select a default playback device first = Спочатку виберіть пристрій відтворення за замовчуванням
 Preferred audio output switched to when pressing the shortcut = Бажаний аудіовихід, на який перемикає комбінація клавіш
-Global keyboard shortcut to switch audio output to the default playback device = Глобальна комбінація клавіш для перемикання звуку на пристрій відтворення за замовчуванням
+Global keyboard shortcut that switches the audio output = Глобальне поєднання клавіш для зміни аудіовиходу
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Не давати колонці засинати
 Plays an inaudible sound so the speaker does not beep while idle = Відтворює нечутний звук, щоб колонка не пищала під час простою
 
 # Second playback device and custom shortcut
-Second playback device = Другий пристрій відтворення
-The shortcut switches between this device and the default playback device = Поєднання клавіш перемикає між цим пристроєм і пристроєм відтворення за замовчуванням
-Switches between the two playback devices = Перемикає між двома пристроями відтворення
+Other playback devices = Інші пристрої відтворення
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = Поєднання переходить від пристрою відтворення за замовчуванням по черзі до ввімкнених тут, пропускаючи відключені
+Each press moves to the next connected device = Кожне натискання перемикає на наступний підключений пристрій
 Set shortcut... = Задати поєднання...
 Playback shortcut = Поєднання для відтворення
 Press the keys you want to use: = Натисніть потрібні клавіші:
 Use Ctrl or Alt with a key, or a function key. = Використайте Ctrl або Alt з клавішею чи функціональну клавішу.
 This shortcut is already used by another program. Choose another one. = Це поєднання вже використовує інша програма. Виберіть інше.
+
+# Switching between several devices
+Microphones to switch between = Мікрофони для перемикання
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = Поєднання перемикає по черзі ввімкнені тут мікрофони, пропускаючи відключені
+Microphone shortcut = Поєднання для мікрофона
+Global keyboard shortcut that switches the microphone = Глобальне поєднання клавіш для зміни мікрофона
+Select microphones first = Спершу виберіть мікрофони
+Show the new device when switching = Показувати новий пристрій під час перемикання
+Shows the name of the new playback device or microphone in a corner of the screen = Показує назву нового пристрою відтворення або мікрофона в куті екрана
+You already use this shortcut for the other switch. Choose another one. = Це поєднання вже використовується для іншого перемикання. Виберіть інше.
+Device no longer available = Пристрій більше недоступний
+{count} selected = Вибрано: {count}

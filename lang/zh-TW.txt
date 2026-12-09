@@ -553,21 +553,32 @@ Used when your headset is turned off or disconnected = 耳機關閉或中斷連�
 Currently disconnected = 目前未連線
 Default playback = 預設播放
 Default playback device = 預設播放裝置
-Switch to default shortcut = 切換到預設裝置的快速鍵
 Select a default playback device first = 請先選擇預設播放裝置
 Preferred audio output switched to when pressing the shortcut = 按下快速鍵時切換到的偏好音訊輸出
-Global keyboard shortcut to switch audio output to the default playback device = 將音訊輸出切換到預設播放裝置的全域快速鍵
+Global keyboard shortcut that switches the audio output = 切換音訊輸出的全域快速鍵
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = 保持喇叭喚醒
 Plays an inaudible sound so the speaker does not beep while idle = 播放聽不到的聲音，避免喇叭閒置時發出提示音
 
 # Second playback device and custom shortcut
-Second playback device = 第二個播放裝置
-The shortcut switches between this device and the default playback device = 快速鍵會在此裝置與預設播放裝置之間切換
-Switches between the two playback devices = 在兩個播放裝置之間切換
+Other playback devices = 其他播放裝置
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = 快速鍵會從預設播放裝置開始，依序切換到此處開啟的裝置，並略過未連線的裝置
+Each press moves to the next connected device = 每按一次切換到下一個已連線的裝置
 Set shortcut... = 設定快速鍵...
 Playback shortcut = 播放快速鍵
 Press the keys you want to use: = 按下要使用的按鍵：
 Use Ctrl or Alt with a key, or a function key. = 請將 Ctrl 或 Alt 與一個按鍵搭配使用，或使用功能鍵。
 This shortcut is already used by another program. Choose another one. = 此快速鍵已被其他程式使用。請選擇其他快速鍵。
+
+# Switching between several devices
+Microphones to switch between = 要切換的麥克風
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = 快速鍵會依序切換此處開啟的麥克風，並略過未連線的麥克風
+Microphone shortcut = 麥克風快速鍵
+Global keyboard shortcut that switches the microphone = 切換麥克風的全域快速鍵
+Select microphones first = 請先選擇麥克風
+Show the new device when switching = 切換時顯示新裝置
+Shows the name of the new playback device or microphone in a corner of the screen = 在螢幕角落顯示新播放裝置或麥克風的名稱
+You already use this shortcut for the other switch. Choose another one. = 此快速鍵已用於另一個切換。請選擇其他快速鍵。
+Device no longer available = 裝置已無法使用
+{count} selected = 已選 {count} 個

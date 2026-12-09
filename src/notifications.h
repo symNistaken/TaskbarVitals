@@ -15,6 +15,8 @@ bool TrayShow(bool added, UINT uid, HICON icon, const std::wstring& tip, const w
               const std::wstring& info = L"");
 void TrayDelete(UINT uid);
 void ShowTextNotification(const std::wstring& title, const std::wstring& message);
+// Corner overlay naming the playback device or microphone a shortcut just switched to.
+void ShowDeviceSwitchOsd(bool playback, const std::wstring& name);
 void FreeAlertSoundLib();
 void ShowBatteryAlert(TrayEntry& e, alerts::LowAlert level);
 void ShowChargedAlert(TrayEntry& e);

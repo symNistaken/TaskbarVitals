@@ -69,6 +69,29 @@ void SaveHidden() {
     RegSetKeyValueW(HKEY_CURRENT_USER, kSettingsKey, L"HiddenDevices", REG_MULTI_SZ, multi.data(), (DWORD)(multi.size() * sizeof(wchar_t)));
 }
 
+std::vector<std::wstring> LoadStringList(const wchar_t* name) {
+    std::vector<std::wstring> items;
+    DWORD size = 0;
+    if (RegGetValueW(HKEY_CURRENT_USER, kSettingsKey, name, RRF_RT_REG_MULTI_SZ, nullptr, nullptr, &size) != ERROR_SUCCESS || !size)
+        return items;
+    std::vector<wchar_t> buf(size / sizeof(wchar_t) + 1, 0);
+    if (RegGetValueW(HKEY_CURRENT_USER, kSettingsKey, name, RRF_RT_REG_MULTI_SZ, nullptr, buf.data(), &size) != ERROR_SUCCESS)
+        return items;
+    for (const wchar_t* p = buf.data(); *p; p += wcslen(p) + 1) items.push_back(p);
+    return items;
+}
+
+void SaveStringList(const wchar_t* name, const std::vector<std::wstring>& items) {
+    if (items.empty()) {
+        RegDeleteKeyValueW(HKEY_CURRENT_USER, kSettingsKey, name);
+        return;
+    }
+    std::wstring multi;
+    for (const auto& k : items) { multi += k; multi.push_back(L'\0'); }
+    multi.push_back(L'\0');
+    RegSetKeyValueW(HKEY_CURRENT_USER, kSettingsKey, name, REG_MULTI_SZ, multi.data(), (DWORD)(multi.size() * sizeof(wchar_t)));
+}
+
 void LoadKeepAwake() {
     g_keepAwake.clear();
     DWORD size = 0;
@@ -432,6 +455,7 @@ struct BoolSettingBinding {
 
 const std::vector<BoolSettingBinding>& SettingsBoolBindings() {
     static const std::vector<BoolSettingBinding> kBindings = {
+        { &g_switchNotify, L"SwitchNotify", &settings_port::SettingsSnapshot::switchNotify, &settings_port::SettingsPresence::switchNotify },
         { &g_wantWidget, L"TaskbarWidget", &settings_port::SettingsSnapshot::taskbarWidget, &settings_port::SettingsPresence::taskbarWidget },
         { &g_myFinder, L"MyFinderWidget", &settings_port::SettingsSnapshot::myFinderWidget, &settings_port::SettingsPresence::myFinderWidget },
         { &g_hideLastKnown, L"HideLastKnownDevices", &settings_port::SettingsSnapshot::hideLastKnownDevices, &settings_port::SettingsPresence::hideLastKnownDevices },
@@ -513,8 +537,9 @@ settings_port::SettingsSnapshot BuildCurrentSettingsSnapshot() {
     s.secondaryMicName = g_secondaryMicName;
     s.defaultPlaybackId = g_defaultPlaybackId;
     s.defaultPlaybackName = g_defaultPlaybackName;
-    s.secondPlaybackId = g_secondPlaybackId;
-    s.secondPlaybackName = g_secondPlaybackName;
+    s.playbackCycle = g_playbackCycle;
+    s.micCycle = g_micCycle;
+    s.micHotkey = g_micHotkey;
     s.language = i18n::Choice();
     s.ignoreDevices = ignore_devices::FormatList(ignore_devices::Parse(LoadIgnoreDevicesRaw()));
     s.hiddenDevices = g_hidden;
@@ -607,8 +632,12 @@ void ApplyImportedSettings(const settings_port::ParsedSettings& parsed) {
     if (has.secondaryMicName) { g_secondaryMicName = v.secondaryMicName; SaveStringSetting(L"SecondaryMicName", g_secondaryMicName); }
     if (has.defaultPlaybackId) { g_defaultPlaybackId = v.defaultPlaybackId; SaveStringSetting(L"DefaultPlaybackId", g_defaultPlaybackId); }
     if (has.defaultPlaybackName) { g_defaultPlaybackName = v.defaultPlaybackName; SaveStringSetting(L"DefaultPlaybackName", g_defaultPlaybackName); }
-    if (has.secondPlaybackId) { g_secondPlaybackId = v.secondPlaybackId; SaveStringSetting(L"SecondPlaybackId", g_secondPlaybackId); }
-    if (has.secondPlaybackName) { g_secondPlaybackName = v.secondPlaybackName; SaveStringSetting(L"SecondPlaybackName", g_secondPlaybackName); }
+    if (has.playbackCycle) { g_playbackCycle = v.playbackCycle; SaveStringList(L"PlaybackCycleDevices", g_playbackCycle); }
+    if (has.micCycle) { g_micCycle = v.micCycle; SaveStringList(L"MicCycleDevices", g_micCycle); }
+    if (has.micHotkey) {
+        g_micHotkey = audio_shortcuts::Normalize(v.micHotkey);
+        SaveIntSetting(L"MicHotkey", g_micHotkey);
+    }
     if (has.language) i18n::SetChoice(v.language);
     if (has.ignoreDevices) {
         SaveIgnoreDevicesRaw(v.ignoreDevices);
@@ -663,6 +692,7 @@ void ApplyImportedSettings(const settings_port::ParsedSettings& parsed) {
     Reconcile();
     SyncAutoMicSwitch(true);
     SyncPlaybackHotkey();
+    SyncMicHotkey();
     TickSystemReadings(true);
     RedrawAll();
     UpdateWidget();
@@ -720,8 +750,9 @@ void ResetSettingsToDefaults() {
         parsed.has.secondaryMicName = true;
         parsed.has.defaultPlaybackId = true;
         parsed.has.defaultPlaybackName = true;
-        parsed.has.secondPlaybackId = true;
-        parsed.has.secondPlaybackName = true;
+        parsed.has.playbackCycle = true;
+        parsed.has.micCycle = true;
+        parsed.has.micHotkey = true;
         // Intentionally preserve current UI language (parsed.has.language = false).
         parsed.has.language = false;
         parsed.has.ignoreDevices = true;

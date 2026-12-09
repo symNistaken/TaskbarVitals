@@ -557,21 +557,32 @@ Used when your headset is turned off or disconnected = 헤드셋이 꺼져 있�
 Currently disconnected = 현재 연결 안 됨
 Default playback = 기본 재생
 Default playback device = 기본 재생 장치
-Switch to default shortcut = 기본 장치로 전환 단축키
 Select a default playback device first = 먼저 기본 재생 장치를 선택하세요
 Preferred audio output switched to when pressing the shortcut = 단축키를 누르면 전환되는 선호 오디오 출력
-Global keyboard shortcut to switch audio output to the default playback device = 오디오 출력을 기본 재생 장치로 전환하는 전역 단축키
+Global keyboard shortcut that switches the audio output = 오디오 출력을 바꾸는 전역 바로 가기 키
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = 스피커 깨어 있게 유지
 Plays an inaudible sound so the speaker does not beep while idle = 대기 중 스피커가 삐 소리를 내지 않도록 들리지 않는 소리를 재생합니다
 
 # Second playback device and custom shortcut
-Second playback device = 두 번째 재생 장치
-The shortcut switches between this device and the default playback device = 바로 가기 키로 이 장치와 기본 재생 장치를 전환합니다
-Switches between the two playback devices = 두 재생 장치 사이를 전환합니다
+Other playback devices = 기타 재생 장치
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = 바로 가기 키는 기본 재생 장치부터 여기서 켠 장치를 차례로 전환하며 연결되지 않은 장치는 건너뜁니다
+Each press moves to the next connected device = 누를 때마다 다음 연결된 장치로 전환합니다
 Set shortcut... = 바로 가기 키 설정...
 Playback shortcut = 재생 바로 가기 키
 Press the keys you want to use: = 사용할 키를 누르세요:
 Use Ctrl or Alt with a key, or a function key. = Ctrl 또는 Alt와 다른 키를 함께 쓰거나 기능 키를 사용하세요.
 This shortcut is already used by another program. Choose another one. = 다른 프로그램이 이미 이 바로 가기 키를 사용 중입니다. 다른 키를 선택하세요.
+
+# Switching between several devices
+Microphones to switch between = 전환할 마이크
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = 바로 가기 키는 여기서 켠 마이크를 차례로 전환하며 연결되지 않은 마이크는 건너뜁니다
+Microphone shortcut = 마이크 바로 가기 키
+Global keyboard shortcut that switches the microphone = 마이크를 바꾸는 전역 바로 가기 키
+Select microphones first = 먼저 마이크를 선택하세요
+Show the new device when switching = 전환할 때 새 장치 표시
+Shows the name of the new playback device or microphone in a corner of the screen = 새 재생 장치나 마이크의 이름을 화면 모서리에 표시합니다
+You already use this shortcut for the other switch. Choose another one. = 이 바로 가기 키는 이미 다른 전환에 사용 중입니다. 다른 키를 선택하세요.
+Device no longer available = 더 이상 사용할 수 없는 장치
+{count} selected = {count}개 선택됨

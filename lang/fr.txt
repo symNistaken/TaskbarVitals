@@ -544,21 +544,32 @@ Used when your headset is turned off or disconnected = Utilisé quand le casque 
 Currently disconnected = Actuellement déconnecté
 Default playback = Lecture par défaut
 Default playback device = Périphérique de lecture par défaut
-Switch to default shortcut = Raccourci vers le périphérique par défaut
 Select a default playback device first = Choisissez d'abord un périphérique de lecture par défaut
 Preferred audio output switched to when pressing the shortcut = Sortie audio préférée activée par le raccourci
-Global keyboard shortcut to switch audio output to the default playback device = Raccourci clavier global qui bascule la sortie audio vers le périphérique de lecture par défaut
+Global keyboard shortcut that switches the audio output = Raccourci clavier global qui change la sortie audio
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Garder l'enceinte éveillée
 Plays an inaudible sound so the speaker does not beep while idle = Joue un son inaudible pour que l'enceinte ne bipe pas au repos
 
 # Second playback device and custom shortcut
-Second playback device = Second périphérique de lecture
-The shortcut switches between this device and the default playback device = Le raccourci bascule entre ce périphérique et le périphérique de lecture par défaut
-Switches between the two playback devices = Bascule entre les deux périphériques de lecture
+Other playback devices = Autres périphériques de lecture
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = Le raccourci passe du périphérique de lecture par défaut à ceux activés ici, dans l'ordre, en ignorant les déconnectés
+Each press moves to the next connected device = Chaque appui passe au périphérique connecté suivant
 Set shortcut... = Définir le raccourci...
 Playback shortcut = Raccourci de lecture
 Press the keys you want to use: = Appuyez sur les touches à utiliser :
 Use Ctrl or Alt with a key, or a function key. = Utilisez Ctrl ou Alt avec une touche, ou une touche de fonction.
 This shortcut is already used by another program. Choose another one. = Ce raccourci est déjà utilisé par un autre programme. Choisissez-en un autre.
+
+# Switching between several devices
+Microphones to switch between = Micros entre lesquels basculer
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = Le raccourci passe dans l'ordre par les micros activés ici, en ignorant les déconnectés
+Microphone shortcut = Raccourci du micro
+Global keyboard shortcut that switches the microphone = Raccourci clavier global qui change le micro
+Select microphones first = Sélectionnez d'abord des micros
+Show the new device when switching = Afficher le nouveau périphérique lors du changement
+Shows the name of the new playback device or microphone in a corner of the screen = Affiche le nom du nouveau périphérique de lecture ou micro dans un coin de l'écran
+You already use this shortcut for the other switch. Choose another one. = Vous utilisez déjà ce raccourci pour l'autre changement. Choisissez-en un autre.
+Device no longer available = Périphérique plus disponible
+{count} selected = {count} sélectionné(s)

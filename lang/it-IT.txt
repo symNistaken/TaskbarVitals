@@ -553,21 +553,32 @@ Used when your headset is turned off or disconnected = Usato quando le cuffie so
 Currently disconnected = Attualmente scollegato
 Default playback = Riproduzione predefinita
 Default playback device = Dispositivo di riproduzione predefinito
-Switch to default shortcut = Scorciatoia per il predefinito
 Select a default playback device first = Scegli prima un dispositivo di riproduzione predefinito
 Preferred audio output switched to when pressing the shortcut = Uscita audio preferita attivata dalla scorciatoia
-Global keyboard shortcut to switch audio output to the default playback device = Scorciatoia da tastiera globale per passare l'uscita audio al dispositivo di riproduzione predefinito
+Global keyboard shortcut that switches the audio output = Scorciatoia da tastiera globale che cambia l'uscita audio
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Mantieni l'altoparlante attivo
 Plays an inaudible sound so the speaker does not beep while idle = Riproduce un suono impercettibile perché l'altoparlante non emetta bip quando è inattivo
 
 # Second playback device and custom shortcut
-Second playback device = Secondo dispositivo di riproduzione
-The shortcut switches between this device and the default playback device = La scorciatoia passa da questo dispositivo a quello di riproduzione predefinito e viceversa
-Switches between the two playback devices = Passa da un dispositivo di riproduzione all'altro
+Other playback devices = Altri dispositivi di riproduzione
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = La scorciatoia passa dal dispositivo di riproduzione predefinito a quelli attivati qui, in ordine, saltando quelli scollegati
+Each press moves to the next connected device = Ogni pressione passa al dispositivo collegato successivo
 Set shortcut... = Imposta scorciatoia...
 Playback shortcut = Scorciatoia di riproduzione
 Press the keys you want to use: = Premi i tasti che vuoi usare:
 Use Ctrl or Alt with a key, or a function key. = Usa Ctrl o Alt con un tasto, oppure un tasto funzione.
 This shortcut is already used by another program. Choose another one. = Questa scorciatoia è già usata da un altro programma. Scegline un'altra.
+
+# Switching between several devices
+Microphones to switch between = Microfoni tra cui passare
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = La scorciatoia passa in ordine tra i microfoni attivati qui, saltando quelli scollegati
+Microphone shortcut = Scorciatoia del microfono
+Global keyboard shortcut that switches the microphone = Scorciatoia da tastiera globale che cambia il microfono
+Select microphones first = Seleziona prima i microfoni
+Show the new device when switching = Mostra il nuovo dispositivo al cambio
+Shows the name of the new playback device or microphone in a corner of the screen = Mostra il nome del nuovo dispositivo di riproduzione o microfono in un angolo dello schermo
+You already use this shortcut for the other switch. Choose another one. = Usi già questa scorciatoia per l'altro cambio. Scegline un'altra.
+Device no longer available = Dispositivo non più disponibile
+{count} selected = {count} selezionati

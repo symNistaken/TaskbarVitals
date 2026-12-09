@@ -554,21 +554,32 @@ Used when your headset is turned off or disconnected = وقتی هدست خام�
 Currently disconnected = اکنون متصل نیست
 Default playback = پخش پیش‌فرض
 Default playback device = دستگاه پخش پیش‌فرض
-Switch to default shortcut = میان‌بر تغییر به پیش‌فرض
 Select a default playback device first = ابتدا یک دستگاه پخش پیش‌فرض انتخاب کنید
 Preferred audio output switched to when pressing the shortcut = خروجی صدای دلخواه که با فشردن میان‌بر به آن تغییر می‌کند
-Global keyboard shortcut to switch audio output to the default playback device = میان‌بر سراسری صفحه‌کلید برای تغییر خروجی صدا به دستگاه پخش پیش‌فرض
+Global keyboard shortcut that switches the audio output = میان‌بر سراسری صفحه‌کلید که خروجی صدا را عوض می‌کند
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = بیدار نگه داشتن بلندگو
 Plays an inaudible sound so the speaker does not beep while idle = صدایی نامسموع پخش می‌کند تا بلندگو در حالت بیکار بوق نزند
 
 # Second playback device and custom shortcut
-Second playback device = دستگاه پخش دوم
-The shortcut switches between this device and the default playback device = میان‌بر بین این دستگاه و دستگاه پخش پیش‌فرض جابه‌جا می‌کند
-Switches between the two playback devices = بین دو دستگاه پخش جابه‌جا می‌کند
+Other playback devices = دستگاه‌های پخش دیگر
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = میان‌بر از دستگاه پخش پیش‌فرض به ترتیب به دستگاه‌هایی که اینجا روشن می‌کنید می‌رود و دستگاه‌های قطع‌شده را رد می‌کند
+Each press moves to the next connected device = هر بار فشردن به دستگاه متصل بعدی می‌رود
 Set shortcut... = تنظیم میان‌بر...
 Playback shortcut = میان‌بر پخش
 Press the keys you want to use: = کلیدهایی را که می‌خواهید فشار دهید:
 Use Ctrl or Alt with a key, or a function key. = از Ctrl یا Alt همراه یک کلید، یا یک کلید تابعی استفاده کنید.
 This shortcut is already used by another program. Choose another one. = برنامه دیگری از این میان‌بر استفاده می‌کند. میان‌بر دیگری انتخاب کنید.
+
+# Switching between several devices
+Microphones to switch between = میکروفون‌هایی که بینشان جابه‌جا می‌شوید
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = میان‌بر به ترتیب بین میکروفون‌هایی که اینجا روشن می‌کنید می‌رود و قطع‌شده‌ها را رد می‌کند
+Microphone shortcut = میان‌بر میکروفون
+Global keyboard shortcut that switches the microphone = میان‌بر سراسری صفحه‌کلید که میکروفون را عوض می‌کند
+Select microphones first = اول میکروفون‌ها را انتخاب کنید
+Show the new device when switching = نمایش دستگاه جدید هنگام جابه‌جایی
+Shows the name of the new playback device or microphone in a corner of the screen = نام دستگاه پخش یا میکروفون جدید را در گوشه صفحه نشان می‌دهد
+You already use this shortcut for the other switch. Choose another one. = این میان‌بر را برای جابه‌جایی دیگر استفاده می‌کنید. میان‌بر دیگری انتخاب کنید.
+Device no longer available = دستگاه دیگر در دسترس نیست
+{count} selected = {count} انتخاب‌شده

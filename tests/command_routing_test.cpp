@@ -25,11 +25,13 @@ void TestIdRangesDoNotOverlap() {
     assert(ID_SYS_MOVE_FIRST + 16u <= ID_POPUP_CHARGE_LIMIT);
     assert(ID_POPUP_QUIET_HOURS < ID_UNIGNORE_FIRST);
     assert(ID_CLEAN_RAM_HEAVY < ID_MONITOR_ALL);
-    assert(ID_UNIGNORE_FIRST + 64u <= ID_SECOND_PLAYBACK_FIRST);
-    assert(ID_SECOND_PLAYBACK_FIRST + 32u <= ID_DEVICE_FIRST);
+    assert(ID_UNIGNORE_FIRST + 64u <= ID_PLAYBACK_CYCLE_FIRST);
+    assert(ID_PLAYBACK_CYCLE_FIRST + 32u <= ID_DEVICE_FIRST);
+    assert(ID_LANG_FIRST + 64u <= ID_MIC_CYCLE_FIRST);
+    assert(ID_MIC_CYCLE_FIRST + 32u <= ID_POLL_FIRST);
     assert(ID_DEFAULT_PLAYBACK_FIRST + 32u <= ID_UNIGNORE_FIRST);
-    assert(ID_POPUP_SECOND_PLAYBACK < ID_DEFAULT_PLAYBACK_FIRST);
-    assert(ID_PLAYBACK_HOTKEY_SET < ID_HEADSET_MIC_FIRST);
+    assert(ID_POPUP_MIC_HOTKEY < ID_DEFAULT_PLAYBACK_FIRST);
+    assert(ID_SWITCH_NOTIFY < ID_HEADSET_MIC_FIRST);
     assert(DEV_KEEP_AWAKE < DEV_STRIDE);
 }
 
@@ -172,8 +174,11 @@ void TestIndexedCommands() {
     assert(dec(ID_DEFAULT_PLAYBACK_FIRST).kind == IndexedRangeKind::DefaultPlayback && dec(ID_DEFAULT_PLAYBACK_FIRST + 3u).index == 3);
     assert(dec(ID_DEFAULT_PLAYBACK_FIRST + 4u).kind == IndexedRangeKind::None);
 
-    assert(dec(ID_SECOND_PLAYBACK_FIRST).kind == IndexedRangeKind::SecondPlayback && dec(ID_SECOND_PLAYBACK_FIRST + 3u).index == 3);
-    assert(dec(ID_SECOND_PLAYBACK_FIRST + 4u).kind == IndexedRangeKind::None);
+    assert(dec(ID_PLAYBACK_CYCLE_FIRST).kind == IndexedRangeKind::PlaybackCycle && dec(ID_PLAYBACK_CYCLE_FIRST + 3u).index == 3);
+    assert(dec(ID_PLAYBACK_CYCLE_FIRST + 4u).kind == IndexedRangeKind::None);
+
+    assert(dec(ID_MIC_CYCLE_FIRST).kind == IndexedRangeKind::MicCycle && dec(ID_MIC_CYCLE_FIRST + 3u).index == 3);
+    assert(dec(ID_MIC_CYCLE_FIRST + 4u).kind == IndexedRangeKind::None);
 
     assert(dec(ID_REFRESH).kind == IndexedRangeKind::None);
 }

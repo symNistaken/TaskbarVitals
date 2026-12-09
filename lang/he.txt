@@ -545,21 +545,32 @@ Used when your headset is turned off or disconnected = בשימוש כשהאוז
 Currently disconnected = מנותק כעת
 Default playback = השמעה ברירת מחדל
 Default playback device = התקן השמעה ברירת מחדל
-Switch to default shortcut = קיצור מעבר לברירת המחדל
 Select a default playback device first = בחר קודם התקן השמעה ברירת מחדל
 Preferred audio output switched to when pressing the shortcut = פלט השמע המועדף שאליו עוברים בלחיצה על הקיצור
-Global keyboard shortcut to switch audio output to the default playback device = קיצור מקלדת גלובלי להעברת פלט השמע להתקן ההשמעה של ברירת המחדל
+Global keyboard shortcut that switches the audio output = קיצור מקשים גלובלי שמחליף את פלט השמע
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = השאר את הרמקול ער
 Plays an inaudible sound so the speaker does not beep while idle = מנגן צליל לא נשמע כדי שהרמקול לא יצפצף במצב סרק
 
 # Second playback device and custom shortcut
-Second playback device = התקן השמעה שני
-The shortcut switches between this device and the default playback device = קיצור המקשים עובר בין ההתקן הזה לבין התקן ההשמעה המוגדר כברירת מחדל
-Switches between the two playback devices = עובר בין שני התקני ההשמעה
+Other playback devices = התקני השמעה נוספים
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = קיצור המקשים עובר מהתקן ההשמעה המוגדר כברירת מחדל לפי הסדר בין ההתקנים שהפעלת כאן, ומדלג על מנותקים
+Each press moves to the next connected device = כל לחיצה עוברת להתקן המחובר הבא
 Set shortcut... = הגדר קיצור מקשים...
 Playback shortcut = קיצור מקשים להשמעה
 Press the keys you want to use: = לחץ על המקשים שברצונך להשתמש בהם:
 Use Ctrl or Alt with a key, or a function key. = השתמש ב-Ctrl או ב-Alt עם מקש, או במקש פונקציה.
 This shortcut is already used by another program. Choose another one. = תוכנה אחרת כבר משתמשת בקיצור הזה. בחר קיצור אחר.
+
+# Switching between several devices
+Microphones to switch between = מיקרופונים למעבר ביניהם
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = קיצור המקשים עובר לפי הסדר בין המיקרופונים שהפעלת כאן, ומדלג על מנותקים
+Microphone shortcut = קיצור מקשים למיקרופון
+Global keyboard shortcut that switches the microphone = קיצור מקשים גלובלי שמחליף את המיקרופון
+Select microphones first = בחר מיקרופונים תחילה
+Show the new device when switching = הצג את ההתקן החדש בעת מעבר
+Shows the name of the new playback device or microphone in a corner of the screen = מציג את שם התקן ההשמעה או המיקרופון החדש בפינת המסך
+You already use this shortcut for the other switch. Choose another one. = אתה כבר משתמש בקיצור הזה למעבר השני. בחר קיצור אחר.
+Device no longer available = ההתקן כבר לא זמין
+{count} selected = {count} נבחרו

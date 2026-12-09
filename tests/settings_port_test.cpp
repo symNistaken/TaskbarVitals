@@ -85,8 +85,11 @@ void TestSettingsRoundTrip() {
     s.secondaryMicName = L"Microphone (Built-in Array)";
     s.defaultPlaybackId = L"{0.0.0.00000000}.{33333333-3333-3333-3333-333333333333}";
     s.defaultPlaybackName = L"Headphones (Arctis Nova 7)";
-    s.secondPlaybackId = L"{0.0.0.00000000}.{44444444-4444-4444-4444-444444444444}";
-    s.secondPlaybackName = L"Speakers (Realtek)";
+    s.playbackCycle = { L"{0.0.0.00000000}.{55555555-5555-5555-5555-555555555555}",
+                        L"{0.0.0.00000000}.{44444444-4444-4444-4444-444444444444}" };
+    s.micCycle = { L"{0.0.1.00000000}.{66666666-6666-6666-6666-666666666666}" };
+    s.micHotkey = audio_shortcuts::Pack(audio_shortcuts::kModCtrl | audio_shortcuts::kModAlt, 'M');
+    s.switchNotify = true;
     s.language = L"tr";
     s.ignoreDevices = L"046D:C547, 1532:0084";
     s.hiddenDevices = { L"razer:mouse1", L"bt:buds\u00e7" };
@@ -102,7 +105,7 @@ void TestSettingsRoundTrip() {
     assert(ParseSettingsJson(json, parsed));
     assert(parsed.ignoredUnknown == 0);
     assert(parsed.rejectedFields == 0);
-    assert(parsed.acceptedCount == 81);
+    assert(parsed.acceptedCount == 83);
 
     const auto& v = parsed.values;
     assert(v.taskbarWidget == s.taskbarWidget);
@@ -176,8 +179,10 @@ void TestSettingsRoundTrip() {
     assert(v.secondaryMicName == s.secondaryMicName);
     assert(v.defaultPlaybackId == s.defaultPlaybackId);
     assert(v.defaultPlaybackName == s.defaultPlaybackName);
-    assert(v.secondPlaybackId == s.secondPlaybackId);
-    assert(v.secondPlaybackName == s.secondPlaybackName);
+    assert(v.playbackCycle == s.playbackCycle);  // order kept
+    assert(v.micCycle == s.micCycle);
+    assert(v.micHotkey == s.micHotkey);
+    assert(v.switchNotify == s.switchNotify);
     assert(v.language == s.language);
     assert(v.ignoreDevices == s.ignoreDevices);
     assert(v.hiddenDevices == s.hiddenDevices);

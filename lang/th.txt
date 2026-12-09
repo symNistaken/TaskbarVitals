@@ -553,21 +553,32 @@ Used when your headset is turned off or disconnected = ใช้เมื่อ�
 Currently disconnected = ไม่ได้เชื่อมต่อในขณะนี้
 Default playback = การเล่นเริ่มต้น
 Default playback device = อุปกรณ์เล่นเสียงเริ่มต้น
-Switch to default shortcut = ทางลัดสลับไปยังค่าเริ่มต้น
 Select a default playback device first = เลือกอุปกรณ์เล่นเสียงเริ่มต้นก่อน
 Preferred audio output switched to when pressing the shortcut = เอาต์พุตเสียงที่ต้องการซึ่งจะสลับไปเมื่อกดทางลัด
-Global keyboard shortcut to switch audio output to the default playback device = ทางลัดแป้นพิมพ์ทั่วระบบสำหรับสลับเอาต์พุตเสียงไปยังอุปกรณ์เล่นเสียงเริ่มต้น
+Global keyboard shortcut that switches the audio output = ทางลัดแป้นพิมพ์ส่วนกลางที่สลับเอาต์พุตเสียง
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = ให้ลำโพงตื่นอยู่
 Plays an inaudible sound so the speaker does not beep while idle = เล่นเสียงที่ไม่ได้ยินเพื่อไม่ให้ลำโพงส่งเสียงบี๊บขณะไม่ได้ใช้งาน
 
 # Second playback device and custom shortcut
-Second playback device = อุปกรณ์เล่นเสียงที่สอง
-The shortcut switches between this device and the default playback device = ทางลัดจะสลับระหว่างอุปกรณ์นี้กับอุปกรณ์เล่นเสียงเริ่มต้น
-Switches between the two playback devices = สลับระหว่างอุปกรณ์เล่นเสียงสองเครื่อง
+Other playback devices = อุปกรณ์เล่นเสียงอื่นๆ
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = ทางลัดจะสลับจากอุปกรณ์เล่นเสียงเริ่มต้นไปยังอุปกรณ์ที่คุณเปิดไว้ที่นี่ตามลำดับ และข้ามอุปกรณ์ที่ไม่ได้เชื่อมต่อ
+Each press moves to the next connected device = กดแต่ละครั้งจะสลับไปยังอุปกรณ์ที่เชื่อมต่ออยู่ถัดไป
 Set shortcut... = ตั้งค่าทางลัด...
 Playback shortcut = ทางลัดการเล่นเสียง
 Press the keys you want to use: = กดปุ่มที่คุณต้องการใช้:
 Use Ctrl or Alt with a key, or a function key. = ใช้ Ctrl หรือ Alt ร่วมกับปุ่มอื่น หรือใช้ปุ่มฟังก์ชัน
 This shortcut is already used by another program. Choose another one. = โปรแกรมอื่นใช้ทางลัดนี้อยู่แล้ว โปรดเลือกทางลัดอื่น
+
+# Switching between several devices
+Microphones to switch between = ไมโครโฟนที่จะสลับไปมา
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = ทางลัดจะสลับไมโครโฟนที่คุณเปิดไว้ที่นี่ตามลำดับ และข้ามไมโครโฟนที่ไม่ได้เชื่อมต่อ
+Microphone shortcut = ทางลัดไมโครโฟน
+Global keyboard shortcut that switches the microphone = ทางลัดแป้นพิมพ์ส่วนกลางที่สลับไมโครโฟน
+Select microphones first = เลือกไมโครโฟนก่อน
+Show the new device when switching = แสดงอุปกรณ์ใหม่เมื่อสลับ
+Shows the name of the new playback device or microphone in a corner of the screen = แสดงชื่ออุปกรณ์เล่นเสียงหรือไมโครโฟนใหม่ที่มุมหน้าจอ
+You already use this shortcut for the other switch. Choose another one. = คุณใช้ทางลัดนี้กับการสลับอีกแบบอยู่แล้ว โปรดเลือกทางลัดอื่น
+Device no longer available = อุปกรณ์ไม่พร้อมใช้งานแล้ว
+{count} selected = เลือกแล้ว {count}

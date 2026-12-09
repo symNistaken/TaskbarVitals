@@ -233,6 +233,12 @@ void ShowBatteryAlert(TrayEntry& e, alerts::LowAlert level) {
     }
 }
 
+void ShowDeviceSwitchOsd(bool playback, const std::wstring& name) {
+    const wchar_t glyph = playback ? 0xE767 : 0xE720;  // Volume, Microphone
+    osd_overlay::Show(g_inst, glyph, name, -1, osd_policy::OsdMode::Always, g_osdCorner, QueryNotificationState(),
+                      g_lightTaskbar, 0, false, static_cast<int>(g_uiTheme));
+}
+
 void ShowChargedAlert(TrayEntry& e) {
     ShowNotification(e, T(L"Fully charged"), TF(L"{name} is fully charged.", { { L"name", DisplayName(e) } }));
     PlayBatteryAlertSound(alerts::AlertKind::BatteryCharged);

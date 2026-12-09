@@ -41,16 +41,29 @@ int main() {
     assert(IsStorable(0) && IsStorable(3) && IsStorable(code));
     assert(!IsStorable(Pack(kModShift, 'K')) && !IsStorable(-1));
 
-    // One device: always switch to it.
-    assert(PickTarget(L"a", L"a", L"") == L"a");
-    assert(PickTarget(L"x", L"a", L"") == L"a");
-    // Two devices: from the default one to the second, from anything else back to the default one.
-    assert(PickTarget(L"a", L"a", L"b") == L"b");
-    assert(PickTarget(L"b", L"a", L"b") == L"a");
-    assert(PickTarget(L"x", L"a", L"b") == L"a");
-    assert(PickTarget(L"", L"a", L"b") == L"a");
-    // The same device twice behaves like one.
-    assert(PickTarget(L"a", L"a", L"a") == L"a");
+    const std::set<std::wstring> all{ L"a", L"b", L"c" };
+    // One device: switch to it, nothing to do when it already plays.
+    assert(NextInCycle(L"x", { L"a" }, all) == L"a");
+    assert(NextInCycle(L"a", { L"a" }, all).empty());
+    // Two devices: back and forth, and from anything else to the first one.
+    assert(NextInCycle(L"a", { L"a", L"b" }, all) == L"b");
+    assert(NextInCycle(L"b", { L"a", L"b" }, all) == L"a");
+    assert(NextInCycle(L"x", { L"a", L"b" }, all) == L"a");
+    assert(NextInCycle(L"", { L"a", L"b" }, all) == L"a");
+    // Three devices: in list order, wrapping around.
+    assert(NextInCycle(L"a", { L"a", L"b", L"c" }, all) == L"b");
+    assert(NextInCycle(L"b", { L"a", L"b", L"c" }, all) == L"c");
+    assert(NextInCycle(L"c", { L"a", L"b", L"c" }, all) == L"a");
+    // Disconnected devices are skipped.
+    const std::set<std::wstring> noB{ L"a", L"c" };
+    assert(NextInCycle(L"a", { L"a", L"b", L"c" }, noB) == L"c");
+    assert(NextInCycle(L"c", { L"a", L"b", L"c" }, noB) == L"a");
+    assert(NextInCycle(L"b", { L"a", L"b", L"c" }, noB) == L"c");
+    assert(NextInCycle(L"a", { L"a", L"b" }, noB).empty());
+    assert(NextInCycle(L"x", { L"a", L"b" }, {}).empty());
+    assert(NextInCycle(L"x", {}, all).empty());
+    // The same device twice behaves like once.
+    assert(NextInCycle(L"a", { L"a", L"a" }, all).empty());
 
     std::puts("audio_shortcuts_test OK");
     return 0;

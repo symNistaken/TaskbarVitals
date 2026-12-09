@@ -13,6 +13,7 @@ namespace osd_overlay {
 bool IsForegroundFullscreen(HMONITOR* outGameMon = nullptr);
 
 // Shows or updates the corner overlay (using smart multi-monitor placement) and resets its auto-hide timer.
+// A negative percent shows the name alone.
 void Show(HINSTANCE inst, wchar_t glyph, const std::wstring& deviceName, int percent,
           osd_policy::OsdMode mode, osd_policy::OsdCorner corner,
           refresh_policy::UserNotificationState qunsState, bool light,

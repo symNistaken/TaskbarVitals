@@ -34,6 +34,7 @@ constexpr int kMinPollSeconds = 30;
 constexpr int kMaxPollSeconds = 86400;
 constexpr size_t kMaxHiddenDevices = 256;
 constexpr size_t kMaxDeviceOrder = 64;
+constexpr size_t kMaxAudioCycle = 32;
 constexpr size_t kMaxDeviceKeyChars = 256;
 constexpr size_t kMaxAlertOverrides = 256;
 constexpr size_t kMaxIgnoredDevices = 256;
@@ -118,8 +119,10 @@ struct SettingsSnapshot {
     std::wstring secondaryMicName;
     std::wstring defaultPlaybackId;
     std::wstring defaultPlaybackName;
-    std::wstring secondPlaybackId;
-    std::wstring secondPlaybackName;
+    std::vector<std::wstring> playbackCycle;
+    std::vector<std::wstring> micCycle;
+    int micHotkey = 0;
+    bool switchNotify = false;
     std::wstring language;
     std::wstring ignoreDevices;
     std::set<std::wstring> hiddenDevices;
@@ -204,8 +207,10 @@ struct SettingsPresence {
     bool secondaryMicName = false;
     bool defaultPlaybackId = false;
     bool defaultPlaybackName = false;
-    bool secondPlaybackId = false;
-    bool secondPlaybackName = false;
+    bool playbackCycle = false;
+    bool micCycle = false;
+    bool micHotkey = false;
+    bool switchNotify = false;
     bool language = false;
     bool ignoreDevices = false;
     bool hiddenDevices = false;
@@ -231,8 +236,8 @@ struct BoolFieldDesc {
     bool SettingsPresence::* has;
 };
 
-inline const std::array<BoolFieldDesc, 50>& BoolFields() {
-    static const std::array<BoolFieldDesc, 50> kFields = {{
+inline const std::array<BoolFieldDesc, 51>& BoolFields() {
+    static const std::array<BoolFieldDesc, 51> kFields = {{
         { "TaskbarWidget", &SettingsSnapshot::taskbarWidget, &SettingsPresence::taskbarWidget },
         { "MyFinderWidget", &SettingsSnapshot::myFinderWidget, &SettingsPresence::myFinderWidget },
         { "HideLastKnownDevices", &SettingsSnapshot::hideLastKnownDevices, &SettingsPresence::hideLastKnownDevices },
@@ -283,6 +288,7 @@ inline const std::array<BoolFieldDesc, 50>& BoolFields() {
         { "PollLessFullscreen", &SettingsSnapshot::pollLessFullscreen, &SettingsPresence::pollLessFullscreen },
         { "LocalApiPipe", &SettingsSnapshot::localApiPipe, &SettingsPresence::localApiPipe },
         { "AutoMicSwitch", &SettingsSnapshot::autoMicSwitch, &SettingsPresence::autoMicSwitch },
+        { "SwitchNotify", &SettingsSnapshot::switchNotify, &SettingsPresence::switchNotify },
     }};
     return kFields;
 }
@@ -782,6 +788,7 @@ inline std::string SettingsToJson(const SettingsSnapshot& s) {
     lines.push_back("  \"EveningReminderHour\": " + std::to_string(s.eveningReminderHour));
     lines.push_back("  \"UiTheme\": " + std::to_string(s.uiTheme));
     lines.push_back("  \"PlaybackHotkey\": " + std::to_string(s.playbackHotkey));
+    lines.push_back("  \"MicHotkey\": " + std::to_string(s.micHotkey));
 
     {
         const std::vector<int> normOrder =
@@ -802,8 +809,6 @@ inline std::string SettingsToJson(const SettingsSnapshot& s) {
     lines.push_back("  \"SecondaryMicName\": " + detail::JsonQuotedWide(s.secondaryMicName));
     lines.push_back("  \"DefaultPlaybackId\": " + detail::JsonQuotedWide(s.defaultPlaybackId));
     lines.push_back("  \"DefaultPlaybackName\": " + detail::JsonQuotedWide(s.defaultPlaybackName));
-    lines.push_back("  \"SecondPlaybackId\": " + detail::JsonQuotedWide(s.secondPlaybackId));
-    lines.push_back("  \"SecondPlaybackName\": " + detail::JsonQuotedWide(s.secondPlaybackName));
     lines.push_back("  \"Language\": " + detail::JsonQuotedWide(s.language));
     lines.push_back("  \"IgnoreDevices\": " + detail::JsonQuotedWide(s.ignoreDevices));
 
@@ -826,6 +831,8 @@ inline std::string SettingsToJson(const SettingsSnapshot& s) {
     appendStringArray("HiddenDevices", s.hiddenDevices);
     appendStringArray("KeepAwakeDevices", s.keepAwakeDevices);
     appendStringArray("DeviceOrder", s.deviceOrder);
+    appendStringArray("PlaybackCycleDevices", s.playbackCycle);
+    appendStringArray("MicCycleDevices", s.micCycle);
 
     {
         if (s.deviceAliases.empty()) {
@@ -930,6 +937,8 @@ inline bool ParseSettingsJson(const std::string& json, ParsedSettings& out) {
             acceptInt(val, detail::ValidUiTheme, out.values.uiTheme, out.has.uiTheme);
         } else if (key == "PlaybackHotkey") {
             acceptInt(val, detail::ValidPlaybackHotkey, out.values.playbackHotkey, out.has.playbackHotkey);
+        } else if (key == "MicHotkey") {
+            acceptInt(val, detail::ValidPlaybackHotkey, out.values.micHotkey, out.has.micHotkey);
         } else if (key == "SystemOrder") {
             if (detail::ParseSystemOrderValue(val, out.values.systemOrder)) {
                 out.has.systemOrder = true;
@@ -952,8 +961,7 @@ inline bool ParseSettingsJson(const std::string& json, ParsedSettings& out) {
             }
         } else if (key == "HeadsetMicId" || key == "HeadsetMicName" ||
                    key == "SecondaryMicId" || key == "SecondaryMicName" ||
-                   key == "DefaultPlaybackId" || key == "DefaultPlaybackName" ||
-                   key == "SecondPlaybackId" || key == "SecondPlaybackName") {
+                   key == "DefaultPlaybackId" || key == "DefaultPlaybackName") {
             if (val.type == detail::JsonValue::Type::String && val.str.find('\0') == std::string::npos) {
                 std::wstring w = Utf8ToWide(val.str);
                 if (w.size() <= kMaxMonitorChars && detail::NoControlChars(w)) {
@@ -962,9 +970,7 @@ inline bool ParseSettingsJson(const std::string& json, ParsedSettings& out) {
                     else if (key == "SecondaryMicId") { out.values.secondaryMicId = std::move(w); out.has.secondaryMicId = true; }
                     else if (key == "SecondaryMicName") { out.values.secondaryMicName = std::move(w); out.has.secondaryMicName = true; }
                     else if (key == "DefaultPlaybackId") { out.values.defaultPlaybackId = std::move(w); out.has.defaultPlaybackId = true; }
-                    else if (key == "DefaultPlaybackName") { out.values.defaultPlaybackName = std::move(w); out.has.defaultPlaybackName = true; }
-                    else if (key == "SecondPlaybackId") { out.values.secondPlaybackId = std::move(w); out.has.secondPlaybackId = true; }
-                    else { out.values.secondPlaybackName = std::move(w); out.has.secondPlaybackName = true; }
+                    else { out.values.defaultPlaybackName = std::move(w); out.has.defaultPlaybackName = true; }
                     ++out.acceptedCount;
                 } else {
                     ++out.rejectedFields;
@@ -1003,6 +1009,14 @@ inline bool ParseSettingsJson(const std::string& json, ParsedSettings& out) {
         } else if (key == "KeepAwakeDevices") {
             if (detail::ParseStringSetValue(val, kMaxHiddenDevices, out.values.keepAwakeDevices)) {
                 out.has.keepAwakeDevices = true;
+                ++out.acceptedCount;
+            } else {
+                ++out.rejectedFields;
+            }
+        } else if (key == "PlaybackCycleDevices" || key == "MicCycleDevices") {
+            const bool mic = key == "MicCycleDevices";
+            if (detail::ParseStringOrderValue(val, kMaxAudioCycle, mic ? out.values.micCycle : out.values.playbackCycle)) {
+                (mic ? out.has.micCycle : out.has.playbackCycle) = true;
                 ++out.acceptedCount;
             } else {
                 ++out.rejectedFields;

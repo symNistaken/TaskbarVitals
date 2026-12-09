@@ -562,21 +562,32 @@ Used when your headset is turned off or disconnected =
 Currently disconnected = 
 Default playback = 
 Default playback device = 
-Switch to default shortcut = 
 Select a default playback device first = 
 Preferred audio output switched to when pressing the shortcut = 
-Global keyboard shortcut to switch audio output to the default playback device = 
+Global keyboard shortcut that switches the audio output = 
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = 
 Plays an inaudible sound so the speaker does not beep while idle = 
 
 # Second playback device and custom shortcut
-Second playback device = 
-The shortcut switches between this device and the default playback device = 
-Switches between the two playback devices = 
+Other playback devices = 
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = 
+Each press moves to the next connected device = 
 Set shortcut... = 
 Playback shortcut = 
 Press the keys you want to use: = 
 Use Ctrl or Alt with a key, or a function key. = 
 This shortcut is already used by another program. Choose another one. = 
+
+# Switching between several devices
+Microphones to switch between = 
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = 
+Microphone shortcut = 
+Global keyboard shortcut that switches the microphone = 
+Select microphones first = 
+Show the new device when switching = 
+Shows the name of the new playback device or microphone in a corner of the screen = 
+You already use this shortcut for the other switch. Choose another one. = 
+Device no longer available = 
+{count} selected = 

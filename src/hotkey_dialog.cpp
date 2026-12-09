@@ -89,8 +89,9 @@ LRESULT CALLBACK HotkeyProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
                 const unsigned vk = LOBYTE(key);
                 const unsigned mods = ModsFromControl(HIBYTE(key));
                 if (!audio_shortcuts::IsValid(mods, vk)) {
-                    MessageBoxW(hwnd, T(L"Use Ctrl or Alt with a key, or a function key."), T(L"Playback shortcut"),
-                                MB_OK | MB_ICONINFORMATION);
+                    wchar_t title[128] = {};
+                    GetWindowTextW(hwnd, title, ARRAYSIZE(title));
+                    MessageBoxW(hwnd, T(L"Use Ctrl or Alt with a key, or a function key."), title, MB_OK | MB_ICONINFORMATION);
                     SetFocus(state->control);
                     return 0;
                 }
@@ -107,7 +108,7 @@ LRESULT CALLBACK HotkeyProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
 }
 }  // namespace
 
-bool PromptHotkey(HWND owner, int current, int& result) {
+bool PromptHotkey(HWND owner, const wchar_t* title, int current, int& result) {
     INITCOMMONCONTROLSEX icc{ sizeof(icc), ICC_HOTKEY_CLASS };
     InitCommonControlsEx(&icc);
     HINSTANCE inst = GetModuleHandleW(nullptr);
@@ -134,7 +135,7 @@ bool PromptHotkey(HWND owner, int current, int& result) {
     HotkeyState state;
     state.initial = current;
     HWND dialog = CreateWindowExW(WS_EX_DLGMODALFRAME | WS_EX_TOOLWINDOW, kWindowClass,
-                                  T(L"Playback shortcut"), WS_CAPTION | WS_SYSMENU | WS_POPUP,
+                                  title, WS_CAPTION | WS_SYSMENU | WS_POPUP,
                                   x, y, width, height, owner, nullptr, inst, &state);
     if (!dialog) return false;
 

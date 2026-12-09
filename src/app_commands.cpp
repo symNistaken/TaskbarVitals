@@ -482,36 +482,54 @@ void SetDefaultPlayback(const std::wstring& id, const std::wstring& name) {
     SyncPlaybackHotkey();
 }
 
-void SetSecondPlayback(const std::wstring& id, const std::wstring& name) {
-    g_secondPlaybackId = id;
-    g_secondPlaybackName = name;
-    SaveStringSetting(L"SecondPlaybackId", id);
-    SaveStringSetting(L"SecondPlaybackName", name);
+// Adds a device to the end of a switch list, or takes it out.
+void ToggleCycleDevice(bool playback, const std::wstring& id) {
+    auto& cycle = playback ? g_playbackCycle : g_micCycle;
+    const auto it = std::find(cycle.begin(), cycle.end(), id);
+    if (it != cycle.end()) cycle.erase(it);
+    else if (cycle.size() < settings_port::kMaxAudioCycle) cycle.push_back(id);
+    SaveStringList(playback ? L"PlaybackCycleDevices" : L"MicCycleDevices", cycle);
+    if (!playback) SyncMicHotkey();
 }
 
-// False when the shortcut is set but another program already owns the combination.
-bool SetPlaybackHotkey(int code) {
-    g_playbackHotkey = audio_shortcuts::Normalize(code);
-    SaveIntSetting(L"PlaybackHotkey", g_playbackHotkey);
-    return SyncPlaybackHotkey();
+void SetSwitchHotkey(bool playback, int code) {
+    (playback ? g_playbackHotkey : g_micHotkey) = audio_shortcuts::Normalize(code);
+    SaveIntSetting(playback ? L"PlaybackHotkey" : L"MicHotkey", playback ? g_playbackHotkey : g_micHotkey);
+    if (playback) SyncPlaybackHotkey();
+    else SyncMicHotkey();
 }
 
-// Records a new shortcut. The current one is released meanwhile, so pressing it in the dialog only records it.
-void PromptPlaybackHotkey() {
+// Records a new shortcut. Both shortcuts are released meanwhile, so pressing one in the dialog only records it.
+void PromptSwitchHotkey(bool playback) {
     if (g_settingsDialogOpen) return;
     g_settingsDialogOpen = true;
-    const int current = g_playbackHotkey;
-    g_playbackHotkey = 0;
-    SyncPlaybackHotkey();
-    g_playbackHotkey = current;
+    const wchar_t* title = playback ? T(L"Playback shortcut") : T(L"Microphone shortcut");
+    const int current = playback ? g_playbackHotkey : g_micHotkey;
+    const int other = playback ? g_micHotkey : g_playbackHotkey;
+    SuspendSwitchHotkeys();
     int code = 0;
-    if (!PromptHotkey(DialogOwner(), current, code)) {
-        SyncPlaybackHotkey();
-    } else if (!SetPlaybackHotkey(code)) {
-        MessageBoxW(DialogOwner(), T(L"This shortcut is already used by another program. Choose another one."),
-                    T(L"Playback shortcut"), MB_OK | MB_ICONWARNING | MB_SETFOREGROUND);
+    const bool picked = PromptHotkey(DialogOwner(), title, current, code);
+    const bool clash = picked && code == other;
+    if (picked && !clash) {
+        (playback ? g_playbackHotkey : g_micHotkey) = code;
+        SaveIntSetting(playback ? L"PlaybackHotkey" : L"MicHotkey", code);
+    }
+    const bool playbackOk = SyncPlaybackHotkey();
+    const bool micOk = SyncMicHotkey();
+    if (clash) {
+        MessageBoxW(DialogOwner(), T(L"You already use this shortcut for the other switch. Choose another one."), title,
+                    MB_OK | MB_ICONWARNING | MB_SETFOREGROUND);
+    } else if (picked && !(playback ? playbackOk : micOk)) {
+        MessageBoxW(DialogOwner(), T(L"This shortcut is already used by another program. Choose another one."), title,
+                    MB_OK | MB_ICONWARNING | MB_SETFOREGROUND);
     }
     g_settingsDialogOpen = false;
+}
+
+// "Not set", or how many devices a switch list holds.
+std::wstring CycleLabel(const std::vector<std::wstring>& cycle) {
+    if (cycle.empty()) return T(L"Not set");
+    return TF(L"{count} selected", { { L"count", std::to_wstring(cycle.size()) } });
 }
 
 // "Ctrl + Alt + H", with key names in the keyboard layout's language.
@@ -953,9 +971,14 @@ void RunCommand(UINT cmd, const MenuModel& model) {
         case ID_HEADSET_MIC_CLEAR: SetHeadsetMic(L"", L""); break;
         case ID_SECONDARY_MIC_CLEAR: SetSecondaryMic(L"", L""); break;
         case ID_DEFAULT_PLAYBACK_CLEAR: SetDefaultPlayback(L"", L""); break;
-        case ID_SECOND_PLAYBACK_CLEAR: SetSecondPlayback(L"", L""); break;
-        case ID_PLAYBACK_HOTKEY_OFF: SetPlaybackHotkey(0); break;
-        case ID_PLAYBACK_HOTKEY_SET: PromptPlaybackHotkey(); break;
+        case ID_PLAYBACK_HOTKEY_OFF: SetSwitchHotkey(true, 0); break;
+        case ID_PLAYBACK_HOTKEY_SET: PromptSwitchHotkey(true); break;
+        case ID_MIC_HOTKEY_OFF: SetSwitchHotkey(false, 0); break;
+        case ID_MIC_HOTKEY_SET: PromptSwitchHotkey(false); break;
+        case ID_SWITCH_NOTIFY:
+            g_switchNotify = !g_switchNotify;
+            SaveBoolSetting(L"SwitchNotify", g_switchNotify);
+            break;
         case ID_MODE_WIDGET:
         case ID_MODE_MYFINDER:
             if (g_myFinder != (cmd == ID_MODE_MYFINDER)) {
@@ -1091,11 +1114,12 @@ void RunCommand(UINT cmd, const MenuModel& model) {
                     SetDefaultPlayback(p.id, p.name);
                     break;
                 }
-                case command_routing::IndexedRangeKind::SecondPlayback: {
-                    const auto& p = model.playbacks[indexed.index];
-                    SetSecondPlayback(p.id, p.name);
+                case command_routing::IndexedRangeKind::PlaybackCycle:
+                    ToggleCycleDevice(true, model.playbacks[indexed.index].id);
                     break;
-                }
+                case command_routing::IndexedRangeKind::MicCycle:
+                    ToggleCycleDevice(false, model.mics[indexed.index].id);
+                    break;
                 case command_routing::IndexedRangeKind::None:
                 default:
                     break;
@@ -1571,22 +1595,27 @@ void PanelBuild(panel::Model& out) {
               T(L"Used when your headset is turned on and connected"));
     addChoice(gen, ID_POPUP_SECONDARY_MIC, T(L"Secondary microphone"), secondaryMicLabel, !g_autoMicSwitch.load(), false,
               0, T(L"Used when your headset is turned off or disconnected"));
+    addChoice(gen, ID_POPUP_MIC_CYCLE, T(L"Microphones to switch between"), CycleLabel(g_micCycle), false, true);
+    std::wstring micHotkeySub;
+    if (g_micCycle.empty()) micHotkeySub = T(L"Select microphones first");
+    else if (g_micCycle.size() > 1) micHotkeySub = T(L"Each press moves to the next connected device");
+    addChoice(gen, ID_POPUP_MIC_HOTKEY, T(L"Microphone shortcut"), PlaybackHotkeyLabel(g_micHotkey), g_micCycle.empty(),
+              false, 0, micHotkeySub);
 
     addHeader(gen, T(L"Default playback"));
     const std::wstring defaultPlaybackLabel = g_defaultPlaybackId.empty()
         ? std::wstring(T(L"Not set"))
         : mic_switch::DisplayNameForId(g_panelModel.playbacks, g_defaultPlaybackId, g_defaultPlaybackName);
     addChoice(gen, ID_POPUP_DEFAULT_PLAYBACK, T(L"Default playback device"), defaultPlaybackLabel, false, true);
-    const std::wstring secondPlaybackLabel = g_secondPlaybackId.empty()
-        ? std::wstring(T(L"Not set"))
-        : mic_switch::DisplayNameForId(g_panelModel.playbacks, g_secondPlaybackId, g_secondPlaybackName);
-    addChoice(gen, ID_POPUP_SECOND_PLAYBACK, T(L"Second playback device"), secondPlaybackLabel,
+    addChoice(gen, ID_POPUP_PLAYBACK_CYCLE, T(L"Other playback devices"), CycleLabel(g_playbackCycle),
               g_defaultPlaybackId.empty());
     std::wstring hotkeySub;
     if (g_defaultPlaybackId.empty()) hotkeySub = T(L"Select a default playback device first");
-    else if (!g_secondPlaybackId.empty()) hotkeySub = T(L"Switches between the two playback devices");
-    addChoice(gen, ID_POPUP_PLAYBACK_HOTKEY, T(L"Switch to default shortcut"), PlaybackHotkeyLabel(g_playbackHotkey),
+    else if (!g_playbackCycle.empty()) hotkeySub = T(L"Each press moves to the next connected device");
+    addChoice(gen, ID_POPUP_PLAYBACK_HOTKEY, T(L"Playback shortcut"), PlaybackHotkeyLabel(g_playbackHotkey),
               g_defaultPlaybackId.empty(), false, 0, hotkeySub);
+    addToggle(gen, ID_SWITCH_NOTIFY, T(L"Show the new device when switching"), g_switchNotify, false, false, true, 0,
+              T(L"Shows the name of the new playback device or microphone in a corner of the screen"));
 
     addHeader(gen, T(L"Advanced & Backup"));
     addToggle(gen, ID_LOCAL_API_PIPE, T(L"Local JSON pipe (\\\\.\\pipe\\TaskbarVitals)"), g_localApiPipe, false, false, true);
@@ -1994,45 +2023,72 @@ bool PanelBuildSubpage(UINT popupId, panel::SubpageModel& out) {
             return true;
         }
 
-        case ID_POPUP_DEFAULT_PLAYBACK:
-        case ID_POPUP_SECOND_PLAYBACK: {
-            const bool isFirst = (popupId == ID_POPUP_DEFAULT_PLAYBACK);
-            out.title = isFirst ? T(L"Default playback device") : T(L"Second playback device");
-            out.subtitle = isFirst ? T(L"Preferred audio output switched to when pressing the shortcut")
-                                   : T(L"The shortcut switches between this device and the default playback device");
-            const std::wstring& curId = isFirst ? g_defaultPlaybackId : g_secondPlaybackId;
-            const std::wstring& curName = isFirst ? g_defaultPlaybackName : g_secondPlaybackName;
-            const UINT clearId = isFirst ? ID_DEFAULT_PLAYBACK_CLEAR : ID_SECOND_PLAYBACK_CLEAR;
-            const UINT baseId = isFirst ? ID_DEFAULT_PLAYBACK_FIRST : ID_SECOND_PLAYBACK_FIRST;
+        case ID_POPUP_DEFAULT_PLAYBACK: {
+            out.title = T(L"Default playback device");
+            out.subtitle = T(L"Preferred audio output switched to when pressing the shortcut");
             g_panelModel.playbacks = mic_switch::ListPlaybackDevices();
             if (g_panelModel.playbacks.size() > 32) g_panelModel.playbacks.resize(32);
-            addOpt(panel::OptionKind::Radio, T(L"Not set"), clearId, curId.empty());
+            addOpt(panel::OptionKind::Radio, T(L"Not set"), ID_DEFAULT_PLAYBACK_CLEAR, g_defaultPlaybackId.empty());
             if (!g_panelModel.playbacks.empty()) addOpt(panel::OptionKind::Separator, L"", 0);
-            bool found = curId.empty();
+            bool found = g_defaultPlaybackId.empty();
             for (UINT i = 0; i < g_panelModel.playbacks.size(); ++i) {
                 const auto& p = g_panelModel.playbacks[i];
-                const bool sel = (p.id == curId);
+                const bool sel = (p.id == g_defaultPlaybackId);
                 if (sel) found = true;
-                addOpt(panel::OptionKind::Radio, p.name, baseId + i, sel, false, false,
+                addOpt(panel::OptionKind::Radio, p.name, ID_DEFAULT_PLAYBACK_FIRST + i, sel, false, false,
                        p.active ? L"" : T(L"Currently disconnected"));
             }
             if (!found) {
-                addOpt(panel::OptionKind::Radio, curName.empty() ? curId : curName,
+                addOpt(panel::OptionKind::Radio,
+                       g_defaultPlaybackName.empty() ? g_defaultPlaybackId : g_defaultPlaybackName,
                        0, true, true, false, T(L"Currently disconnected"));
             }
             return true;
         }
 
-        case ID_POPUP_PLAYBACK_HOTKEY:
-            out.title = T(L"Switch to default shortcut");
-            out.subtitle = T(L"Global keyboard shortcut to switch audio output to the default playback device");
-            addOpt(panel::OptionKind::Radio, T(L"Off"), ID_PLAYBACK_HOTKEY_OFF, g_playbackHotkey == 0);
-            if (g_playbackHotkey)
-                addOpt(panel::OptionKind::Radio, PlaybackHotkeyLabel(g_playbackHotkey), 0, true);
-            addOpt(panel::OptionKind::Separator, L"", 0);
-            addOpt(panel::OptionKind::Action, T(L"Set shortcut..."), ID_PLAYBACK_HOTKEY_SET, false, false, false,
-                   L"", 0xE765);
+        case ID_POPUP_PLAYBACK_CYCLE:
+        case ID_POPUP_MIC_CYCLE: {
+            const bool playback = (popupId == ID_POPUP_PLAYBACK_CYCLE);
+            out.title = playback ? T(L"Other playback devices") : T(L"Microphones to switch between");
+            out.subtitle = playback
+                ? T(L"The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones")
+                : T(L"The shortcut moves through the microphones you turn on here, skipping disconnected ones");
+            auto& devices = playback ? g_panelModel.playbacks : g_panelModel.mics;
+            devices = playback ? mic_switch::ListPlaybackDevices() : mic_switch::ListCaptureDevices();
+            if (devices.size() > 32) devices.resize(32);
+            const size_t listed = devices.size();
+            const auto& cycle = playback ? g_playbackCycle : g_micCycle;
+            // Devices Windows no longer lists stay here, so they can still be turned off.
+            for (const auto& id : cycle) {
+                if (devices.size() >= 32) break;
+                if (std::none_of(devices.begin(), devices.end(), [&](const auto& d) { return d.id == id; }))
+                    devices.push_back({ id, T(L"Device no longer available"), false });
+            }
+            const UINT base = playback ? ID_PLAYBACK_CYCLE_FIRST : ID_MIC_CYCLE_FIRST;
+            for (UINT i = 0; i < devices.size(); ++i) {
+                const auto& d = devices[i];
+                if (playback && d.id == g_defaultPlaybackId) continue;
+                const bool on = std::find(cycle.begin(), cycle.end(), d.id) != cycle.end();
+                addOpt(panel::OptionKind::Toggle, d.name, base + i, on, false, false,
+                       (d.active || i >= listed) ? L"" : T(L"Currently disconnected"));
+            }
             return true;
+        }
+
+        case ID_POPUP_PLAYBACK_HOTKEY:
+        case ID_POPUP_MIC_HOTKEY: {
+            const bool playback = (popupId == ID_POPUP_PLAYBACK_HOTKEY);
+            const int code = playback ? g_playbackHotkey : g_micHotkey;
+            out.title = playback ? T(L"Playback shortcut") : T(L"Microphone shortcut");
+            out.subtitle = playback ? T(L"Global keyboard shortcut that switches the audio output")
+                                    : T(L"Global keyboard shortcut that switches the microphone");
+            addOpt(panel::OptionKind::Radio, T(L"Off"), playback ? ID_PLAYBACK_HOTKEY_OFF : ID_MIC_HOTKEY_OFF, code == 0);
+            if (code) addOpt(panel::OptionKind::Radio, PlaybackHotkeyLabel(code), 0, true);
+            addOpt(panel::OptionKind::Separator, L"", 0);
+            addOpt(panel::OptionKind::Action, T(L"Set shortcut..."), playback ? ID_PLAYBACK_HOTKEY_SET : ID_MIC_HOTKEY_SET,
+                   false, false, false, L"", 0xE765);
+            return true;
+        }
 
         default:
             return false;

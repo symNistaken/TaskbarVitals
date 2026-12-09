@@ -557,21 +557,32 @@ Used when your headset is turned off or disconnected = Dùng khi tai nghe tắt 
 Currently disconnected = Hiện chưa kết nối
 Default playback = Phát mặc định
 Default playback device = Thiết bị phát mặc định
-Switch to default shortcut = Phím tắt chuyển sang mặc định
 Select a default playback device first = Hãy chọn thiết bị phát mặc định trước
 Preferred audio output switched to when pressing the shortcut = Đầu ra âm thanh ưu tiên khi nhấn phím tắt
-Global keyboard shortcut to switch audio output to the default playback device = Phím tắt toàn cục để chuyển đầu ra âm thanh sang thiết bị phát mặc định
+Global keyboard shortcut that switches the audio output = Phím tắt toàn cục để đổi đầu ra âm thanh
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Giữ loa luôn hoạt động
 Plays an inaudible sound so the speaker does not beep while idle = Phát âm thanh không nghe thấy để loa không kêu bíp khi rảnh
 
 # Second playback device and custom shortcut
-Second playback device = Thiết bị phát thứ hai
-The shortcut switches between this device and the default playback device = Phím tắt chuyển giữa thiết bị này và thiết bị phát mặc định
-Switches between the two playback devices = Chuyển giữa hai thiết bị phát
+Other playback devices = Thiết bị phát khác
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = Phím tắt đi từ thiết bị phát mặc định lần lượt qua các thiết bị bạn bật ở đây, bỏ qua thiết bị đã ngắt kết nối
+Each press moves to the next connected device = Mỗi lần nhấn chuyển sang thiết bị đã kết nối tiếp theo
 Set shortcut... = Đặt phím tắt...
 Playback shortcut = Phím tắt phát âm thanh
 Press the keys you want to use: = Nhấn các phím bạn muốn dùng:
 Use Ctrl or Alt with a key, or a function key. = Dùng Ctrl hoặc Alt kèm một phím, hoặc một phím chức năng.
 This shortcut is already used by another program. Choose another one. = Một chương trình khác đã dùng phím tắt này. Hãy chọn phím tắt khác.
+
+# Switching between several devices
+Microphones to switch between = Các micro để chuyển qua lại
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = Phím tắt lần lượt đi qua các micro bạn bật ở đây, bỏ qua micro đã ngắt kết nối
+Microphone shortcut = Phím tắt micro
+Global keyboard shortcut that switches the microphone = Phím tắt toàn cục để đổi micro
+Select microphones first = Hãy chọn micro trước
+Show the new device when switching = Hiện thiết bị mới khi chuyển
+Shows the name of the new playback device or microphone in a corner of the screen = Hiện tên thiết bị phát hoặc micro mới ở một góc màn hình
+You already use this shortcut for the other switch. Choose another one. = Bạn đã dùng phím tắt này cho lần chuyển kia. Hãy chọn phím tắt khác.
+Device no longer available = Thiết bị không còn khả dụng
+{count} selected = Đã chọn {count}

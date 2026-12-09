@@ -178,10 +178,13 @@ std::wstring g_secondaryMicId;
 std::wstring g_secondaryMicName;
 std::wstring g_defaultPlaybackId;
 std::wstring g_defaultPlaybackName;
-std::wstring g_secondPlaybackId;
-std::wstring g_secondPlaybackName;
+std::vector<std::wstring> g_playbackCycle;
+std::vector<std::wstring> g_micCycle;
 int g_playbackHotkey = 0;
+int g_micHotkey = 0;
+bool g_switchNotify = false;
 constexpr int HOTKEY_PLAYBACK_DEFAULT = 1;
+constexpr int HOTKEY_MIC_CYCLE = 2;
 bool g_polledDevicesOnce = false;
 int g_lastHeadsetState = -1;
 int g_lastHeadsetMicActive = -1;
@@ -242,12 +245,43 @@ void OnMicEndpointChanged() {
     RefreshSoon(500);
 }
 
-bool SyncPlaybackHotkey() {
+bool RegisterSwitchHotkey(int id, int code, bool usable) {
     if (!g_hwnd) return true;
+    UnregisterHotKey(g_hwnd, id);
+    if (g_demo || !code || !usable) return true;
+    const UINT mods = MOD_NOREPEAT | audio_shortcuts::Mods(code);
+    return RegisterHotKey(g_hwnd, id, mods, audio_shortcuts::Vk(code)) != FALSE;
+}
+
+bool SyncPlaybackHotkey() {
+    return RegisterSwitchHotkey(HOTKEY_PLAYBACK_DEFAULT, g_playbackHotkey, !g_defaultPlaybackId.empty());
+}
+
+bool SyncMicHotkey() {
+    return RegisterSwitchHotkey(HOTKEY_MIC_CYCLE, g_micHotkey, !g_micCycle.empty());
+}
+
+void SuspendSwitchHotkeys() {
+    if (!g_hwnd) return;
     UnregisterHotKey(g_hwnd, HOTKEY_PLAYBACK_DEFAULT);
-    if (g_demo || !g_playbackHotkey || g_defaultPlaybackId.empty()) return true;
-    const UINT mods = MOD_NOREPEAT | audio_shortcuts::Mods(g_playbackHotkey);
-    return RegisterHotKey(g_hwnd, HOTKEY_PLAYBACK_DEFAULT, mods, audio_shortcuts::Vk(g_playbackHotkey)) != FALSE;
+    UnregisterHotKey(g_hwnd, HOTKEY_MIC_CYCLE);
+}
+
+// A switch shortcut was pressed: make the next connected device in its list the Windows default.
+void SwitchToNextDevice(bool playback) {
+    const auto devices = playback ? mic_switch::ListPlaybackDevices() : mic_switch::ListCaptureDevices();
+    std::set<std::wstring> connected;
+    for (const auto& d : devices)
+        if (d.active) connected.insert(d.id);
+    std::vector<std::wstring> order;
+    if (playback) order.push_back(g_defaultPlaybackId);
+    for (const auto& id : playback ? g_playbackCycle : g_micCycle) order.push_back(id);
+    const std::wstring current =
+        playback ? mic_switch::DefaultPlaybackDeviceId() : mic_switch::DefaultCaptureDeviceId();
+    const std::wstring next = audio_shortcuts::NextInCycle(current, order, connected);
+    if (next.empty()) return;
+    const bool ok = playback ? mic_switch::SetDefaultPlaybackDevice(next) : mic_switch::SetDefaultCaptureDevice(next);
+    if (ok && g_switchNotify) ShowDeviceSwitchOsd(playback, mic_switch::DisplayNameForId(devices, next));
 }
 osd_policy::OsdMode g_osdMode = osd_policy::OsdMode::FullscreenOnly;
 osd_policy::OsdCorner g_osdCorner = osd_policy::OsdCorner::TopRight;
@@ -2110,10 +2144,8 @@ LRESULT CALLBACK WndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             OnMicEndpointChanged();
             return 0;
         case WM_HOTKEY:
-            if (wp == HOTKEY_PLAYBACK_DEFAULT && !g_demo && !g_defaultPlaybackId.empty()) {
-                mic_switch::SetDefaultPlaybackDevice(audio_shortcuts::PickTarget(
-                    mic_switch::DefaultPlaybackDeviceId(), g_defaultPlaybackId, g_secondPlaybackId));
-            }
+            if (wp == HOTKEY_PLAYBACK_DEFAULT && !g_demo && !g_defaultPlaybackId.empty()) SwitchToNextDevice(true);
+            if (wp == HOTKEY_MIC_CYCLE && !g_demo && !g_micCycle.empty()) SwitchToNextDevice(false);
             return 0;
         case WM_TIMER:
             if (wp == TIMER_DEBOUNCE) { KillTimer(h, TIMER_DEBOUNCE); SetEvent(g_refreshEvt); }
@@ -2505,9 +2537,11 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmdLine, int) {
     g_secondaryMicName = LoadStringSetting(L"SecondaryMicName");
     g_defaultPlaybackId = LoadStringSetting(L"DefaultPlaybackId");
     g_defaultPlaybackName = LoadStringSetting(L"DefaultPlaybackName");
-    g_secondPlaybackId = LoadStringSetting(L"SecondPlaybackId");
-    g_secondPlaybackName = LoadStringSetting(L"SecondPlaybackName");
+    g_playbackCycle = LoadStringList(L"PlaybackCycleDevices");
+    g_micCycle = LoadStringList(L"MicCycleDevices");
     g_playbackHotkey = audio_shortcuts::Normalize(LoadIntSetting(L"PlaybackHotkey", 0));
+    g_micHotkey = audio_shortcuts::Normalize(LoadIntSetting(L"MicHotkey", 0));
+    g_switchNotify = LoadBoolSetting(L"SwitchNotify", false);
     g_uiTheme = LoadUiTheme();
     i18n::Init();
     g_widgetMonitor = LoadWidgetMonitor();
@@ -2524,6 +2558,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmdLine, int) {
     Reconcile();
     if (!g_demo) mic_switch::StartEndpointWatcher(g_hwnd, WM_MIC_ENDPOINT_CHANGE);
     SyncPlaybackHotkey();
+    SyncMicHotkey();
     LoadKeepAwake();
     SyncKeepAwake();
     if (AnyReading()) TickSystemReadings(true);
@@ -2548,7 +2583,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmdLine, int) {
     // drain results posted after shutdown started
     while (PeekMessageW(&m, nullptr, WM_RESULTS, WM_RESULTS, PM_REMOVE)) delete reinterpret_cast<std::vector<DeviceStatus>*>(m.lParam);
     mic_switch::StopEndpointWatcher();
-    UnregisterHotKey(g_hwnd, HOTKEY_PLAYBACK_DEFAULT);
+    SuspendSwitchHotkeys();
     if (notify) UnregisterDeviceNotification(notify);
     if (radioNotify) UnregisterDeviceNotification(radioNotify);
     ClearBluetoothRadioWatches();

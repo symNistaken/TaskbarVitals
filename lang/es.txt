@@ -553,21 +553,32 @@ Used when your headset is turned off or disconnected = Se usa cuando los auricul
 Currently disconnected = Desconectado ahora
 Default playback = Reproducción predeterminada
 Default playback device = Dispositivo de reproducción predeterminado
-Switch to default shortcut = Atajo para cambiar al predeterminado
 Select a default playback device first = Elige primero un dispositivo de reproducción predeterminado
 Preferred audio output switched to when pressing the shortcut = Salida de audio preferida a la que se cambia al pulsar el atajo
-Global keyboard shortcut to switch audio output to the default playback device = Atajo de teclado global para cambiar la salida de audio al dispositivo de reproducción predeterminado
+Global keyboard shortcut that switches the audio output = Atajo de teclado global que cambia la salida de audio
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Mantener el altavoz activo
 Plays an inaudible sound so the speaker does not beep while idle = Reproduce un sonido inaudible para que el altavoz no pite en reposo
 
 # Second playback device and custom shortcut
-Second playback device = Segundo dispositivo de reproducción
-The shortcut switches between this device and the default playback device = El atajo alterna entre este dispositivo y el dispositivo de reproducción predeterminado
-Switches between the two playback devices = Alterna entre los dos dispositivos de reproducción
+Other playback devices = Otros dispositivos de reproducción
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = El atajo pasa del dispositivo de reproducción predeterminado a los que actives aquí, en orden, y omite los desconectados
+Each press moves to the next connected device = Cada pulsación pasa al siguiente dispositivo conectado
 Set shortcut... = Definir atajo...
 Playback shortcut = Atajo de reproducción
 Press the keys you want to use: = Pulsa las teclas que quieres usar:
 Use Ctrl or Alt with a key, or a function key. = Usa Ctrl o Alt con una tecla, o una tecla de función.
 This shortcut is already used by another program. Choose another one. = Otro programa ya usa este atajo. Elige otro.
+
+# Switching between several devices
+Microphones to switch between = Micrófonos entre los que alternar
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = El atajo pasa en orden por los micrófonos que actives aquí y omite los desconectados
+Microphone shortcut = Atajo del micrófono
+Global keyboard shortcut that switches the microphone = Atajo de teclado global que cambia el micrófono
+Select microphones first = Selecciona primero los micrófonos
+Show the new device when switching = Mostrar el nuevo dispositivo al cambiar
+Shows the name of the new playback device or microphone in a corner of the screen = Muestra el nombre del nuevo dispositivo de reproducción o micrófono en una esquina de la pantalla
+You already use this shortcut for the other switch. Choose another one. = Ya usas este atajo para el otro cambio. Elige otro.
+Device no longer available = El dispositivo ya no está disponible
+{count} selected = {count} seleccionados

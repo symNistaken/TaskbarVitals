@@ -544,21 +544,32 @@ Used when your headset is turned off or disconnected = ヘッドセットの電�
 Currently disconnected = 現在未接続
 Default playback = 既定の再生
 Default playback device = 既定の再生デバイス
-Switch to default shortcut = 既定に切り替えるショートカット
 Select a default playback device first = 先に既定の再生デバイスを選択してください
 Preferred audio output switched to when pressing the shortcut = ショートカットを押したときに切り替える音声出力
-Global keyboard shortcut to switch audio output to the default playback device = 音声出力を既定の再生デバイスに切り替えるグローバル ショートカット
+Global keyboard shortcut that switches the audio output = オーディオ出力を切り替えるグローバルショートカット
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = スピーカーをスリープさせない
 Plays an inaudible sound so the speaker does not beep while idle = 待機中にスピーカーが鳴らないよう、聞こえない音を再生します
 
 # Second playback device and custom shortcut
-Second playback device = 2台目の再生デバイス
-The shortcut switches between this device and the default playback device = ショートカットでこのデバイスと既定の再生デバイスを切り替えます
-Switches between the two playback devices = 2台の再生デバイスを切り替えます
+Other playback devices = その他の再生デバイス
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = ショートカットは既定の再生デバイスから、ここでオンにしたデバイスを順に切り替えます。未接続のものは飛ばします
+Each press moves to the next connected device = 押すたびに次の接続中のデバイスに切り替えます
 Set shortcut... = ショートカットを設定...
 Playback shortcut = 再生ショートカット
 Press the keys you want to use: = 使用するキーを押してください:
 Use Ctrl or Alt with a key, or a function key. = Ctrl または Alt とキーの組み合わせか、ファンクションキーを使ってください。
 This shortcut is already used by another program. Choose another one. = このショートカットは別のプログラムが使用中です。別のものを選んでください。
+
+# Switching between several devices
+Microphones to switch between = 切り替えるマイク
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = ショートカットはここでオンにしたマイクを順に切り替えます。未接続のものは飛ばします
+Microphone shortcut = マイクのショートカット
+Global keyboard shortcut that switches the microphone = マイクを切り替えるグローバルショートカット
+Select microphones first = 先にマイクを選択してください
+Show the new device when switching = 切り替え時に新しいデバイスを表示
+Shows the name of the new playback device or microphone in a corner of the screen = 新しい再生デバイスまたはマイクの名前を画面の隅に表示します
+You already use this shortcut for the other switch. Choose another one. = このショートカットはもう一方の切り替えで使用中です。別のものを選んでください。
+Device no longer available = デバイスはもう利用できません
+{count} selected = {count} 件選択

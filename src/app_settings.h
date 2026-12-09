@@ -30,6 +30,9 @@ bool LoadBoolSetting(const wchar_t* name, bool defaultVal);
 void SaveBoolSetting(const wchar_t* name, bool on);
 std::wstring LoadStringSetting(const wchar_t* name, const wchar_t* defaultVal = L"");
 void SaveStringSetting(const wchar_t* name, const std::wstring& v);
+// Ordered string lists kept as REG_MULTI_SZ; an empty list deletes the value.
+std::vector<std::wstring> LoadStringList(const wchar_t* name);
+void SaveStringList(const wchar_t* name, const std::vector<std::wstring>& items);
 int LoadIntSetting(const wchar_t* name, int defaultVal = 0);
 void SaveIntSetting(const wchar_t* name, int v);
 void LoadAlertThresholds();

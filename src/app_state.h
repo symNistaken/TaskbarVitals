@@ -193,9 +193,11 @@ extern std::wstring g_secondaryMicId;
 extern std::wstring g_secondaryMicName;
 extern std::wstring g_defaultPlaybackId;
 extern std::wstring g_defaultPlaybackName;
-extern std::wstring g_secondPlaybackId;
-extern std::wstring g_secondPlaybackName;
+extern std::vector<std::wstring> g_playbackCycle;  // other playback endpoint IDs the shortcut moves through, in order
+extern std::vector<std::wstring> g_micCycle;       // microphone endpoint IDs the mic shortcut moves through
 extern int g_playbackHotkey;  // audio_shortcuts packed code, 0 = off
+extern int g_micHotkey;       // audio_shortcuts packed code, 0 = off
+extern bool g_switchNotify;   // show the new device in the corner when a shortcut switches
 extern bool g_settingsDialogOpen;
 extern osd_policy::OsdMode g_osdMode;
 extern osd_policy::OsdCorner g_osdCorner;
@@ -256,7 +258,10 @@ void StartNetSpeedTest();
 void StartRamClean();
 void OnRamCleaned(WPARAM outcome, LPARAM freedMb);
 void SyncAutoMicSwitch(bool resetApplied = false);
-// Registers the playback shortcut; false when it is set but another program already owns the combination.
+// Register the switch shortcuts; false when one is set but another program already owns the combination.
 bool SyncPlaybackHotkey();
+bool SyncMicHotkey();
+// Releases both switch shortcuts, so a dialog can record them; Sync* registers them again.
+void SuspendSwitchHotkeys();
 
 }  // namespace app

@@ -544,21 +544,32 @@ Used when your headset is turned off or disconnected = Używany, gdy zestaw jest
 Currently disconnected = Obecnie rozłączony
 Default playback = Domyślne odtwarzanie
 Default playback device = Domyślne urządzenie odtwarzania
-Switch to default shortcut = Skrót przełączania na domyślne
 Select a default playback device first = Najpierw wybierz domyślne urządzenie odtwarzania
 Preferred audio output switched to when pressing the shortcut = Preferowane wyjście audio, na które przełącza skrót
-Global keyboard shortcut to switch audio output to the default playback device = Globalny skrót klawiszowy przełączający wyjście audio na domyślne urządzenie odtwarzania
+Global keyboard shortcut that switches the audio output = Globalny skrót klawiszowy zmieniający wyjście audio
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Utrzymuj głośnik w gotowości
 Plays an inaudible sound so the speaker does not beep while idle = Odtwarza niesłyszalny dźwięk, aby głośnik nie pikał w bezczynności
 
 # Second playback device and custom shortcut
-Second playback device = Drugie urządzenie odtwarzania
-The shortcut switches between this device and the default playback device = Skrót przełącza między tym urządzeniem a domyślnym urządzeniem odtwarzania
-Switches between the two playback devices = Przełącza między dwoma urządzeniami odtwarzania
+Other playback devices = Inne urządzenia odtwarzania
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = Skrót przechodzi od domyślnego urządzenia odtwarzania kolejno przez włączone tutaj, pomijając odłączone
+Each press moves to the next connected device = Każde naciśnięcie przełącza na następne podłączone urządzenie
 Set shortcut... = Ustaw skrót...
 Playback shortcut = Skrót odtwarzania
 Press the keys you want to use: = Naciśnij klawisze, których chcesz używać:
 Use Ctrl or Alt with a key, or a function key. = Użyj Ctrl lub Alt z klawiszem albo klawisza funkcyjnego.
 This shortcut is already used by another program. Choose another one. = Ten skrót jest już używany przez inny program. Wybierz inny.
+
+# Switching between several devices
+Microphones to switch between = Mikrofony do przełączania
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = Skrót przechodzi kolejno przez włączone tutaj mikrofony, pomijając odłączone
+Microphone shortcut = Skrót mikrofonu
+Global keyboard shortcut that switches the microphone = Globalny skrót klawiszowy zmieniający mikrofon
+Select microphones first = Najpierw wybierz mikrofony
+Show the new device when switching = Pokazuj nowe urządzenie przy przełączaniu
+Shows the name of the new playback device or microphone in a corner of the screen = Pokazuje nazwę nowego urządzenia odtwarzania lub mikrofonu w rogu ekranu
+You already use this shortcut for the other switch. Choose another one. = Używasz już tego skrótu do drugiego przełączania. Wybierz inny.
+Device no longer available = Urządzenie nie jest już dostępne
+{count} selected = Wybrano: {count}

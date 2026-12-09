@@ -553,21 +553,32 @@ Used when your headset is turned off or disconnected = Akkor használt, ha a hea
 Currently disconnected = Jelenleg nincs csatlakoztatva
 Default playback = Alapértelmezett lejátszás
 Default playback device = Alapértelmezett lejátszóeszköz
-Switch to default shortcut = Billentyűparancs az alapértelmezetthez
 Select a default playback device first = Előbb válassz alapértelmezett lejátszóeszközt
 Preferred audio output switched to when pressing the shortcut = Az előnyben részesített hangkimenet, amelyre a billentyűparancs vált
-Global keyboard shortcut to switch audio output to the default playback device = Globális billentyűparancs, amely a hangkimenetet az alapértelmezett lejátszóeszközre váltja
+Global keyboard shortcut that switches the audio output = Globális billentyűparancs, amely a hangkimenetet váltja
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Hangszóró ébren tartása
 Plays an inaudible sound so the speaker does not beep while idle = Nem hallható hangot játszik le, hogy a hangszóró ne sípoljon tétlenül
 
 # Second playback device and custom shortcut
-Second playback device = Második lejátszóeszköz
-The shortcut switches between this device and the default playback device = A billentyűparancs vált ezen eszköz és az alapértelmezett lejátszóeszköz között
-Switches between the two playback devices = Vált a két lejátszóeszköz között
+Other playback devices = További lejátszóeszközök
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = A billentyűparancs az alapértelmezett lejátszóeszköztől sorban végigmegy az itt bekapcsoltakon, a nem csatlakozókat kihagyja
+Each press moves to the next connected device = Minden lenyomás a következő csatlakoztatott eszközre vált
 Set shortcut... = Billentyűparancs megadása...
 Playback shortcut = Lejátszási billentyűparancs
 Press the keys you want to use: = Nyomd le a használni kívánt billentyűket:
 Use Ctrl or Alt with a key, or a function key. = Használj Ctrl vagy Alt billentyűt egy másikkal, vagy egy funkcióbillentyűt.
 This shortcut is already used by another program. Choose another one. = Ezt a billentyűparancsot már egy másik program használja. Válassz másikat.
+
+# Switching between several devices
+Microphones to switch between = Mikrofonok, amelyek között váltani lehet
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = A billentyűparancs sorban végigmegy az itt bekapcsolt mikrofonokon, a nem csatlakozókat kihagyja
+Microphone shortcut = Mikrofon billentyűparancs
+Global keyboard shortcut that switches the microphone = Globális billentyűparancs, amely a mikrofont váltja
+Select microphones first = Előbb válassz mikrofonokat
+Show the new device when switching = Új eszköz megjelenítése váltáskor
+Shows the name of the new playback device or microphone in a corner of the screen = Megjeleníti az új lejátszóeszköz vagy mikrofon nevét a képernyő egyik sarkában
+You already use this shortcut for the other switch. Choose another one. = Ezt a billentyűparancsot már a másik váltáshoz használod. Válassz másikat.
+Device no longer available = Az eszköz már nem érhető el
+{count} selected = {count} kiválasztva

@@ -545,21 +545,32 @@ Used when your headset is turned off or disconnected = Kulaklık kapalı veya ba
 Currently disconnected = Şu anda bağlı değil
 Default playback = Varsayılan ses çıkışı
 Default playback device = Varsayılan ses çıkış cihazı
-Switch to default shortcut = Varsayılana geçiş kısayolu
 Select a default playback device first = Önce varsayılan bir ses çıkış cihazı seçin
 Preferred audio output switched to when pressing the shortcut = Kısayola basıldığında geçilecek tercih edilen ses çıkışı
-Global keyboard shortcut to switch audio output to the default playback device = Ses çıkışını varsayılan cihaza geçiren genel klavye kısayolu
+Global keyboard shortcut that switches the audio output = Ses çıkışını değiştiren genel klavye kısayolu
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Hoparlörü uyanık tut
 Plays an inaudible sound so the speaker does not beep while idle = Hoparlör boştayken bip sesi çıkarmasın diye duyulmayan bir ses çalar
 
 # Second playback device and custom shortcut
-Second playback device = İkinci ses çıkış cihazı
-The shortcut switches between this device and the default playback device = Kısayol bu cihazla varsayılan ses çıkış cihazı arasında geçiş yapar
-Switches between the two playback devices = İki ses çıkış cihazı arasında geçiş yapar
+Other playback devices = Diğer ses çıkış cihazları
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = Kısayol varsayılan ses çıkış cihazından başlayıp burada açtıkların arasında sırayla geçer, bağlı olmayanları atlar
+Each press moves to the next connected device = Her basışta sıradaki bağlı cihaza geçer
 Set shortcut... = Kısayol belirle...
 Playback shortcut = Ses çıkışı kısayolu
 Press the keys you want to use: = Kullanmak istediğin tuşlara bas:
 Use Ctrl or Alt with a key, or a function key. = Bir tuşla birlikte Ctrl ya da Alt kullan veya bir F tuşu seç.
 This shortcut is already used by another program. Choose another one. = Bu kısayolu başka bir program kullanıyor. Başka bir kısayol seç.
+
+# Switching between several devices
+Microphones to switch between = Arasında geçilecek mikrofonlar
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = Kısayol burada açtığın mikrofonlar arasında sırayla geçer, bağlı olmayanları atlar
+Microphone shortcut = Mikrofon kısayolu
+Global keyboard shortcut that switches the microphone = Mikrofonu değiştiren genel klavye kısayolu
+Select microphones first = Önce mikrofon seç
+Show the new device when switching = Geçişte yeni cihazı göster
+Shows the name of the new playback device or microphone in a corner of the screen = Yeni ses çıkış cihazının ya da mikrofonun adını ekranın bir köşesinde gösterir
+You already use this shortcut for the other switch. Choose another one. = Bu kısayolu zaten diğer geçiş için kullanıyorsun. Başka bir kısayol seç.
+Device no longer available = Cihaz artık yok
+{count} selected = {count} seçili

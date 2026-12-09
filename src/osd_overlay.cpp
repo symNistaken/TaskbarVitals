@@ -409,7 +409,7 @@ void Show(HINSTANCE inst, wchar_t glyph, const std::wstring& deviceName, int per
     const Mask iconMask = RenderMask(std::wstring(1, iconChar), iconFont, cardLight);
     const Mask nameMask = RenderMask(deviceName, nameFont, cardLight, px(220));
     const int clampedPct = std::clamp(percent, 0, 100);
-    const Mask pctMask = RenderMask(std::to_wstring(clampedPct) + L"%", pctFont, cardLight);
+    const Mask pctMask = percent < 0 ? Mask{} : RenderMask(std::to_wstring(clampedPct) + L"%", pctFont, cardLight);
 
     if (iconFont) DeleteObject(iconFont);
     if (nameFont) DeleteObject(nameFont);

@@ -552,21 +552,32 @@ Used when your headset is turned off or disconnected = Används när headsetet �
 Currently disconnected = Inte ansluten just nu
 Default playback = Standarduppspelning
 Default playback device = Standardenhet för uppspelning
-Switch to default shortcut = Kortkommando till standardenheten
 Select a default playback device first = Välj först en standardenhet för uppspelning
 Preferred audio output switched to when pressing the shortcut = Önskad ljudutgång som kortkommandot byter till
-Global keyboard shortcut to switch audio output to the default playback device = Globalt kortkommando som byter ljudutgången till standardenheten för uppspelning
+Global keyboard shortcut that switches the audio output = Globalt kortkommando som byter ljudutgång
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Håll högtalaren vaken
 Plays an inaudible sound so the speaker does not beep while idle = Spelar ett ohörbart ljud så att högtalaren inte piper när den är inaktiv
 
 # Second playback device and custom shortcut
-Second playback device = Andra uppspelningsenhet
-The shortcut switches between this device and the default playback device = Kortkommandot växlar mellan den här enheten och standardenheten för uppspelning
-Switches between the two playback devices = Växlar mellan de två uppspelningsenheterna
+Other playback devices = Andra uppspelningsenheter
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = Kortkommandot går från standardenheten för uppspelning i tur och ordning genom de du slår på här och hoppar över frånkopplade
+Each press moves to the next connected device = Varje tryck växlar till nästa anslutna enhet
 Set shortcut... = Ange kortkommando...
 Playback shortcut = Kortkommando för uppspelning
 Press the keys you want to use: = Tryck på tangenterna du vill använda:
 Use Ctrl or Alt with a key, or a function key. = Använd Ctrl eller Alt med en tangent, eller en funktionstangent.
 This shortcut is already used by another program. Choose another one. = Ett annat program använder redan det här kortkommandot. Välj ett annat.
+
+# Switching between several devices
+Microphones to switch between = Mikrofoner att växla mellan
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = Kortkommandot går i tur och ordning genom mikrofonerna du slår på här och hoppar över frånkopplade
+Microphone shortcut = Kortkommando för mikrofon
+Global keyboard shortcut that switches the microphone = Globalt kortkommando som byter mikrofon
+Select microphones first = Välj mikrofoner först
+Show the new device when switching = Visa den nya enheten vid byte
+Shows the name of the new playback device or microphone in a corner of the screen = Visar namnet på den nya uppspelningsenheten eller mikrofonen i ett hörn av skärmen
+You already use this shortcut for the other switch. Choose another one. = Du använder redan det här kortkommandot för det andra bytet. Välj ett annat.
+Device no longer available = Enheten är inte längre tillgänglig
+{count} selected = {count} valda

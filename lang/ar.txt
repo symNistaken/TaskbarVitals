@@ -545,21 +545,32 @@ Used when your headset is turned off or disconnected = يُستخدم عندما
 Currently disconnected = غير متصل حاليًا
 Default playback = التشغيل الافتراضي
 Default playback device = جهاز التشغيل الافتراضي
-Switch to default shortcut = اختصار التبديل إلى الافتراضي
 Select a default playback device first = اختر جهاز تشغيل افتراضيًا أولًا
 Preferred audio output switched to when pressing the shortcut = مخرج الصوت المفضل الذي يتم التبديل إليه عند الضغط على الاختصار
-Global keyboard shortcut to switch audio output to the default playback device = اختصار لوحة مفاتيح عام لتبديل مخرج الصوت إلى جهاز التشغيل الافتراضي
+Global keyboard shortcut that switches the audio output = اختصار لوحة مفاتيح عام يبدّل مخرج الصوت
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = إبقاء مكبر الصوت نشطًا
 Plays an inaudible sound so the speaker does not beep while idle = يشغّل صوتًا غير مسموع حتى لا يصدر مكبر الصوت صفيرًا أثناء الخمول
 
 # Second playback device and custom shortcut
-Second playback device = جهاز التشغيل الثاني
-The shortcut switches between this device and the default playback device = ينقل الاختصار بين هذا الجهاز وجهاز التشغيل الافتراضي
-Switches between the two playback devices = ينقل بين جهازي التشغيل
+Other playback devices = أجهزة تشغيل أخرى
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = ينتقل الاختصار من جهاز التشغيل الافتراضي إلى الأجهزة التي تفعّلها هنا بالترتيب، ويتخطى غير المتصلة
+Each press moves to the next connected device = كل ضغطة تنتقل إلى الجهاز المتصل التالي
 Set shortcut... = تعيين اختصار...
 Playback shortcut = اختصار التشغيل
 Press the keys you want to use: = اضغط على المفاتيح التي تريد استخدامها:
 Use Ctrl or Alt with a key, or a function key. = استخدم Ctrl أو Alt مع مفتاح، أو مفتاح وظيفة.
 This shortcut is already used by another program. Choose another one. = يستخدم برنامج آخر هذا الاختصار بالفعل. اختر اختصارًا آخر.
+
+# Switching between several devices
+Microphones to switch between = الميكروفونات التي يتم التبديل بينها
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = ينتقل الاختصار بالترتيب بين الميكروفونات التي تفعّلها هنا، ويتخطى غير المتصلة
+Microphone shortcut = اختصار الميكروفون
+Global keyboard shortcut that switches the microphone = اختصار لوحة مفاتيح عام يبدّل الميكروفون
+Select microphones first = اختر الميكروفونات أولاً
+Show the new device when switching = إظهار الجهاز الجديد عند التبديل
+Shows the name of the new playback device or microphone in a corner of the screen = يعرض اسم جهاز التشغيل أو الميكروفون الجديد في زاوية الشاشة
+You already use this shortcut for the other switch. Choose another one. = أنت تستخدم هذا الاختصار بالفعل للتبديل الآخر. اختر اختصارًا آخر.
+Device no longer available = الجهاز لم يعد متاحًا
+{count} selected = {count} محدد

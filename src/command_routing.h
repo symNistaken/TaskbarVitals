@@ -44,10 +44,11 @@ enum MenuId : unsigned int {
     ID_POPUP_IGNORED, ID_POPUP_ALERT_SOUND, ID_POPUP_EVENING_REMINDER, ID_POPUP_UI_THEME,
     ID_POPUP_TASKBAR_PRESET, ID_POPUP_QUIET_HOURS,
     ID_POPUP_HEADSET_MIC, ID_POPUP_SECONDARY_MIC,
-    ID_POPUP_DEFAULT_PLAYBACK, ID_POPUP_PLAYBACK_HOTKEY, ID_POPUP_SECOND_PLAYBACK,
+    ID_POPUP_DEFAULT_PLAYBACK, ID_POPUP_PLAYBACK_HOTKEY, ID_POPUP_PLAYBACK_CYCLE,
+    ID_POPUP_MIC_CYCLE, ID_POPUP_MIC_HOTKEY,
     ID_DEFAULT_PLAYBACK_FIRST = 840,  // "Default playback device": ID_DEFAULT_PLAYBACK_FIRST + 0..31
     ID_UNIGNORE_FIRST = 900,  // "Ignored devices...": up to 64 entries (900..963)
-    ID_SECOND_PLAYBACK_FIRST = 964,  // "Second playback device": ID_SECOND_PLAYBACK_FIRST + 0..31
+    ID_PLAYBACK_CYCLE_FIRST = 964,  // "Other playback devices": ID_PLAYBACK_CYCLE_FIRST + 0..31
     ID_UPDATE = 200, ID_AUTO_UPDATE, ID_EXPORT_SETTINGS, ID_IMPORT_SETTINGS, ID_POLL_LESS_FULLSCREEN, ID_LOCAL_API_PIPE, ID_OPEN_FLYOUT,
     ID_UI_THEME_GLASS_DARK, ID_UI_THEME_FLUENT_DARK, ID_UI_THEME_FLUENT_LIGHT, ID_UI_THEME_FLUENT_SYSTEM,
     ID_TEST_ALERT, ID_RESET_SETTINGS,
@@ -55,11 +56,12 @@ enum MenuId : unsigned int {
     ID_QUIET_HOURS_OFF, ID_QUIET_HOURS_22_08, ID_QUIET_HOURS_23_07, ID_QUIET_HOURS_00_08, ID_QUIET_HOURS_FULLSCREEN,
     ID_CLEAN_RAM, ID_CLEAN_RAM_HEAVY,
     ID_AUTO_MIC_SWITCH, ID_HEADSET_MIC_CLEAR, ID_SECONDARY_MIC_CLEAR, ID_DEFAULT_PLAYBACK_CLEAR,
-    ID_SECOND_PLAYBACK_CLEAR, ID_PLAYBACK_HOTKEY_OFF, ID_PLAYBACK_HOTKEY_SET,
+    ID_PLAYBACK_HOTKEY_OFF, ID_PLAYBACK_HOTKEY_SET, ID_MIC_HOTKEY_OFF, ID_MIC_HOTKEY_SET, ID_SWITCH_NOTIFY,
     ID_HEADSET_MIC_FIRST = 240,    // "Headset microphone": ID_HEADSET_MIC_FIRST + 0..31
     ID_MONITOR_ALL = 300, ID_MONITOR_MAIN, ID_MONITOR_FIRST,  // "Show the widget on": ID_MONITOR_FIRST + 0..31
     ID_SECONDARY_MIC_FIRST = 340,  // "Secondary microphone": ID_SECONDARY_MIC_FIRST + 0..31
     ID_LANG_AUTO = 400, ID_LANG_ADD, ID_LANG_FIRST,  // "Language": ID_LANG_FIRST + 0..63
+    ID_MIC_CYCLE_FIRST = 466,  // "Microphones to switch between": ID_MIC_CYCLE_FIRST + 0..31
     ID_DEVICE_FIRST = 1000
 };
 
@@ -131,7 +133,8 @@ enum class IndexedRangeKind {
     HeadsetMic,
     SecondaryMic,
     DefaultPlayback,
-    SecondPlayback,
+    PlaybackCycle,
+    MicCycle,
 };
 
 struct IndexedCommand {
@@ -179,7 +182,8 @@ inline IndexedCommand DecodeIndexedCommand(unsigned int cmd,
     if (matchRange(ID_HEADSET_MIC_FIRST, micCount, IndexedRangeKind::HeadsetMic, out)) return out;
     if (matchRange(ID_SECONDARY_MIC_FIRST, micCount, IndexedRangeKind::SecondaryMic, out)) return out;
     if (matchRange(ID_DEFAULT_PLAYBACK_FIRST, playbackCount, IndexedRangeKind::DefaultPlayback, out)) return out;
-    if (matchRange(ID_SECOND_PLAYBACK_FIRST, playbackCount, IndexedRangeKind::SecondPlayback, out)) return out;
+    if (matchRange(ID_PLAYBACK_CYCLE_FIRST, playbackCount, IndexedRangeKind::PlaybackCycle, out)) return out;
+    if (matchRange(ID_MIC_CYCLE_FIRST, micCount, IndexedRangeKind::MicCycle, out)) return out;
     return {};
 }
 

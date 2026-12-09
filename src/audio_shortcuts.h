@@ -1,7 +1,9 @@
 #pragma once
 // The playback-device shortcut: how a user-chosen key combination is stored, and which device a press
 // switches to. Plain C++ so it can be tested without Windows.
+#include <set>
 #include <string>
+#include <vector>
 
 namespace audio_shortcuts {
 
@@ -54,12 +56,24 @@ inline int Normalize(int stored) {
 // Accepted on import: off, a legacy preset or a usable packed code.
 inline bool IsStorable(int stored) { return stored == 0 || Normalize(stored) != 0; }
 
-// Which device a shortcut press switches to. With no second device it is always the default one. With two it
-// goes to the second while the default one is playing, otherwise back to the default one. Endpoint IDs.
-inline std::wstring PickTarget(const std::wstring& current, const std::wstring& first, const std::wstring& second) {
-    if (first.empty()) return second;
-    if (second.empty() || second == first) return first;
-    return current == first ? second : first;
+// Which device a shortcut press switches to: the next connected entry after the current device, wrapping
+// around; from a device outside the list, the first connected entry. Empty when no other entry is connected.
+// Endpoint IDs.
+inline std::wstring NextInCycle(const std::wstring& current, const std::vector<std::wstring>& order,
+                                const std::set<std::wstring>& connected) {
+    const size_t n = order.size();
+    size_t start = 0;
+    for (size_t i = 0; i < n; ++i) {
+        if (order[i] == current) {
+            start = i + 1;
+            break;
+        }
+    }
+    for (size_t k = 0; k < n; ++k) {
+        const std::wstring& cand = order[(start + k) % n];
+        if (cand != current && connected.count(cand)) return cand;
+    }
+    return L"";
 }
 
 }  // namespace audio_shortcuts

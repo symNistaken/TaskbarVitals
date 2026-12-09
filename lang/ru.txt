@@ -544,21 +544,32 @@ Used when your headset is turned off or disconnected = Используется,
 Currently disconnected = Сейчас не подключено
 Default playback = Воспроизведение по умолчанию
 Default playback device = Устройство воспроизведения по умолчанию
-Switch to default shortcut = Сочетание клавиш для переключения
 Select a default playback device first = Сначала выберите устройство воспроизведения по умолчанию
 Preferred audio output switched to when pressing the shortcut = Предпочитаемый аудиовыход, на который переключает сочетание клавиш
-Global keyboard shortcut to switch audio output to the default playback device = Глобальное сочетание клавиш для переключения звука на устройство воспроизведения по умолчанию
+Global keyboard shortcut that switches the audio output = Глобальное сочетание клавиш для смены аудиовыхода
 
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Не давать колонке засыпать
 Plays an inaudible sound so the speaker does not beep while idle = Воспроизводит неслышимый звук, чтобы колонка не пищала в простое
 
 # Second playback device and custom shortcut
-Second playback device = Второе устройство воспроизведения
-The shortcut switches between this device and the default playback device = Сочетание клавиш переключает между этим устройством и устройством воспроизведения по умолчанию
-Switches between the two playback devices = Переключает между двумя устройствами воспроизведения
+Other playback devices = Другие устройства воспроизведения
+The shortcut moves from the default playback device through the ones you turn on here, skipping disconnected ones = Сочетание переключает от устройства воспроизведения по умолчанию по очереди на включённые здесь, пропуская отключённые
+Each press moves to the next connected device = Каждое нажатие переключает на следующее подключённое устройство
 Set shortcut... = Задать сочетание...
 Playback shortcut = Сочетание для воспроизведения
 Press the keys you want to use: = Нажмите нужные клавиши:
 Use Ctrl or Alt with a key, or a function key. = Используйте Ctrl или Alt с клавишей либо функциональную клавишу.
 This shortcut is already used by another program. Choose another one. = Это сочетание уже используется другой программой. Выберите другое.
+
+# Switching between several devices
+Microphones to switch between = Микрофоны для переключения
+The shortcut moves through the microphones you turn on here, skipping disconnected ones = Сочетание переключает по очереди включённые здесь микрофоны, пропуская отключённые
+Microphone shortcut = Сочетание для микрофона
+Global keyboard shortcut that switches the microphone = Глобальное сочетание клавиш для смены микрофона
+Select microphones first = Сначала выберите микрофоны
+Show the new device when switching = Показывать новое устройство при переключении
+Shows the name of the new playback device or microphone in a corner of the screen = Показывает название нового устройства воспроизведения или микрофона в углу экрана
+You already use this shortcut for the other switch. Choose another one. = Это сочетание уже используется для другого переключения. Выберите другое.
+Device no longer available = Устройство больше недоступно
+{count} selected = Выбрано: {count}
