@@ -549,7 +549,7 @@ Settings have been reset to defaults. = Налаштування скинуто 
 # Headset microphone auto-switch
 Headset microphone = Мікрофон гарнітури
 Auto-switch microphone with headset = Автоматично перемикати мікрофон разом із гарнітурою
-Switch to the headset mic when connected and to the secondary mic when disconnected = Перемикатися на мікрофон гарнітури під час підключення і на додатковий мікрофон після відключення
+When the headset turns on, Windows switches the microphone to it, and back to the secondary microphone (such as a webcam or desk mic) when it turns off = Коли гарнітура вмикається, Windows перемикає мікрофон на неї, а після вимкнення повертає додатковий мікрофон (наприклад, вебкамеру чи настільний)
 Secondary microphone = Додатковий мікрофон
 Not set = Не задано
 Used when your headset is turned on and connected = Використовується, коли гарнітура увімкнена й підключена
@@ -565,3 +565,13 @@ Global keyboard shortcut to switch audio output to the default playback device =
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Не давати колонці засинати
 Plays an inaudible sound so the speaker does not beep while idle = Відтворює нечутний звук, щоб колонка не пищала під час простою
+
+# Second playback device and custom shortcut
+Second playback device = Другий пристрій відтворення
+The shortcut switches between this device and the default playback device = Поєднання клавіш перемикає між цим пристроєм і пристроєм відтворення за замовчуванням
+Switches between the two playback devices = Перемикає між двома пристроями відтворення
+Set shortcut... = Задати поєднання...
+Playback shortcut = Поєднання для відтворення
+Press the keys you want to use: = Натисніть потрібні клавіші:
+Use Ctrl or Alt with a key, or a function key. = Використайте Ctrl або Alt з клавішею чи функціональну клавішу.
+This shortcut is already used by another program. Choose another one. = Це поєднання вже використовує інша програма. Виберіть інше.

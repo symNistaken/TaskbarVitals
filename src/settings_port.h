@@ -1,6 +1,7 @@
 #pragma once
 // Portable, Windows-independent settings JSON export/import validation and battery history CSV formatting.
 #include "alert_rules.h"
+#include "audio_shortcuts.h"
 #include "device_aliases.h"
 #include "history_model.h"
 #include "evening_reminder.h"
@@ -117,6 +118,8 @@ struct SettingsSnapshot {
     std::wstring secondaryMicName;
     std::wstring defaultPlaybackId;
     std::wstring defaultPlaybackName;
+    std::wstring secondPlaybackId;
+    std::wstring secondPlaybackName;
     std::wstring language;
     std::wstring ignoreDevices;
     std::set<std::wstring> hiddenDevices;
@@ -201,6 +204,8 @@ struct SettingsPresence {
     bool secondaryMicName = false;
     bool defaultPlaybackId = false;
     bool defaultPlaybackName = false;
+    bool secondPlaybackId = false;
+    bool secondPlaybackName = false;
     bool language = false;
     bool ignoreDevices = false;
     bool hiddenDevices = false;
@@ -344,7 +349,7 @@ inline bool ValidUiTheme(int v) {
 }
 
 inline bool ValidPlaybackHotkey(int v) {
-    return v >= 0 && v <= 5;
+    return audio_shortcuts::IsStorable(v);
 }
 
 inline bool ValidEveningReminderHour(int v) {
@@ -797,6 +802,8 @@ inline std::string SettingsToJson(const SettingsSnapshot& s) {
     lines.push_back("  \"SecondaryMicName\": " + detail::JsonQuotedWide(s.secondaryMicName));
     lines.push_back("  \"DefaultPlaybackId\": " + detail::JsonQuotedWide(s.defaultPlaybackId));
     lines.push_back("  \"DefaultPlaybackName\": " + detail::JsonQuotedWide(s.defaultPlaybackName));
+    lines.push_back("  \"SecondPlaybackId\": " + detail::JsonQuotedWide(s.secondPlaybackId));
+    lines.push_back("  \"SecondPlaybackName\": " + detail::JsonQuotedWide(s.secondPlaybackName));
     lines.push_back("  \"Language\": " + detail::JsonQuotedWide(s.language));
     lines.push_back("  \"IgnoreDevices\": " + detail::JsonQuotedWide(s.ignoreDevices));
 
@@ -945,7 +952,8 @@ inline bool ParseSettingsJson(const std::string& json, ParsedSettings& out) {
             }
         } else if (key == "HeadsetMicId" || key == "HeadsetMicName" ||
                    key == "SecondaryMicId" || key == "SecondaryMicName" ||
-                   key == "DefaultPlaybackId" || key == "DefaultPlaybackName") {
+                   key == "DefaultPlaybackId" || key == "DefaultPlaybackName" ||
+                   key == "SecondPlaybackId" || key == "SecondPlaybackName") {
             if (val.type == detail::JsonValue::Type::String && val.str.find('\0') == std::string::npos) {
                 std::wstring w = Utf8ToWide(val.str);
                 if (w.size() <= kMaxMonitorChars && detail::NoControlChars(w)) {
@@ -954,7 +962,9 @@ inline bool ParseSettingsJson(const std::string& json, ParsedSettings& out) {
                     else if (key == "SecondaryMicId") { out.values.secondaryMicId = std::move(w); out.has.secondaryMicId = true; }
                     else if (key == "SecondaryMicName") { out.values.secondaryMicName = std::move(w); out.has.secondaryMicName = true; }
                     else if (key == "DefaultPlaybackId") { out.values.defaultPlaybackId = std::move(w); out.has.defaultPlaybackId = true; }
-                    else { out.values.defaultPlaybackName = std::move(w); out.has.defaultPlaybackName = true; }
+                    else if (key == "DefaultPlaybackName") { out.values.defaultPlaybackName = std::move(w); out.has.defaultPlaybackName = true; }
+                    else if (key == "SecondPlaybackId") { out.values.secondPlaybackId = std::move(w); out.has.secondPlaybackId = true; }
+                    else { out.values.secondPlaybackName = std::move(w); out.has.secondPlaybackName = true; }
                     ++out.acceptedCount;
                 } else {
                     ++out.rejectedFields;

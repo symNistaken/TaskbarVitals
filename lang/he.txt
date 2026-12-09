@@ -537,7 +537,7 @@ Settings have been reset to defaults. = ההגדרות אופסו לברירת �
 # Headset microphone auto-switch
 Headset microphone = מיקרופון האוזניות
 Auto-switch microphone with headset = החלפת מיקרופון אוטומטית לפי האוזניות
-Switch to the headset mic when connected and to the secondary mic when disconnected = מעבר למיקרופון האוזניות כשהן מחוברות ולמיקרופון המשני כשהן מנותקות
+When the headset turns on, Windows switches the microphone to it, and back to the secondary microphone (such as a webcam or desk mic) when it turns off = כשהאוזניות נדלקות, Windows מעביר את המיקרופון אליהן, וכשהן נכבות חוזר למיקרופון המשני (כמו מצלמת רשת או מיקרופון שולחני)
 Secondary microphone = מיקרופון משני
 Not set = לא הוגדר
 Used when your headset is turned on and connected = בשימוש כשהאוזניות דלוקות ומחוברות
@@ -553,3 +553,13 @@ Global keyboard shortcut to switch audio output to the default playback device =
 # Keep a Bluetooth speaker awake
 Keep speaker awake = השאר את הרמקול ער
 Plays an inaudible sound so the speaker does not beep while idle = מנגן צליל לא נשמע כדי שהרמקול לא יצפצף במצב סרק
+
+# Second playback device and custom shortcut
+Second playback device = התקן השמעה שני
+The shortcut switches between this device and the default playback device = קיצור המקשים עובר בין ההתקן הזה לבין התקן ההשמעה המוגדר כברירת מחדל
+Switches between the two playback devices = עובר בין שני התקני ההשמעה
+Set shortcut... = הגדר קיצור מקשים...
+Playback shortcut = קיצור מקשים להשמעה
+Press the keys you want to use: = לחץ על המקשים שברצונך להשתמש בהם:
+Use Ctrl or Alt with a key, or a function key. = השתמש ב-Ctrl או ב-Alt עם מקש, או במקש פונקציה.
+This shortcut is already used by another program. Choose another one. = תוכנה אחרת כבר משתמשת בקיצור הזה. בחר קיצור אחר.

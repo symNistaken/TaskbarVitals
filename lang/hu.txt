@@ -545,7 +545,7 @@ Settings have been reset to defaults. = A beállítások visszaálltak az alapé
 # Headset microphone auto-switch
 Headset microphone = Headset mikrofon
 Auto-switch microphone with headset = Mikrofon automatikus váltása a headsettel
-Switch to the headset mic when connected and to the secondary mic when disconnected = Csatlakoztatáskor a headset mikrofonjára, leválasztáskor a másodlagos mikrofonra vált
+When the headset turns on, Windows switches the microphone to it, and back to the secondary microphone (such as a webcam or desk mic) when it turns off = Amikor a headset bekapcsol, a Windows átvált a mikrofonjára, kikapcsoláskor pedig vissza a másodlagos mikrofonra (pl. webkamera vagy asztali mikrofon)
 Secondary microphone = Másodlagos mikrofon
 Not set = Nincs beállítva
 Used when your headset is turned on and connected = Akkor használt, ha a headset be van kapcsolva és csatlakozik
@@ -561,3 +561,13 @@ Global keyboard shortcut to switch audio output to the default playback device =
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Hangszóró ébren tartása
 Plays an inaudible sound so the speaker does not beep while idle = Nem hallható hangot játszik le, hogy a hangszóró ne sípoljon tétlenül
+
+# Second playback device and custom shortcut
+Second playback device = Második lejátszóeszköz
+The shortcut switches between this device and the default playback device = A billentyűparancs vált ezen eszköz és az alapértelmezett lejátszóeszköz között
+Switches between the two playback devices = Vált a két lejátszóeszköz között
+Set shortcut... = Billentyűparancs megadása...
+Playback shortcut = Lejátszási billentyűparancs
+Press the keys you want to use: = Nyomd le a használni kívánt billentyűket:
+Use Ctrl or Alt with a key, or a function key. = Használj Ctrl vagy Alt billentyűt egy másikkal, vagy egy funkcióbillentyűt.
+This shortcut is already used by another program. Choose another one. = Ezt a billentyűparancsot már egy másik program használja. Válassz másikat.

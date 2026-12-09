@@ -544,7 +544,7 @@ Settings have been reset to defaults. = Inställningarna har återställts till 
 # Headset microphone auto-switch
 Headset microphone = Headsetmikrofon
 Auto-switch microphone with headset = Byt mikrofon automatiskt med headsetet
-Switch to the headset mic when connected and to the secondary mic when disconnected = Byter till headsetets mikrofon när det är anslutet och till reservmikrofonen när det är frånkopplat
+When the headset turns on, Windows switches the microphone to it, and back to the secondary microphone (such as a webcam or desk mic) when it turns off = När headsetet slås på byter Windows mikrofon till det och tillbaka till den andra mikrofonen (t.ex. webbkamera eller bordsmikrofon) när det stängs av
 Secondary microphone = Reservmikrofon
 Not set = Inte angiven
 Used when your headset is turned on and connected = Används när headsetet är på och anslutet
@@ -560,3 +560,13 @@ Global keyboard shortcut to switch audio output to the default playback device =
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Håll högtalaren vaken
 Plays an inaudible sound so the speaker does not beep while idle = Spelar ett ohörbart ljud så att högtalaren inte piper när den är inaktiv
+
+# Second playback device and custom shortcut
+Second playback device = Andra uppspelningsenhet
+The shortcut switches between this device and the default playback device = Kortkommandot växlar mellan den här enheten och standardenheten för uppspelning
+Switches between the two playback devices = Växlar mellan de två uppspelningsenheterna
+Set shortcut... = Ange kortkommando...
+Playback shortcut = Kortkommando för uppspelning
+Press the keys you want to use: = Tryck på tangenterna du vill använda:
+Use Ctrl or Alt with a key, or a function key. = Använd Ctrl eller Alt med en tangent, eller en funktionstangent.
+This shortcut is already used by another program. Choose another one. = Ett annat program använder redan det här kortkommandot. Välj ett annat.

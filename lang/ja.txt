@@ -536,7 +536,7 @@ Settings have been reset to defaults. = 設定を既定値にリセットしま�
 # Headset microphone auto-switch
 Headset microphone = ヘッドセットのマイク
 Auto-switch microphone with headset = ヘッドセットに合わせてマイクを自動で切り替える
-Switch to the headset mic when connected and to the secondary mic when disconnected = ヘッドセットの接続時はヘッドセットのマイクに、切断時はサブマイクに切り替えます
+When the headset turns on, Windows switches the microphone to it, and back to the secondary microphone (such as a webcam or desk mic) when it turns off = ヘッドセットの電源が入るとWindowsのマイクをヘッドセットに切り替え、電源が切れるとサブマイク（Webカメラや卓上マイクなど）に戻します
 Secondary microphone = サブマイク
 Not set = 未設定
 Used when your headset is turned on and connected = ヘッドセットの電源が入り、接続されているときに使用
@@ -552,3 +552,13 @@ Global keyboard shortcut to switch audio output to the default playback device =
 # Keep a Bluetooth speaker awake
 Keep speaker awake = スピーカーをスリープさせない
 Plays an inaudible sound so the speaker does not beep while idle = 待機中にスピーカーが鳴らないよう、聞こえない音を再生します
+
+# Second playback device and custom shortcut
+Second playback device = 2台目の再生デバイス
+The shortcut switches between this device and the default playback device = ショートカットでこのデバイスと既定の再生デバイスを切り替えます
+Switches between the two playback devices = 2台の再生デバイスを切り替えます
+Set shortcut... = ショートカットを設定...
+Playback shortcut = 再生ショートカット
+Press the keys you want to use: = 使用するキーを押してください:
+Use Ctrl or Alt with a key, or a function key. = Ctrl または Alt とキーの組み合わせか、ファンクションキーを使ってください。
+This shortcut is already used by another program. Choose another one. = このショートカットは別のプログラムが使用中です。別のものを選んでください。

@@ -545,7 +545,7 @@ Settings have been reset to defaults. = 設定已重設為預設值。
 # Headset microphone auto-switch
 Headset microphone = 耳機麥克風
 Auto-switch microphone with headset = 隨耳機自動切換麥克風
-Switch to the headset mic when connected and to the secondary mic when disconnected = 耳機連線時切換到耳機麥克風，中斷時切換到備用麥克風
+When the headset turns on, Windows switches the microphone to it, and back to the secondary microphone (such as a webcam or desk mic) when it turns off = 耳機開啟時，Windows 會將麥克風切換到耳機；耳機關閉時切回備用麥克風（例如網路攝影機或桌上型麥克風）
 Secondary microphone = 備用麥克風
 Not set = 未設定
 Used when your headset is turned on and connected = 耳機開啟並連線時使用
@@ -561,3 +561,13 @@ Global keyboard shortcut to switch audio output to the default playback device =
 # Keep a Bluetooth speaker awake
 Keep speaker awake = 保持喇叭喚醒
 Plays an inaudible sound so the speaker does not beep while idle = 播放聽不到的聲音，避免喇叭閒置時發出提示音
+
+# Second playback device and custom shortcut
+Second playback device = 第二個播放裝置
+The shortcut switches between this device and the default playback device = 快速鍵會在此裝置與預設播放裝置之間切換
+Switches between the two playback devices = 在兩個播放裝置之間切換
+Set shortcut... = 設定快速鍵...
+Playback shortcut = 播放快速鍵
+Press the keys you want to use: = 按下要使用的按鍵：
+Use Ctrl or Alt with a key, or a function key. = 請將 Ctrl 或 Alt 與一個按鍵搭配使用，或使用功能鍵。
+This shortcut is already used by another program. Choose another one. = 此快速鍵已被其他程式使用。請選擇其他快速鍵。

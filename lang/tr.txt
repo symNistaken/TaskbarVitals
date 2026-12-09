@@ -537,7 +537,7 @@ Settings have been reset to defaults. = Ayarlar varsayılan değerlere sıfırla
 # Headset microphone auto-switch
 Headset microphone = Kulaklık mikrofonu
 Auto-switch microphone with headset = Kulaklık durumuna göre mikrofonu otomatik değiştir
-Switch to the headset mic when connected and to the secondary mic when disconnected = Kulaklık bağlandığında kulaklık mikrofonuna, bağlantısı kesildiğinde ikincil mikrofona geç
+When the headset turns on, Windows switches the microphone to it, and back to the secondary microphone (such as a webcam or desk mic) when it turns off = Kulaklık açılınca Windows mikrofonu ona geçirir, kapanınca ikinci mikrofona (ör. kamera ya da masa mikrofonu) geri döner
 Secondary microphone = İkincil mikrofon
 Not set = Ayarlanmadı
 Used when your headset is turned on and connected = Kulaklık açık ve bağlıyken kullanılır
@@ -553,3 +553,13 @@ Global keyboard shortcut to switch audio output to the default playback device =
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Hoparlörü uyanık tut
 Plays an inaudible sound so the speaker does not beep while idle = Hoparlör boştayken bip sesi çıkarmasın diye duyulmayan bir ses çalar
+
+# Second playback device and custom shortcut
+Second playback device = İkinci ses çıkış cihazı
+The shortcut switches between this device and the default playback device = Kısayol bu cihazla varsayılan ses çıkış cihazı arasında geçiş yapar
+Switches between the two playback devices = İki ses çıkış cihazı arasında geçiş yapar
+Set shortcut... = Kısayol belirle...
+Playback shortcut = Ses çıkışı kısayolu
+Press the keys you want to use: = Kullanmak istediğin tuşlara bas:
+Use Ctrl or Alt with a key, or a function key. = Bir tuşla birlikte Ctrl ya da Alt kullan veya bir F tuşu seç.
+This shortcut is already used by another program. Choose another one. = Bu kısayolu başka bir program kullanıyor. Başka bir kısayol seç.

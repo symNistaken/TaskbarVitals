@@ -218,6 +218,19 @@ std::wstring DefaultCaptureDeviceId(int role) {
     return id;
 }
 
+std::wstring DefaultPlaybackDeviceId() {
+    std::wstring id;
+    HRESULT init = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+    IMMDeviceEnumerator* en = nullptr;
+    if (SUCCEEDED(CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_INPROC_SERVER,
+                                   __uuidof(IMMDeviceEnumerator), reinterpret_cast<void**>(&en))) && en) {
+        id = DefaultIdWithEnum(en, eRender, eConsole);
+        en->Release();
+    }
+    if (SUCCEEDED(init)) CoUninitialize();
+    return id;
+}
+
 bool SetDefaultCaptureDevice(const std::wstring& deviceId) {
     return SetDefaultEndpointForFlow(deviceId, eCapture);
 }

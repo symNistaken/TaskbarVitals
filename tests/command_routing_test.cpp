@@ -25,7 +25,11 @@ void TestIdRangesDoNotOverlap() {
     assert(ID_SYS_MOVE_FIRST + 16u <= ID_POPUP_CHARGE_LIMIT);
     assert(ID_POPUP_QUIET_HOURS < ID_UNIGNORE_FIRST);
     assert(ID_CLEAN_RAM_HEAVY < ID_MONITOR_ALL);
-    assert(ID_UNIGNORE_FIRST + 64u <= ID_DEVICE_FIRST);
+    assert(ID_UNIGNORE_FIRST + 64u <= ID_SECOND_PLAYBACK_FIRST);
+    assert(ID_SECOND_PLAYBACK_FIRST + 32u <= ID_DEVICE_FIRST);
+    assert(ID_DEFAULT_PLAYBACK_FIRST + 32u <= ID_UNIGNORE_FIRST);
+    assert(ID_POPUP_SECOND_PLAYBACK < ID_DEFAULT_PLAYBACK_FIRST);
+    assert(ID_PLAYBACK_HOTKEY_SET < ID_HEADSET_MIC_FIRST);
     assert(DEV_KEEP_AWAKE < DEV_STRIDE);
 }
 
@@ -113,8 +117,7 @@ void TestIndexedCommands() {
                                     /*monitorCount*/ 3,
                                     /*ignoredCount*/ 5,
                                     /*micCount*/ 4,
-                                    /*playbackCount*/ 4,
-                                    /*playbackHotkeyCount*/ 6);
+                                    /*playbackCount*/ 4);
     };
 
     assert(dec(ID_POSITION_FIRST).kind == IndexedRangeKind::TaskbarOffsetPreset && dec(ID_POSITION_FIRST).index == 0);
@@ -169,8 +172,8 @@ void TestIndexedCommands() {
     assert(dec(ID_DEFAULT_PLAYBACK_FIRST).kind == IndexedRangeKind::DefaultPlayback && dec(ID_DEFAULT_PLAYBACK_FIRST + 3u).index == 3);
     assert(dec(ID_DEFAULT_PLAYBACK_FIRST + 4u).kind == IndexedRangeKind::None);
 
-    assert(dec(ID_PLAYBACK_HOTKEY_FIRST).kind == IndexedRangeKind::PlaybackHotkey && dec(ID_PLAYBACK_HOTKEY_FIRST + 5u).index == 5);
-    assert(dec(ID_PLAYBACK_HOTKEY_FIRST + 6u).kind == IndexedRangeKind::None);
+    assert(dec(ID_SECOND_PLAYBACK_FIRST).kind == IndexedRangeKind::SecondPlayback && dec(ID_SECOND_PLAYBACK_FIRST + 3u).index == 3);
+    assert(dec(ID_SECOND_PLAYBACK_FIRST + 4u).kind == IndexedRangeKind::None);
 
     assert(dec(ID_REFRESH).kind == IndexedRangeKind::None);
 }

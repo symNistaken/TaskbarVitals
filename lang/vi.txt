@@ -549,7 +549,7 @@ Settings have been reset to defaults. = Cài đặt đã được khôi phục v
 # Headset microphone auto-switch
 Headset microphone = Micro tai nghe
 Auto-switch microphone with headset = Tự động chuyển micro theo tai nghe
-Switch to the headset mic when connected and to the secondary mic when disconnected = Chuyển sang micro tai nghe khi kết nối và sang micro phụ khi ngắt kết nối
+When the headset turns on, Windows switches the microphone to it, and back to the secondary microphone (such as a webcam or desk mic) when it turns off = Khi bật tai nghe, Windows chuyển micro sang tai nghe và quay lại micro phụ (như webcam hoặc micro để bàn) khi tắt
 Secondary microphone = Micro phụ
 Not set = Chưa đặt
 Used when your headset is turned on and connected = Dùng khi tai nghe đang bật và đã kết nối
@@ -565,3 +565,13 @@ Global keyboard shortcut to switch audio output to the default playback device =
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Giữ loa luôn hoạt động
 Plays an inaudible sound so the speaker does not beep while idle = Phát âm thanh không nghe thấy để loa không kêu bíp khi rảnh
+
+# Second playback device and custom shortcut
+Second playback device = Thiết bị phát thứ hai
+The shortcut switches between this device and the default playback device = Phím tắt chuyển giữa thiết bị này và thiết bị phát mặc định
+Switches between the two playback devices = Chuyển giữa hai thiết bị phát
+Set shortcut... = Đặt phím tắt...
+Playback shortcut = Phím tắt phát âm thanh
+Press the keys you want to use: = Nhấn các phím bạn muốn dùng:
+Use Ctrl or Alt with a key, or a function key. = Dùng Ctrl hoặc Alt kèm một phím, hoặc một phím chức năng.
+This shortcut is already used by another program. Choose another one. = Một chương trình khác đã dùng phím tắt này. Hãy chọn phím tắt khác.

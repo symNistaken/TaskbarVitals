@@ -19,6 +19,8 @@ std::vector<CaptureDevice> ListPlaybackDevices();
 
 // Returns the current default capture endpoint ID for the given role (0=Console, 2=Communications), or empty.
 std::wstring DefaultCaptureDeviceId(int role = 0);
+// Returns the current default playback endpoint ID (Console role), or empty.
+std::wstring DefaultPlaybackDeviceId();
 
 // Sets the default capture or playback endpoint for Console, Multimedia, and Communications roles.
 // Returns true if the endpoint is active and setting the default succeeded (or was already active default).

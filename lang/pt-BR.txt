@@ -536,7 +536,7 @@ Settings have been reset to defaults. = As configurações foram restauradas par
 # Headset microphone auto-switch
 Headset microphone = Microfone do headset
 Auto-switch microphone with headset = Trocar o microfone automaticamente com o headset
-Switch to the headset mic when connected and to the secondary mic when disconnected = Usa o microfone do headset quando ele está conectado e o microfone secundário quando desconectado
+When the headset turns on, Windows switches the microphone to it, and back to the secondary microphone (such as a webcam or desk mic) when it turns off = Quando o headset liga, o Windows troca o microfone para ele e volta ao microfone secundário (como webcam ou microfone de mesa) quando ele desliga
 Secondary microphone = Microfone secundário
 Not set = Não definido
 Used when your headset is turned on and connected = Usado quando o headset está ligado e conectado
@@ -552,3 +552,13 @@ Global keyboard shortcut to switch audio output to the default playback device =
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Manter o alto-falante ativo
 Plays an inaudible sound so the speaker does not beep while idle = Reproduz um som inaudível para que o alto-falante não apite quando ocioso
+
+# Second playback device and custom shortcut
+Second playback device = Segundo dispositivo de reprodução
+The shortcut switches between this device and the default playback device = O atalho alterna entre este dispositivo e o dispositivo de reprodução padrão
+Switches between the two playback devices = Alterna entre os dois dispositivos de reprodução
+Set shortcut... = Definir atalho...
+Playback shortcut = Atalho de reprodução
+Press the keys you want to use: = Pressione as teclas que deseja usar:
+Use Ctrl or Alt with a key, or a function key. = Use Ctrl ou Alt com uma tecla, ou uma tecla de função.
+This shortcut is already used by another program. Choose another one. = Outro programa já usa este atalho. Escolha outro.

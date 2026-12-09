@@ -546,7 +546,7 @@ Settings have been reset to defaults. = تنظیمات به مقادیر پیش�
 # Headset microphone auto-switch
 Headset microphone = میکروفون هدست
 Auto-switch microphone with headset = تغییر خودکار میکروفون همراه با هدست
-Switch to the headset mic when connected and to the secondary mic when disconnected = هنگام اتصال هدست به میکروفون هدست و هنگام قطع آن به میکروفون دوم تغییر می‌کند
+When the headset turns on, Windows switches the microphone to it, and back to the secondary microphone (such as a webcam or desk mic) when it turns off = وقتی هدست روشن می‌شود، Windows میکروفون را به آن می‌برد و وقتی خاموش می‌شود به میکروفون دوم (مثل وب‌کم یا میکروفون رومیزی) برمی‌گرداند
 Secondary microphone = میکروفون دوم
 Not set = تنظیم نشده
 Used when your headset is turned on and connected = وقتی هدست روشن و متصل است استفاده می‌شود
@@ -562,3 +562,13 @@ Global keyboard shortcut to switch audio output to the default playback device =
 # Keep a Bluetooth speaker awake
 Keep speaker awake = بیدار نگه داشتن بلندگو
 Plays an inaudible sound so the speaker does not beep while idle = صدایی نامسموع پخش می‌کند تا بلندگو در حالت بیکار بوق نزند
+
+# Second playback device and custom shortcut
+Second playback device = دستگاه پخش دوم
+The shortcut switches between this device and the default playback device = میان‌بر بین این دستگاه و دستگاه پخش پیش‌فرض جابه‌جا می‌کند
+Switches between the two playback devices = بین دو دستگاه پخش جابه‌جا می‌کند
+Set shortcut... = تنظیم میان‌بر...
+Playback shortcut = میان‌بر پخش
+Press the keys you want to use: = کلیدهایی را که می‌خواهید فشار دهید:
+Use Ctrl or Alt with a key, or a function key. = از Ctrl یا Alt همراه یک کلید، یا یک کلید تابعی استفاده کنید.
+This shortcut is already used by another program. Choose another one. = برنامه دیگری از این میان‌بر استفاده می‌کند. میان‌بر دیگری انتخاب کنید.

@@ -545,7 +545,7 @@ Settings have been reset to defaults. = Le impostazioni sono state ripristinate 
 # Headset microphone auto-switch
 Headset microphone = Microfono delle cuffie
 Auto-switch microphone with headset = Cambia microfono automaticamente con le cuffie
-Switch to the headset mic when connected and to the secondary mic when disconnected = Passa al microfono delle cuffie quando sono collegate e al microfono secondario quando sono scollegate
+When the headset turns on, Windows switches the microphone to it, and back to the secondary microphone (such as a webcam or desk mic) when it turns off = Quando le cuffie si accendono, Windows passa al loro microfono e torna al microfono secondario (ad esempio webcam o microfono da tavolo) quando si spengono
 Secondary microphone = Microfono secondario
 Not set = Non impostato
 Used when your headset is turned on and connected = Usato quando le cuffie sono accese e collegate
@@ -561,3 +561,13 @@ Global keyboard shortcut to switch audio output to the default playback device =
 # Keep a Bluetooth speaker awake
 Keep speaker awake = Mantieni l'altoparlante attivo
 Plays an inaudible sound so the speaker does not beep while idle = Riproduce un suono impercettibile perché l'altoparlante non emetta bip quando è inattivo
+
+# Second playback device and custom shortcut
+Second playback device = Secondo dispositivo di riproduzione
+The shortcut switches between this device and the default playback device = La scorciatoia passa da questo dispositivo a quello di riproduzione predefinito e viceversa
+Switches between the two playback devices = Passa da un dispositivo di riproduzione all'altro
+Set shortcut... = Imposta scorciatoia...
+Playback shortcut = Scorciatoia di riproduzione
+Press the keys you want to use: = Premi i tasti che vuoi usare:
+Use Ctrl or Alt with a key, or a function key. = Usa Ctrl o Alt con un tasto, oppure un tasto funzione.
+This shortcut is already used by another program. Choose another one. = Questa scorciatoia è già usata da un altro programma. Scegline un'altra.

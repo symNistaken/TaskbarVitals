@@ -513,6 +513,8 @@ settings_port::SettingsSnapshot BuildCurrentSettingsSnapshot() {
     s.secondaryMicName = g_secondaryMicName;
     s.defaultPlaybackId = g_defaultPlaybackId;
     s.defaultPlaybackName = g_defaultPlaybackName;
+    s.secondPlaybackId = g_secondPlaybackId;
+    s.secondPlaybackName = g_secondPlaybackName;
     s.language = i18n::Choice();
     s.ignoreDevices = ignore_devices::FormatList(ignore_devices::Parse(LoadIgnoreDevicesRaw()));
     s.hiddenDevices = g_hidden;
@@ -591,7 +593,7 @@ void ApplyImportedSettings(const settings_port::ParsedSettings& parsed) {
     if (has.eveningReminderHour) SetEveningReminderHour(v.eveningReminderHour);
     if (has.uiTheme) SetUiTheme(fluent::ClampThemePreset(v.uiTheme));
     if (has.playbackHotkey) {
-        g_playbackHotkey = (v.playbackHotkey >= 0 && v.playbackHotkey < kPlaybackHotkeyCount) ? v.playbackHotkey : 0;
+        g_playbackHotkey = audio_shortcuts::Normalize(v.playbackHotkey);
         SaveIntSetting(L"PlaybackHotkey", g_playbackHotkey);
     }
     if (has.systemOrder) {
@@ -605,6 +607,8 @@ void ApplyImportedSettings(const settings_port::ParsedSettings& parsed) {
     if (has.secondaryMicName) { g_secondaryMicName = v.secondaryMicName; SaveStringSetting(L"SecondaryMicName", g_secondaryMicName); }
     if (has.defaultPlaybackId) { g_defaultPlaybackId = v.defaultPlaybackId; SaveStringSetting(L"DefaultPlaybackId", g_defaultPlaybackId); }
     if (has.defaultPlaybackName) { g_defaultPlaybackName = v.defaultPlaybackName; SaveStringSetting(L"DefaultPlaybackName", g_defaultPlaybackName); }
+    if (has.secondPlaybackId) { g_secondPlaybackId = v.secondPlaybackId; SaveStringSetting(L"SecondPlaybackId", g_secondPlaybackId); }
+    if (has.secondPlaybackName) { g_secondPlaybackName = v.secondPlaybackName; SaveStringSetting(L"SecondPlaybackName", g_secondPlaybackName); }
     if (has.language) i18n::SetChoice(v.language);
     if (has.ignoreDevices) {
         SaveIgnoreDevicesRaw(v.ignoreDevices);
@@ -716,6 +720,8 @@ void ResetSettingsToDefaults() {
         parsed.has.secondaryMicName = true;
         parsed.has.defaultPlaybackId = true;
         parsed.has.defaultPlaybackName = true;
+        parsed.has.secondPlaybackId = true;
+        parsed.has.secondPlaybackName = true;
         // Intentionally preserve current UI language (parsed.has.language = false).
         parsed.has.language = false;
         parsed.has.ignoreDevices = true;

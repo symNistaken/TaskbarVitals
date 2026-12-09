@@ -545,7 +545,7 @@ Settings have been reset to defaults. = รีเซ็ตการตั้ง�
 # Headset microphone auto-switch
 Headset microphone = ไมโครโฟนของหูฟัง
 Auto-switch microphone with headset = สลับไมโครโฟนอัตโนมัติตามหูฟัง
-Switch to the headset mic when connected and to the secondary mic when disconnected = ใช้ไมค์ของหูฟังเมื่อเชื่อมต่อ และใช้ไมค์สำรองเมื่อตัดการเชื่อมต่อ
+When the headset turns on, Windows switches the microphone to it, and back to the secondary microphone (such as a webcam or desk mic) when it turns off = เมื่อเปิดหูฟัง Windows จะสลับไมโครโฟนไปที่หูฟัง และกลับไปใช้ไมโครโฟนสำรอง (เช่น เว็บแคมหรือไมค์ตั้งโต๊ะ) เมื่อปิด
 Secondary microphone = ไมโครโฟนสำรอง
 Not set = ยังไม่ได้ตั้งค่า
 Used when your headset is turned on and connected = ใช้เมื่อหูฟังเปิดอยู่และเชื่อมต่อแล้ว
@@ -561,3 +561,13 @@ Global keyboard shortcut to switch audio output to the default playback device =
 # Keep a Bluetooth speaker awake
 Keep speaker awake = ให้ลำโพงตื่นอยู่
 Plays an inaudible sound so the speaker does not beep while idle = เล่นเสียงที่ไม่ได้ยินเพื่อไม่ให้ลำโพงส่งเสียงบี๊บขณะไม่ได้ใช้งาน
+
+# Second playback device and custom shortcut
+Second playback device = อุปกรณ์เล่นเสียงที่สอง
+The shortcut switches between this device and the default playback device = ทางลัดจะสลับระหว่างอุปกรณ์นี้กับอุปกรณ์เล่นเสียงเริ่มต้น
+Switches between the two playback devices = สลับระหว่างอุปกรณ์เล่นเสียงสองเครื่อง
+Set shortcut... = ตั้งค่าทางลัด...
+Playback shortcut = ทางลัดการเล่นเสียง
+Press the keys you want to use: = กดปุ่มที่คุณต้องการใช้:
+Use Ctrl or Alt with a key, or a function key. = ใช้ Ctrl หรือ Alt ร่วมกับปุ่มอื่น หรือใช้ปุ่มฟังก์ชัน
+This shortcut is already used by another program. Choose another one. = โปรแกรมอื่นใช้ทางลัดนี้อยู่แล้ว โปรดเลือกทางลัดอื่น

@@ -554,7 +554,7 @@ Settings have been reset to defaults. =
 # Headset microphone auto-switch
 Headset microphone = 
 Auto-switch microphone with headset = 
-Switch to the headset mic when connected and to the secondary mic when disconnected = 
+When the headset turns on, Windows switches the microphone to it, and back to the secondary microphone (such as a webcam or desk mic) when it turns off = 
 Secondary microphone = 
 Not set = 
 Used when your headset is turned on and connected = 
@@ -570,3 +570,13 @@ Global keyboard shortcut to switch audio output to the default playback device =
 # Keep a Bluetooth speaker awake
 Keep speaker awake = 
 Plays an inaudible sound so the speaker does not beep while idle = 
+
+# Second playback device and custom shortcut
+Second playback device = 
+The shortcut switches between this device and the default playback device = 
+Switches between the two playback devices = 
+Set shortcut... = 
+Playback shortcut = 
+Press the keys you want to use: = 
+Use Ctrl or Alt with a key, or a function key. = 
+This shortcut is already used by another program. Choose another one. = 
