@@ -549,3 +549,7 @@ Switch to default shortcut = קיצור מעבר לברירת המחדל
 Select a default playback device first = בחר קודם התקן השמעה ברירת מחדל
 Preferred audio output switched to when pressing the shortcut = פלט השמע המועדף שאליו עוברים בלחיצה על הקיצור
 Global keyboard shortcut to switch audio output to the default playback device = קיצור מקלדת גלובלי להעברת פלט השמע להתקן ההשמעה של ברירת המחדל
+
+# Keep a Bluetooth speaker awake
+Keep speaker awake = השאר את הרמקול ער
+Plays an inaudible sound so the speaker does not beep while idle = מנגן צליל לא נשמע כדי שהרמקול לא יצפצף במצב סרק

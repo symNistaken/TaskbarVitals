@@ -26,7 +26,7 @@ void TestIdRangesDoNotOverlap() {
     assert(ID_POPUP_QUIET_HOURS < ID_UNIGNORE_FIRST);
     assert(ID_CLEAN_RAM_HEAVY < ID_MONITOR_ALL);
     assert(ID_UNIGNORE_FIRST + 64u <= ID_DEVICE_FIRST);
-    assert(DEV_IGNORE < DEV_STRIDE);
+    assert(DEV_KEEP_AWAKE < DEV_STRIDE);
 }
 
 void TestDeviceCommands() {
@@ -36,7 +36,7 @@ void TestDeviceCommands() {
     assert(!DecodeDeviceCommand(ID_DEVICE_FIRST, 0, out));
     assert(!DecodeDeviceCommand(ID_DEVICE_FIRST - 1u, 2, out));
     assert(!DecodeDeviceCommand(ID_DEVICE_FIRST + 2u * DEV_STRIDE, 2, out));
-    assert(!DecodeDeviceCommand(ID_DEVICE_FIRST + DEV_IGNORE + 1u, 2, out));
+    assert(!DecodeDeviceCommand(ID_DEVICE_FIRST + DEV_KEEP_AWAKE + 1u, 2, out));
     assert(!DecodeDeviceCommand(ID_DEVICE_FIRST + 31u, 2, out));
 
     assert(DecodeDeviceCommand(ID_DEVICE_FIRST + DEV_TOGGLE, 2, out));
@@ -71,6 +71,9 @@ void TestDeviceCommands() {
 
     assert(DecodeDeviceCommand(ID_DEVICE_FIRST + DEV_IGNORE, 2, out));
     assert(out.deviceIndex == 0 && out.subCmd == DEV_IGNORE);
+
+    assert(DecodeDeviceCommand(ID_DEVICE_FIRST + DEV_STRIDE + DEV_KEEP_AWAKE, 2, out));
+    assert(out.deviceIndex == 1 && out.subCmd == DEV_KEEP_AWAKE);
 
     for (int slot = 0; slot < alerts::kThresholdCount; ++slot) {
         assert(DecodeDeviceCommand(ID_DEVICE_FIRST + DEV_STRIDE + DEV_ALERT_FIRST + slot, 2, out));

@@ -120,6 +120,7 @@ struct SettingsSnapshot {
     std::wstring language;
     std::wstring ignoreDevices;
     std::set<std::wstring> hiddenDevices;
+    std::set<std::wstring> keepAwakeDevices;
     std::vector<std::wstring> deviceOrder;
     aliases::AliasMap deviceAliases;
     std::map<std::wstring, int> alertThresholds;
@@ -203,6 +204,7 @@ struct SettingsPresence {
     bool language = false;
     bool ignoreDevices = false;
     bool hiddenDevices = false;
+    bool keepAwakeDevices = false;
     bool deviceOrder = false;
     bool deviceAliases = false;
     bool alertThresholds = false;
@@ -815,6 +817,7 @@ inline std::string SettingsToJson(const SettingsSnapshot& s) {
     };
 
     appendStringArray("HiddenDevices", s.hiddenDevices);
+    appendStringArray("KeepAwakeDevices", s.keepAwakeDevices);
     appendStringArray("DeviceOrder", s.deviceOrder);
 
     {
@@ -983,6 +986,13 @@ inline bool ParseSettingsJson(const std::string& json, ParsedSettings& out) {
         } else if (key == "HiddenDevices") {
             if (detail::ParseStringSetValue(val, kMaxHiddenDevices, out.values.hiddenDevices)) {
                 out.has.hiddenDevices = true;
+                ++out.acceptedCount;
+            } else {
+                ++out.rejectedFields;
+            }
+        } else if (key == "KeepAwakeDevices") {
+            if (detail::ParseStringSetValue(val, kMaxHiddenDevices, out.values.keepAwakeDevices)) {
+                out.has.keepAwakeDevices = true;
                 ++out.acceptedCount;
             } else {
                 ++out.rejectedFields;

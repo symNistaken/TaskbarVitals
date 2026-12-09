@@ -549,3 +549,7 @@ Switch to default shortcut = Varsayılana geçiş kısayolu
 Select a default playback device first = Önce varsayılan bir ses çıkış cihazı seçin
 Preferred audio output switched to when pressing the shortcut = Kısayola basıldığında geçilecek tercih edilen ses çıkışı
 Global keyboard shortcut to switch audio output to the default playback device = Ses çıkışını varsayılan cihaza geçiren genel klavye kısayolu
+
+# Keep a Bluetooth speaker awake
+Keep speaker awake = Hoparlörü uyanık tut
+Plays an inaudible sound so the speaker does not beep while idle = Hoparlör boştayken bip sesi çıkarmasın diye duyulmayan bir ses çalar

@@ -50,6 +50,7 @@
 #include "refresh_policy.h"
 #include "audio_activity.h"
 #include "mic_switch.h"
+#include "speaker_keepalive.h"
 #include "settings_port.h"
 #include "memory_trim.h"
 #include "fluent_ui.h"
@@ -370,6 +371,8 @@ std::wstring ExePath() {
 
 // Devices the user chose to hide (by key), stored as a REG_MULTI_SZ.
 std::set<std::wstring> g_hidden;
+// Bluetooth speakers kept awake with an inaudible stream (by key), stored as a REG_MULTI_SZ.
+std::set<std::wstring> g_keepAwake;
 
 bool IsHidden(const std::wstring& key) { return g_hidden.count(key) != 0; }
 
@@ -2160,6 +2163,7 @@ LRESULT CALLBACK WndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             diskmon::Stop();
             netmon::Stop();
             laptopbat::Stop();
+            speaker_keepalive::Shutdown();
             SetEvent(g_stopEvt);
             if (g_worker) WaitForSingleObject(g_worker, 5000);
             ShutdownDevices();
@@ -2525,6 +2529,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmdLine, int) {
     Reconcile();
     if (!g_demo) mic_switch::StartEndpointWatcher(g_hwnd, WM_MIC_ENDPOINT_CHANGE);
     SyncPlaybackHotkey();
+    LoadKeepAwake();
+    SyncKeepAwake();
     if (AnyReading()) TickSystemReadings(true);
     if (g_localApiPipe) {
         RefreshLiveApiSnapshot();

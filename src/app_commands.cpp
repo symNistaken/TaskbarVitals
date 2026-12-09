@@ -55,6 +55,7 @@
 #include "ram_purge.h"
 #include "report.h"
 #include "rename_dialog.h"
+#include "speaker_keepalive.h"
 #include "offset_dialog.h"
 #include "cputemp_client.h"
 #include "diskmon.h"
@@ -613,6 +614,23 @@ void ToggleHidden(const std::wstring& key) {
     UpdateWidget();
 }
 
+void SyncKeepAwake() {
+    std::set<std::wstring> containers;
+    if (!g_demo)
+        for (const auto& key : g_keepAwake) {
+            std::wstring container = speaker_keepalive::ContainerFromKey(key);
+            if (!container.empty()) containers.insert(std::move(container));
+        }
+    speaker_keepalive::SetTargets(containers);
+}
+
+void ToggleKeepAwake(const std::wstring& key) {
+    if (!speaker_keepalive::Eligible(key)) return;
+    if (!g_keepAwake.erase(key)) g_keepAwake.insert(key);
+    SaveKeepAwake();
+    SyncKeepAwake();
+}
+
 void RenameDevice(const std::wstring& key) {
     auto it = g_entries.find(key);
     if (it == g_entries.end()) return;
@@ -955,6 +973,7 @@ void RunCommand(UINT cmd, const MenuModel& model) {
                         dashboard::SelectDevice(key);
                         break;
                     case DEV_IGNORE: IgnoreDevice(key); break;
+                    case DEV_KEEP_AWAKE: ToggleKeepAwake(key); break;
                     case DEV_ALERT_FIRST:
                         if (devCmd.alertSlot >= 0 && devCmd.alertSlot < alerts::kThresholdCount)
                             SetAlertOverride(key, alerts::kThresholds[devCmd.alertSlot]);
@@ -1611,6 +1630,11 @@ bool PanelBuildSubpage(UINT popupId, panel::SubpageModel& out) {
                rawId | kSubDevAlertsBit);
         addOpt(panel::OptionKind::Action, T(L"Open device details & history"), base + DEV_DASHBOARD, false, false,
                false, L"", 0xE81C);
+        if (speaker_keepalive::Eligible(key)) {
+            addOpt(panel::OptionKind::Toggle, T(L"Keep speaker awake"), base + DEV_KEEP_AWAKE,
+                   g_keepAwake.count(key) != 0, false, false,
+                   T(L"Plays an inaudible sound so the speaker does not beep while idle"));
+        }
         addOpt(panel::OptionKind::Separator, L"", 0);
         addOpt(panel::OptionKind::Action, T(L"Ignore this device..."), base + DEV_IGNORE, false,
                !(e.st.vid && e.st.pid), true, L"", 0xE711);

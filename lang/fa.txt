@@ -558,3 +558,7 @@ Switch to default shortcut = میان‌بر تغییر به پیش‌فرض
 Select a default playback device first = ابتدا یک دستگاه پخش پیش‌فرض انتخاب کنید
 Preferred audio output switched to when pressing the shortcut = خروجی صدای دلخواه که با فشردن میان‌بر به آن تغییر می‌کند
 Global keyboard shortcut to switch audio output to the default playback device = میان‌بر سراسری صفحه‌کلید برای تغییر خروجی صدا به دستگاه پخش پیش‌فرض
+
+# Keep a Bluetooth speaker awake
+Keep speaker awake = بیدار نگه داشتن بلندگو
+Plays an inaudible sound so the speaker does not beep while idle = صدایی نامسموع پخش می‌کند تا بلندگو در حالت بیکار بوق نزند

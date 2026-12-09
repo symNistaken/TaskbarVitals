@@ -548,3 +548,7 @@ Switch to default shortcut = Raccourci vers le périphérique par défaut
 Select a default playback device first = Choisissez d'abord un périphérique de lecture par défaut
 Preferred audio output switched to when pressing the shortcut = Sortie audio préférée activée par le raccourci
 Global keyboard shortcut to switch audio output to the default playback device = Raccourci clavier global qui bascule la sortie audio vers le périphérique de lecture par défaut
+
+# Keep a Bluetooth speaker awake
+Keep speaker awake = Garder l'enceinte éveillée
+Plays an inaudible sound so the speaker does not beep while idle = Joue un son inaudible pour que l'enceinte ne bipe pas au repos

@@ -548,3 +548,7 @@ Switch to default shortcut = Skrót przełączania na domyślne
 Select a default playback device first = Najpierw wybierz domyślne urządzenie odtwarzania
 Preferred audio output switched to when pressing the shortcut = Preferowane wyjście audio, na które przełącza skrót
 Global keyboard shortcut to switch audio output to the default playback device = Globalny skrót klawiszowy przełączający wyjście audio na domyślne urządzenie odtwarzania
+
+# Keep a Bluetooth speaker awake
+Keep speaker awake = Utrzymuj głośnik w gotowości
+Plays an inaudible sound so the speaker does not beep while idle = Odtwarza niesłyszalny dźwięk, aby głośnik nie pikał w bezczynności

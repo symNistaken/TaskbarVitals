@@ -556,3 +556,7 @@ Switch to default shortcut = Kortkommando till standardenheten
 Select a default playback device first = Välj först en standardenhet för uppspelning
 Preferred audio output switched to when pressing the shortcut = Önskad ljudutgång som kortkommandot byter till
 Global keyboard shortcut to switch audio output to the default playback device = Globalt kortkommando som byter ljudutgången till standardenheten för uppspelning
+
+# Keep a Bluetooth speaker awake
+Keep speaker awake = Håll högtalaren vaken
+Plays an inaudible sound so the speaker does not beep while idle = Spelar ett ohörbart ljud så att högtalaren inte piper när den är inaktiv

@@ -557,3 +557,7 @@ Switch to default shortcut = Billentyűparancs az alapértelmezetthez
 Select a default playback device first = Előbb válassz alapértelmezett lejátszóeszközt
 Preferred audio output switched to when pressing the shortcut = Az előnyben részesített hangkimenet, amelyre a billentyűparancs vált
 Global keyboard shortcut to switch audio output to the default playback device = Globális billentyűparancs, amely a hangkimenetet az alapértelmezett lejátszóeszközre váltja
+
+# Keep a Bluetooth speaker awake
+Keep speaker awake = Hangszóró ébren tartása
+Plays an inaudible sound so the speaker does not beep while idle = Nem hallható hangot játszik le, hogy a hangszóró ne sípoljon tétlenül

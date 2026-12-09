@@ -548,3 +548,7 @@ Switch to default shortcut = Сочетание клавиш для перекл
 Select a default playback device first = Сначала выберите устройство воспроизведения по умолчанию
 Preferred audio output switched to when pressing the shortcut = Предпочитаемый аудиовыход, на который переключает сочетание клавиш
 Global keyboard shortcut to switch audio output to the default playback device = Глобальное сочетание клавиш для переключения звука на устройство воспроизведения по умолчанию
+
+# Keep a Bluetooth speaker awake
+Keep speaker awake = Не давать колонке засыпать
+Plays an inaudible sound so the speaker does not beep while idle = Воспроизводит неслышимый звук, чтобы колонка не пищала в простое

@@ -59,6 +59,9 @@ void SetUiTheme(fluent::ThemePreset preset);
 void SetLocalApiPipe(bool on);
 void ToggleHidden(const std::wstring& key);
 void RenameDevice(const std::wstring& key);
+void ToggleKeepAwake(const std::wstring& key);
+// Hands the speakers chosen in g_keepAwake to speaker_keepalive.
+void SyncKeepAwake();
 void ResetDeviceName(const std::wstring& key);
 void SetAlertOverride(const std::wstring& key, int threshold);
 void IgnoreDevice(const std::wstring& key);

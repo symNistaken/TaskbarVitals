@@ -211,6 +211,7 @@ extern bool g_placeholder;
 extern HICON g_placeholderIcon;
 extern aliases::AliasMap g_aliases;
 extern std::set<std::wstring> g_hidden;
+extern std::set<std::wstring> g_keepAwake;
 extern std::vector<std::wstring> g_order;
 extern std::map<std::wstring, int> g_alertOverrides;
 

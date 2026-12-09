@@ -549,3 +549,7 @@ Switch to default shortcut = اختصار التبديل إلى الافتراض
 Select a default playback device first = اختر جهاز تشغيل افتراضيًا أولًا
 Preferred audio output switched to when pressing the shortcut = مخرج الصوت المفضل الذي يتم التبديل إليه عند الضغط على الاختصار
 Global keyboard shortcut to switch audio output to the default playback device = اختصار لوحة مفاتيح عام لتبديل مخرج الصوت إلى جهاز التشغيل الافتراضي
+
+# Keep a Bluetooth speaker awake
+Keep speaker awake = إبقاء مكبر الصوت نشطًا
+Plays an inaudible sound so the speaker does not beep while idle = يشغّل صوتًا غير مسموع حتى لا يصدر مكبر الصوت صفيرًا أثناء الخمول

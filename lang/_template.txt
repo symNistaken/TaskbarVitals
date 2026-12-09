@@ -566,3 +566,7 @@ Switch to default shortcut =
 Select a default playback device first = 
 Preferred audio output switched to when pressing the shortcut = 
 Global keyboard shortcut to switch audio output to the default playback device = 
+
+# Keep a Bluetooth speaker awake
+Keep speaker awake = 
+Plays an inaudible sound so the speaker does not beep while idle = 

@@ -557,3 +557,7 @@ Switch to default shortcut = ทางลัดสลับไปยังค่
 Select a default playback device first = เลือกอุปกรณ์เล่นเสียงเริ่มต้นก่อน
 Preferred audio output switched to when pressing the shortcut = เอาต์พุตเสียงที่ต้องการซึ่งจะสลับไปเมื่อกดทางลัด
 Global keyboard shortcut to switch audio output to the default playback device = ทางลัดแป้นพิมพ์ทั่วระบบสำหรับสลับเอาต์พุตเสียงไปยังอุปกรณ์เล่นเสียงเริ่มต้น
+
+# Keep a Bluetooth speaker awake
+Keep speaker awake = ให้ลำโพงตื่นอยู่
+Plays an inaudible sound so the speaker does not beep while idle = เล่นเสียงที่ไม่ได้ยินเพื่อไม่ให้ลำโพงส่งเสียงบี๊บขณะไม่ได้ใช้งาน

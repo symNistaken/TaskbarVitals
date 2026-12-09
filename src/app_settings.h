@@ -18,6 +18,8 @@ void LoadAliases();
 void SaveAliases();
 void LoadHidden();
 void SaveHidden();
+void LoadKeepAwake();
+void SaveKeepAwake();
 void LoadOrder();
 void SaveOrder();
 void LoadSystemOrder();

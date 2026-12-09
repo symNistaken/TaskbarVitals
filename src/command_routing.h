@@ -68,6 +68,7 @@ enum DeviceCmd : unsigned int {
     DEV_MORE_POPUP = 16,
     DEV_DASHBOARD = 17,
     DEV_IGNORE = 18,
+    DEV_KEEP_AWAKE = 19,
     DEV_STRIDE = 32
 };
 
@@ -87,7 +88,8 @@ inline bool DecodeDeviceCommand(unsigned int cmd, size_t deviceCount, DecodedDev
     out.deviceIndex = idx;
     if (slot == DEV_TOGGLE || slot == DEV_LEFT || slot == DEV_RIGHT || slot == DEV_RENAME ||
         slot == DEV_RESET_NAME || slot == DEV_HISTORY || slot == DEV_ALERT_DEFAULT ||
-        slot == DEV_ALERT_OFF || slot == DEV_MORE_POPUP || slot == DEV_DASHBOARD || slot == DEV_IGNORE) {
+        slot == DEV_ALERT_OFF || slot == DEV_MORE_POPUP || slot == DEV_DASHBOARD || slot == DEV_IGNORE ||
+        slot == DEV_KEEP_AWAKE) {
         out.subCmd = static_cast<DeviceCmd>(slot);
         return true;
     }

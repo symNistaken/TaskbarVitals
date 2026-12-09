@@ -69,6 +69,28 @@ void SaveHidden() {
     RegSetKeyValueW(HKEY_CURRENT_USER, kSettingsKey, L"HiddenDevices", REG_MULTI_SZ, multi.data(), (DWORD)(multi.size() * sizeof(wchar_t)));
 }
 
+void LoadKeepAwake() {
+    g_keepAwake.clear();
+    DWORD size = 0;
+    if (RegGetValueW(HKEY_CURRENT_USER, kSettingsKey, L"KeepAwakeDevices", RRF_RT_REG_MULTI_SZ, nullptr, nullptr, &size) != ERROR_SUCCESS || !size)
+        return;
+    std::vector<wchar_t> buf(size / sizeof(wchar_t) + 1, 0);
+    if (RegGetValueW(HKEY_CURRENT_USER, kSettingsKey, L"KeepAwakeDevices", RRF_RT_REG_MULTI_SZ, nullptr, buf.data(), &size) != ERROR_SUCCESS)
+        return;
+    for (const wchar_t* p = buf.data(); *p; p += wcslen(p) + 1) g_keepAwake.insert(p);
+}
+
+void SaveKeepAwake() {
+    if (g_keepAwake.empty()) {
+        RegDeleteKeyValueW(HKEY_CURRENT_USER, kSettingsKey, L"KeepAwakeDevices");
+        return;
+    }
+    std::wstring multi;
+    for (const auto& k : g_keepAwake) { multi += k; multi.push_back(L'\0'); }
+    multi.push_back(L'\0');
+    RegSetKeyValueW(HKEY_CURRENT_USER, kSettingsKey, L"KeepAwakeDevices", REG_MULTI_SZ, multi.data(), (DWORD)(multi.size() * sizeof(wchar_t)));
+}
+
 void LoadOrder() {
     DWORD size = 0;
     if (RegGetValueW(HKEY_CURRENT_USER, kSettingsKey, L"DeviceOrder", RRF_RT_REG_MULTI_SZ, nullptr, nullptr, &size) != ERROR_SUCCESS || !size)
@@ -494,6 +516,7 @@ settings_port::SettingsSnapshot BuildCurrentSettingsSnapshot() {
     s.language = i18n::Choice();
     s.ignoreDevices = ignore_devices::FormatList(ignore_devices::Parse(LoadIgnoreDevicesRaw()));
     s.hiddenDevices = g_hidden;
+    s.keepAwakeDevices = g_keepAwake;
     s.deviceOrder = g_order;
     s.deviceAliases = g_aliases;
     s.alertThresholds = g_alertOverrides;
@@ -598,6 +621,11 @@ void ApplyImportedSettings(const settings_port::ParsedSettings& parsed) {
         }
     }
     if (has.hiddenDevices) { g_hidden = v.hiddenDevices; SaveHidden(); }
+    if (has.keepAwakeDevices) {
+        g_keepAwake = v.keepAwakeDevices;
+        SaveKeepAwake();
+        SyncKeepAwake();
+    }
     if (has.deviceOrder) { g_order = v.deviceOrder; SaveOrder(); }
     if (has.deviceAliases) { g_aliases = v.deviceAliases; SaveAliases(); }
     if (has.alertThresholds) {
@@ -692,6 +720,7 @@ void ResetSettingsToDefaults() {
         parsed.has.language = false;
         parsed.has.ignoreDevices = true;
         parsed.has.hiddenDevices = true;
+        parsed.has.keepAwakeDevices = true;
         parsed.has.deviceOrder = true;
         parsed.has.deviceAliases = true;
         parsed.has.alertThresholds = true;

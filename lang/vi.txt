@@ -561,3 +561,7 @@ Switch to default shortcut = Phím tắt chuyển sang mặc định
 Select a default playback device first = Hãy chọn thiết bị phát mặc định trước
 Preferred audio output switched to when pressing the shortcut = Đầu ra âm thanh ưu tiên khi nhấn phím tắt
 Global keyboard shortcut to switch audio output to the default playback device = Phím tắt toàn cục để chuyển đầu ra âm thanh sang thiết bị phát mặc định
+
+# Keep a Bluetooth speaker awake
+Keep speaker awake = Giữ loa luôn hoạt động
+Plays an inaudible sound so the speaker does not beep while idle = Phát âm thanh không nghe thấy để loa không kêu bíp khi rảnh

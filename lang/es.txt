@@ -557,3 +557,7 @@ Switch to default shortcut = Atajo para cambiar al predeterminado
 Select a default playback device first = Elige primero un dispositivo de reproducción predeterminado
 Preferred audio output switched to when pressing the shortcut = Salida de audio preferida a la que se cambia al pulsar el atajo
 Global keyboard shortcut to switch audio output to the default playback device = Atajo de teclado global para cambiar la salida de audio al dispositivo de reproducción predeterminado
+
+# Keep a Bluetooth speaker awake
+Keep speaker awake = Mantener el altavoz activo
+Plays an inaudible sound so the speaker does not beep while idle = Reproduce un sonido inaudible para que el altavoz no pite en reposo

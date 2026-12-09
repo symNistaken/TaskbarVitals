@@ -88,6 +88,7 @@ void TestSettingsRoundTrip() {
     s.language = L"tr";
     s.ignoreDevices = L"046D:C547, 1532:0084";
     s.hiddenDevices = { L"razer:mouse1", L"bt:buds\u00e7" };
+    s.keepAwakeDevices = { L"bt:{8E7466AB-0BBA-54DB-A962-EE5BEF024322}" };
     s.deviceOrder = { L"bt:buds\u00e7", L"kysona:373B:1085" };
     s.deviceAliases[L"kysona:373B:1085"] = L"Moja \"mysz\" \U0001F3A7";
     s.deviceAliases[L"razer:mouse1"] = L"Line\\Slash";
@@ -99,7 +100,7 @@ void TestSettingsRoundTrip() {
     assert(ParseSettingsJson(json, parsed));
     assert(parsed.ignoredUnknown == 0);
     assert(parsed.rejectedFields == 0);
-    assert(parsed.acceptedCount == 78);
+    assert(parsed.acceptedCount == 79);
 
     const auto& v = parsed.values;
     assert(v.taskbarWidget == s.taskbarWidget);
@@ -176,6 +177,7 @@ void TestSettingsRoundTrip() {
     assert(v.language == s.language);
     assert(v.ignoreDevices == s.ignoreDevices);
     assert(v.hiddenDevices == s.hiddenDevices);
+    assert(v.keepAwakeDevices == s.keepAwakeDevices);
     assert(v.deviceOrder == s.deviceOrder);
     assert(v.deviceAliases == s.deviceAliases);
     assert(v.alertThresholds == s.alertThresholds);

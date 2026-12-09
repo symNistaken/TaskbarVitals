@@ -557,3 +557,7 @@ Switch to default shortcut = 切换到默认设备的快捷键
 Select a default playback device first = 请先选择默认播放设备
 Preferred audio output switched to when pressing the shortcut = 按下快捷键时切换到的首选音频输出
 Global keyboard shortcut to switch audio output to the default playback device = 将音频输出切换到默认播放设备的全局快捷键
+
+# Keep a Bluetooth speaker awake
+Keep speaker awake = 保持音箱唤醒
+Plays an inaudible sound so the speaker does not beep while idle = 播放听不见的声音，防止音箱空闲时发出提示音
