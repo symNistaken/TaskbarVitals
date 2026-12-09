@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
 
 PackageIdentifier: symNistaken.TaskbarVitals
-PackageVersion: 2.2.1
+PackageVersion: 2.3.0
 Platform:
 - Windows.Desktop
 MinimumOSVersion: 10.0.17763.0
@@ -19,7 +19,7 @@ AppsAndFeaturesEntries:
   InstallerType: inno
 Installers:
 - Architecture: x64
-  InstallerUrl: https://github.com/symNistaken/TaskbarVitals/releases/download/v2.2.1/TaskbarVitals-Setup-2.2.1.exe
+  InstallerUrl: https://github.com/symNistaken/TaskbarVitals/releases/download/v2.3.0/TaskbarVitals-Setup-2.3.0.exe
   InstallerSha256: C4A5F3CFD1206CEF03EE4130A90D2A03A85893A388D31AAABFEDDF05A8AA42F1
 ManifestType: installer
 ManifestVersion: 1.6.0
