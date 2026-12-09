@@ -2432,6 +2432,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmdLine, int) {
 
     HANDLE mutex = CreateMutexW(nullptr, TRUE, L"Local\\WirelessBatteryTray");
     if (GetLastError() == ERROR_ALREADY_EXISTS) return 0;
+    if (!g_demo) ApplyFirstRunAutostart();
     updates::Initialize();
 
     g_lightTaskbar = ReadLightTaskbar();

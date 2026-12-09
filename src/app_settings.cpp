@@ -438,6 +438,25 @@ void SetAutostart(bool on) {
     RegCloseKey(k);
 }
 
+// A new user's first run turns on "Start with Windows". Setup marks the choice it already made
+// (AutostartOffered), and an existing user already has settings, so neither is changed.
+void ApplyFirstRunAutostart() {
+    if (LoadBoolSetting(L"AutostartOffered", false)) return;
+    bool fresh = true;
+    HKEY k;
+    if (RegOpenKeyExW(HKEY_CURRENT_USER, kSettingsKey, 0, KEY_READ, &k) == ERROR_SUCCESS) {
+        DWORD subkeys = 0, values = 0;
+        if (RegQueryInfoKeyW(k, nullptr, nullptr, nullptr, &subkeys, nullptr, nullptr, &values, nullptr, nullptr,
+                             nullptr, nullptr) != ERROR_SUCCESS || subkeys || values)
+            fresh = false;
+        RegCloseKey(k);
+    }
+    const bool runValueExists =
+        RegGetValueW(HKEY_CURRENT_USER, kRunKey, kRunValue, RRF_RT_REG_SZ, nullptr, nullptr, nullptr) == ERROR_SUCCESS;
+    if (fresh && !runValueExists) SetAutostart(true);
+    SaveBoolSetting(L"AutostartOffered", true);
+}
+
 int LoadChargeLimit() {
     DWORD v = 0, sz = sizeof(v);
     RegGetValueW(HKEY_CURRENT_USER, kSettingsKey, L"ChargeLimitAlert", RRF_RT_REG_DWORD, nullptr, &v, &sz);

@@ -109,6 +109,7 @@ fluent::ThemePreset LoadUiTheme();
 void SaveUiTheme(fluent::ThemePreset preset);
 bool AutostartEnabled();
 void SetAutostart(bool on);
+void ApplyFirstRunAutostart();
 int LoadChargeLimit();
 settings_port::SettingsSnapshot BuildCurrentSettingsSnapshot();
 void ApplyImportedSettings(const settings_port::ParsedSettings& parsed);

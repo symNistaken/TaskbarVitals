@@ -6,6 +6,7 @@ Audio device switching with your own shortcuts, a fix for beeping Bluetooth spea
 - **Automatic microphone switching** (thanks to @CGhost1908): when your headset turns on, Windows switches the microphone to it, and back to a second microphone (such as a webcam or desk mic) when it turns off. Settings → General → Headset microphone.
 - **Playback and microphone shortcuts:** record any key combination (Ctrl or Alt with a key, or a function key alone). The playback shortcut moves from your default playback device through the other devices you pick, skipping disconnected ones; the microphone shortcut does the same for microphones. Apps set to the Windows default device, such as Discord on "Default", follow along.
 - **Show the new device when switching:** optional. Shows the name of the new playback device or microphone in a corner of the screen, like in-game alerts. Off by default.
+- **Start with Windows by default:** the portable version now turns on "Start with Windows" the first time it runs, as Setup already did. Users who already have settings, or who unticked the box in Setup, keep their choice.
 - **Keep speaker awake:** some Bluetooth speakers beep every few minutes while nothing plays. Turn this on in a speaker's device page and the app plays an inaudible sound to it, so it stays quiet. It pauses after 10 minutes without keyboard or mouse input, so the PC can still sleep.
 
 ### Fixes

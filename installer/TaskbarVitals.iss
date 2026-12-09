@@ -196,6 +196,8 @@ begin
       RegWriteStringValue(HKCU, RunKey, 'WirelessBattery', InstalledRunValue())
     else
       RemoveOwnAutostart();
+    { Tells the app the startup choice is made, so its first run leaves it as it is. }
+    RegWriteDWordValue(HKCU, 'Software\WirelessBattery', 'AutostartOffered', 1);
   end;
 end;
 
