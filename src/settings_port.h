@@ -108,6 +108,7 @@ struct SettingsSnapshot {
     int quietHours = 0;
     int eveningReminderHour = 0;
     int uiTheme = 0;
+    int taskbarText = 0;
     int playbackHotkey = 0;
     std::vector<int> systemOrder{ 0, 1, 2, 3, 4, 5, 6 };
 
@@ -197,6 +198,7 @@ struct SettingsPresence {
     bool quietHours = false;
     bool eveningReminderHour = false;
     bool uiTheme = false;
+    bool taskbarText = false;
     bool playbackHotkey = false;
     bool systemOrder = false;
 
@@ -352,6 +354,10 @@ inline bool ValidQuietHours(int v) {
 
 inline bool ValidUiTheme(int v) {
     return v >= 0 && v <= 3;
+}
+
+inline bool ValidTaskbarText(int v) {
+    return v >= 0 && v <= 2;
 }
 
 inline bool ValidPlaybackHotkey(int v) {
@@ -787,6 +793,7 @@ inline std::string SettingsToJson(const SettingsSnapshot& s) {
     lines.push_back("  \"QuietHours\": " + std::to_string(s.quietHours));
     lines.push_back("  \"EveningReminderHour\": " + std::to_string(s.eveningReminderHour));
     lines.push_back("  \"UiTheme\": " + std::to_string(s.uiTheme));
+    lines.push_back("  \"TaskbarTextColor\": " + std::to_string(s.taskbarText));
     lines.push_back("  \"PlaybackHotkey\": " + std::to_string(s.playbackHotkey));
     lines.push_back("  \"MicHotkey\": " + std::to_string(s.micHotkey));
 
@@ -935,6 +942,8 @@ inline bool ParseSettingsJson(const std::string& json, ParsedSettings& out) {
             acceptInt(val, detail::ValidEveningReminderHour, out.values.eveningReminderHour, out.has.eveningReminderHour);
         } else if (key == "UiTheme") {
             acceptInt(val, detail::ValidUiTheme, out.values.uiTheme, out.has.uiTheme);
+        } else if (key == "TaskbarTextColor") {
+            acceptInt(val, detail::ValidTaskbarText, out.values.taskbarText, out.has.taskbarText);
         } else if (key == "PlaybackHotkey") {
             acceptInt(val, detail::ValidPlaybackHotkey, out.values.playbackHotkey, out.has.playbackHotkey);
         } else if (key == "MicHotkey") {

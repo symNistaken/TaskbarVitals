@@ -75,6 +75,7 @@ void TestSettingsRoundTrip() {
     s.quietHours = 2;
     s.eveningReminderHour = 22;
     s.uiTheme = 1;
+    s.taskbarText = 2;
     s.playbackHotkey = 2;
     s.systemOrder = { 6, 5, 4, 3, 2, 1, 0 };
 
@@ -105,7 +106,7 @@ void TestSettingsRoundTrip() {
     assert(ParseSettingsJson(json, parsed));
     assert(parsed.ignoredUnknown == 0);
     assert(parsed.rejectedFields == 0);
-    assert(parsed.acceptedCount == 83);
+    assert(parsed.acceptedCount == 84);
 
     const auto& v = parsed.values;
     assert(v.taskbarWidget == s.taskbarWidget);
@@ -170,6 +171,7 @@ void TestSettingsRoundTrip() {
     assert(v.quietHours == s.quietHours);
     assert(v.eveningReminderHour == s.eveningReminderHour);
     assert(v.uiTheme == s.uiTheme);
+    assert(v.taskbarText == s.taskbarText);
     assert(v.playbackHotkey == s.playbackHotkey);
     assert(v.systemOrder == s.systemOrder);
     assert(v.widgetMonitor == s.widgetMonitor);
@@ -269,6 +271,7 @@ void TestFilteringAndValidation() {
     assert(!parsed.has.quietHours);
     assert(!parsed.has.eveningReminderHour);
     assert(!parsed.has.uiTheme);
+    assert(!parsed.has.taskbarText);
     assert(!parsed.has.systemOrder);
     assert(!parsed.has.widgetMonitor);
     assert(!parsed.has.language);

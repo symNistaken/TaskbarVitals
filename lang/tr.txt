@@ -574,3 +574,10 @@ Shows the name of the new playback device or microphone in a corner of the scree
 You already use this shortcut for the other switch. Choose another one. = Bu kısayolu zaten diğer geçiş için kullanıyorsun. Başka bir kısayol seç.
 Device no longer available = Cihaz artık yok
 {count} selected = {count} seçili
+
+# Taskbar text color
+Taskbar text color = Görev çubuğu yazı rengi
+Automatic (follows Windows) = Otomatik (Windows'u izler)
+White = Beyaz
+Black = Siyah
+Pick White or Black if the text is hard to read on a restyled or transparent taskbar = Görev çubuğu şeffafsa ya da başka bir programla değiştirildiyse ve yazı zor okunuyorsa Beyaz veya Siyah'ı seç

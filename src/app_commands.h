@@ -17,6 +17,7 @@ namespace app {
 void SetWidgetMonitor(const std::wstring& v);
 void SetMode(bool useWidget);
 void SetWidgetBackground(bool on);
+void SetTaskbarText(int mode);
 void SetKeepMouseLastKnown(bool on);
 void SetHideLastKnown(bool on);
 void SetTrayWhenEmpty(bool on);

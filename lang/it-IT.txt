@@ -582,3 +582,10 @@ Shows the name of the new playback device or microphone in a corner of the scree
 You already use this shortcut for the other switch. Choose another one. = Usi già questa scorciatoia per l'altro cambio. Scegline un'altra.
 Device no longer available = Dispositivo non più disponibile
 {count} selected = {count} selezionati
+
+# Taskbar text color
+Taskbar text color = Colore del testo della barra delle applicazioni
+Automatic (follows Windows) = Automatico (segue Windows)
+White = Bianco
+Black = Nero
+Pick White or Black if the text is hard to read on a restyled or transparent taskbar = Scegli Bianco o Nero se il testo è difficile da leggere su una barra delle applicazioni trasparente o modificata

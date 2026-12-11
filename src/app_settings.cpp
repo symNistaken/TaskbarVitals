@@ -546,6 +546,7 @@ settings_port::SettingsSnapshot BuildCurrentSettingsSnapshot() {
     s.quietHours = static_cast<int>(g_quietHours);
     s.eveningReminderHour = g_eveningReminderHour;
     s.uiTheme = static_cast<int>(g_uiTheme);
+    s.taskbarText = g_taskbarText;
     s.playbackHotkey = g_playbackHotkey;
     s.systemOrder = g_systemOrder;
 
@@ -636,6 +637,7 @@ void ApplyImportedSettings(const settings_port::ParsedSettings& parsed) {
     if (has.quietHours) SetQuietHours(quiet_hours::ClampMode(v.quietHours));
     if (has.eveningReminderHour) SetEveningReminderHour(v.eveningReminderHour);
     if (has.uiTheme) SetUiTheme(fluent::ClampThemePreset(v.uiTheme));
+    if (has.taskbarText) SetTaskbarText(v.taskbarText);
     if (has.playbackHotkey) {
         g_playbackHotkey = audio_shortcuts::Normalize(v.playbackHotkey);
         SaveIntSetting(L"PlaybackHotkey", g_playbackHotkey);
@@ -760,6 +762,7 @@ void ResetSettingsToDefaults() {
         parsed.has.quietHours = true;
         parsed.has.eveningReminderHour = true;
         parsed.has.uiTheme = true;
+        parsed.has.taskbarText = true;
         parsed.has.playbackHotkey = true;
         parsed.has.systemOrder = true;
         parsed.has.widgetMonitor = true;

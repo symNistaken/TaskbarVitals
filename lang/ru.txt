@@ -573,3 +573,10 @@ Shows the name of the new playback device or microphone in a corner of the scree
 You already use this shortcut for the other switch. Choose another one. = Это сочетание уже используется для другого переключения. Выберите другое.
 Device no longer available = Устройство больше недоступно
 {count} selected = Выбрано: {count}
+
+# Taskbar text color
+Taskbar text color = Цвет текста на панели задач
+Automatic (follows Windows) = Автоматически (как в Windows)
+White = Белый
+Black = Чёрный
+Pick White or Black if the text is hard to read on a restyled or transparent taskbar = Выберите белый или чёрный, если текст плохо читается на прозрачной или изменённой панели задач

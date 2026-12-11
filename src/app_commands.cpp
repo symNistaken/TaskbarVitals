@@ -643,6 +643,15 @@ void ApplyTaskbarPreset(int preset) {
     ApplyImportedSettings(parsed);
 }
 
+void SetTaskbarText(int mode) {
+    g_taskbarText = settings_port::detail::ValidTaskbarText(mode) ? mode : 0;
+    SaveIntSetting(L"TaskbarTextColor", g_taskbarText);
+    RedrawAll();
+    widget::SetLightTheme(TaskbarTextDark());
+    vitals_strip::SetLightTheme(TaskbarTextDark());
+    dashboard::RefreshSettings();
+}
+
 void SetUiTheme(fluent::ThemePreset preset) {
     g_uiTheme = preset;
     SaveUiTheme(preset);
@@ -1001,6 +1010,9 @@ void RunCommand(UINT cmd, const MenuModel& model) {
         case ID_POLL_LESS_FULLSCREEN: SetPollLessFullscreen(!g_pollLessFullscreen.load()); break;
         case ID_LOCAL_API_PIPE: SetLocalApiPipe(!g_localApiPipe); break;
         case ID_UI_THEME_GLASS_DARK: SetUiTheme(fluent::ThemePreset::GlassDark); break;
+        case ID_TASKBAR_TEXT_AUTO: SetTaskbarText(0); break;
+        case ID_TASKBAR_TEXT_WHITE: SetTaskbarText(1); break;
+        case ID_TASKBAR_TEXT_BLACK: SetTaskbarText(2); break;
         case ID_UI_THEME_FLUENT_DARK: SetUiTheme(fluent::ThemePreset::FluentDark); break;
         case ID_UI_THEME_FLUENT_LIGHT: SetUiTheme(fluent::ThemePreset::FluentLight); break;
         case ID_UI_THEME_FLUENT_SYSTEM: SetUiTheme(fluent::ThemePreset::FluentSystem); break;
@@ -1169,6 +1181,14 @@ std::wstring CurrentVerticalLabel() {
         case widget::VerticalPlace::Bottom:
             return T(L"Bottom of the taskbar (moves the taskbar icons up, Windows 11)");
         default: return T(L"Automatic (keeps clear of app icons)");
+    }
+}
+
+std::wstring TaskbarTextLabel(int mode) {
+    switch (mode) {
+        case 1:  return T(L"White");
+        case 2:  return T(L"Black");
+        default: return T(L"Automatic (follows Windows)");
     }
 }
 
@@ -1571,6 +1591,8 @@ void PanelBuild(panel::Model& out) {
     addToggle(app, ID_SYSTEM_COLORS, T(L"System colors (CPU blue, RAM purple, GPU green, ...)"), g_systemColors);
     addToggle(app, ID_WIDGET_BACKGROUND, T(L"Background behind taskbar text (for transparent taskbars)"),
               g_widgetBackground, !g_wantWidget);
+    addChoice(app, ID_POPUP_TASKBAR_TEXT, T(L"Taskbar text color"), TaskbarTextLabel(g_taskbarText), false, false, 0,
+              T(L"Pick White or Black if the text is hard to read on a restyled or transparent taskbar"));
 
     addHeader(app, T(L"Hover card"));
     addToggle(app, ID_HOVER_CARD, T(L"Show a card when the mouse rests on a device"), g_hoverCard, !g_wantWidget, false, true);
@@ -1947,6 +1969,13 @@ bool PanelBuildSubpage(UINT popupId, panel::SubpageModel& out) {
             addOpt(panel::OptionKind::Separator, L"", 0);
             addOpt(panel::OptionKind::Action, T(L"Add your own language..."), ID_LANG_ADD, false, false, false, L"",
                    0xE774);
+            return true;
+
+        case ID_POPUP_TASKBAR_TEXT:
+            out.title = T(L"Taskbar text color");
+            addOpt(panel::OptionKind::Radio, T(L"Automatic (follows Windows)"), ID_TASKBAR_TEXT_AUTO, g_taskbarText == 0);
+            addOpt(panel::OptionKind::Radio, T(L"White"), ID_TASKBAR_TEXT_WHITE, g_taskbarText == 1);
+            addOpt(panel::OptionKind::Radio, T(L"Black"), ID_TASKBAR_TEXT_BLACK, g_taskbarText == 2);
             return true;
 
         case ID_POPUP_UI_THEME:

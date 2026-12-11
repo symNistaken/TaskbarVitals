@@ -119,6 +119,7 @@ bool g_animateCharging = false;  // charging icons fill in a loop on the taskbar
 bool g_trayDeviceIcons = false;  // tray mode: device symbol + level bar instead of the number
 bool g_runtimeWidget = false;    // optionally show estimated remaining hours instead of % in taskbar widget
 std::wstring g_widgetMonitor = L"all";  // which taskbars show the widget: "all", "main" or one monitor id
+int g_taskbarText = 0;
 bool g_widgetBackground = false;  // draw a plate behind the taskbar text (transparent taskbar themes)
 bool g_stacked = false;      // icon above the percentage
 bool g_twoRows = false;      // compact 2-row grid layout on the taskbar
@@ -372,6 +373,10 @@ UINT StableId(const std::wstring& key) {
     return (h & 0x7FFFFFFF) | 0x100;
 }
 
+// Restyled taskbars (transparent themes, taskbar mods) can draw white text while Windows still reports a
+// light taskbar, so the user can pick the text color by hand.
+bool TaskbarTextDark() { return g_taskbarText == 2 || (g_taskbarText == 0 && g_lightTaskbar); }
+
 bool ReadLightTaskbar() {
     DWORD v = 0, sz = sizeof(v);
     if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
@@ -538,7 +543,7 @@ HICON RenderIcon(const std::wstring& text, int barPct, Rgb textColor, Rgb barCol
     for (int y = S - barH; y < S; y++)
         for (int x = 0; x < S; x++) {
             if (x < fill) put(x, y, barColor, 255);
-            else put(x, y, g_lightTaskbar ? Rgb{ 0, 0, 0 } : Rgb{ 255, 255, 255 }, 70);
+            else put(x, y, TaskbarTextDark() ? Rgb{ 0, 0, 0 } : Rgb{ 255, 255, 255 }, 70);
         }
 
     SelectObject(dc, oldBmp);
@@ -560,7 +565,7 @@ HICON RenderIcon(const std::wstring& text, int barPct, Rgb textColor, Rgb barCol
     return icon;
 }
 
-Rgb Foreground() { return g_lightTaskbar ? Rgb{ 0, 0, 0 } : Rgb{ 255, 255, 255 }; }
+Rgb Foreground() { return TaskbarTextDark() ? Rgb{ 0, 0, 0 } : Rgb{ 255, 255, 255 }; }
 
 Accent AccentFor(const DeviceStatus& s) { return g_brandColors ? BrandOf(s) : Accent::None; }
 
@@ -586,7 +591,7 @@ COLORREF AccentColorRef(Accent a, bool light) {
 // glyph != 0: the device's symbol with the level as the bar, instead of the number (option).
 HICON IconFor(int pct, bool charging, bool dim, Accent accent, wchar_t glyph = 0) {
     Rgb fg = Foreground();
-    BrandColor bc = AccentColor(accent, g_lightTaskbar);
+    BrandColor bc = AccentColor(accent, TaskbarTextDark());
     Rgb bar = charging        ? Rgb{ 0, 170, 255 }
             : pct <= LOW_BATTERY ? Rgb{ 232, 32, 48 }
             : pct <= 30       ? Rgb{ 255, 150, 0 }
@@ -611,7 +616,7 @@ void ApplyEntry(TrayEntry& e) {
     // Fully charged on power: the normal green bar instead of the blue charging one.
     bool charging = s.connected && !s.asleep && s.charging && !s.full && shown < 100;
     Accent accent = AccentFor(s);
-    std::wstring sig = std::to_wstring(shown) + (charging ? L"c" : L"") + (dim ? L"d" : L"") + (g_lightTaskbar ? L"l" : L"k") +
+    std::wstring sig = std::to_wstring(shown) + (charging ? L"c" : L"") + (dim ? L"d" : L"") + (TaskbarTextDark() ? L"l" : L"k") +
                        L"a" + std::to_wstring((int)accent) + (s.connected ? L"|on" : L"|off") +
                        (g_trayDeviceIcons ? L"|g" + std::to_wstring((int)s.kind) + (s.via == L"Bluetooth" ? L"b" : L"") : L"");
     if (sig != e.iconSig || !e.icon) {
@@ -857,11 +862,11 @@ void UpdateSystemTrayIcons() {
         Accent ac = SystemAccentFor(item);
         std::wstring sig = text + L"|" + std::to_wstring(barPct) + L"|" + std::to_wstring(heat) + L"|" +
                            std::to_wstring((int)ac) + (charging ? L"|c" : L"|d") + (low ? L"l" : L"") +
-                           (g_lightTaskbar ? L"|l" : L"|k");
+                           (TaskbarTextDark() ? L"|l" : L"|k");
         if (sig != slot.sig || !slot.icon) {
             if (slot.icon) DestroyIcon(slot.icon);
             Rgb tc = heat >= 2 || low ? Rgb{ 240, 50, 60 } : heat == 1 ? Rgb{ 255, 160, 40 } : Foreground();
-            BrandColor bc = AccentColor(ac, g_lightTaskbar);
+            BrandColor bc = AccentColor(ac, TaskbarTextDark());
             Rgb bar = heat >= 2 || low ? Rgb{ 232, 32, 48 }
                     : heat == 1 ? Rgb{ 255, 150, 0 }
                     : charging ? Rgb{ 72, 160, 255 }
@@ -1303,7 +1308,7 @@ void BuildStripItems(bool includeTrends, std::vector<WidgetItem>& items, std::ws
 
 dashboard::PreviewState BuildPreviewState() {
     dashboard::PreviewState st;
-    st.light = g_lightTaskbar;
+    st.light = TaskbarTextDark();
     st.customIcons = g_customIcons;
     st.ringStyle = g_ringStyle;
     st.twoRows = g_twoRows;
@@ -1358,7 +1363,7 @@ void UpdateWidget() {
 void SyncVitalsStrip() {
     bool want = SplitStrips(), alive = vitals_strip::Alive();
     if (want && !alive) {
-        vitals_strip::Create(g_inst, g_hwnd, WM_WIDGET_CLICK, g_lightTaskbar);
+        vitals_strip::Create(g_inst, g_hwnd, WM_WIDGET_CLICK, TaskbarTextDark());
         ApplyStripOptions();
         UpdateWidget();
     } else if (!want && alive) {
@@ -1512,7 +1517,7 @@ void Reconcile() {
     bool emptyToTray = g_wantWidget && g_trayWhenEmpty && NothingShown();
     bool wasAlive = widget::Alive();
     bool alive = g_wantWidget && !emptyToTray && wasAlive;
-    if (g_wantWidget && !emptyToTray && !alive) alive = widget::Create(g_inst, g_hwnd, WM_WIDGET_CLICK, g_lightTaskbar);
+    if (g_wantWidget && !emptyToTray && !alive) alive = widget::Create(g_inst, g_hwnd, WM_WIDGET_CLICK, TaskbarTextDark());
     if (!g_wantWidget || emptyToTray) widget::Destroy();
     bool useWidget = alive || emptyToTray;
     bool changed = useWidget != g_useWidget || emptyToTray != g_emptyToTray;
@@ -2164,7 +2169,7 @@ LRESULT CALLBACK WndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
         case WM_SETTINGCHANGE:
             if (lp && !lstrcmpW((LPCWSTR)lp, L"ImmersiveColorSet")) {
                 bool light = ReadLightTaskbar();
-                if (light != g_lightTaskbar) { g_lightTaskbar = light; ApplyMenuTheme(light); RedrawAll(); widget::SetLightTheme(light); vitals_strip::SetLightTheme(light); dashboard::RefreshSettings(); }
+                if (light != g_lightTaskbar) { g_lightTaskbar = light; ApplyMenuTheme(light); RedrawAll(); widget::SetLightTheme(TaskbarTextDark()); vitals_strip::SetLightTheme(TaskbarTextDark()); dashboard::RefreshSettings(); }
                 dashboard::RefreshTheme();
             }
             return 0;
@@ -2488,6 +2493,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmdLine, int) {
     g_trayDeviceIcons = LoadBoolSetting(L"TrayDeviceIcons", false);
     g_animateCharging = LoadBoolSetting(L"AnimateCharging", false);
     g_widgetBackground = LoadWidgetBackground();
+    g_taskbarText = LoadIntSetting(L"TaskbarTextColor", 0);
+    if (!settings_port::detail::ValidTaskbarText(g_taskbarText)) g_taskbarText = 0;
     g_brandColors = LoadBrandColors();
     g_stacked = LoadStacked();
     g_twoRows = LoadBoolSetting(L"TwoRowsLayout", false);

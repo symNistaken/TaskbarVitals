@@ -574,3 +574,10 @@ Shows the name of the new playback device or microphone in a corner of the scree
 You already use this shortcut for the other switch. Choose another one. = אתה כבר משתמש בקיצור הזה למעבר השני. בחר קיצור אחר.
 Device no longer available = ההתקן כבר לא זמין
 {count} selected = {count} נבחרו
+
+# Taskbar text color
+Taskbar text color = צבע הטקסט בשורת המשימות
+Automatic (follows Windows) = אוטומטי (לפי Windows)
+White = לבן
+Black = שחור
+Pick White or Black if the text is hard to read on a restyled or transparent taskbar = בחר לבן או שחור אם קשה לקרוא את הטקסט בשורת משימות שקופה או מותאמת

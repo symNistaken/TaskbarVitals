@@ -582,3 +582,10 @@ Shows the name of the new playback device or microphone in a corner of the scree
 You already use this shortcut for the other switch. Choose another one. = คุณใช้ทางลัดนี้กับการสลับอีกแบบอยู่แล้ว โปรดเลือกทางลัดอื่น
 Device no longer available = อุปกรณ์ไม่พร้อมใช้งานแล้ว
 {count} selected = เลือกแล้ว {count}
+
+# Taskbar text color
+Taskbar text color = สีข้อความบนแถบงาน
+Automatic (follows Windows) = อัตโนมัติ (ตาม Windows)
+White = ขาว
+Black = ดำ
+Pick White or Black if the text is hard to read on a restyled or transparent taskbar = เลือกขาวหรือดำ หากอ่านข้อความยากบนแถบงานแบบโปร่งใสหรือที่ถูกปรับแต่ง

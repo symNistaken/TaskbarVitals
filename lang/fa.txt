@@ -583,3 +583,10 @@ Shows the name of the new playback device or microphone in a corner of the scree
 You already use this shortcut for the other switch. Choose another one. = این میان‌بر را برای جابه‌جایی دیگر استفاده می‌کنید. میان‌بر دیگری انتخاب کنید.
 Device no longer available = دستگاه دیگر در دسترس نیست
 {count} selected = {count} انتخاب‌شده
+
+# Taskbar text color
+Taskbar text color = رنگ متن نوار وظیفه
+Automatic (follows Windows) = خودکار (پیرو Windows)
+White = سفید
+Black = سیاه
+Pick White or Black if the text is hard to read on a restyled or transparent taskbar = اگر متن روی نوار وظیفه شفاف یا تغییریافته به‌سختی خوانده می‌شود، سفید یا سیاه را انتخاب کنید

@@ -581,3 +581,10 @@ Shows the name of the new playback device or microphone in a corner of the scree
 You already use this shortcut for the other switch. Choose another one. = Du använder redan det här kortkommandot för det andra bytet. Välj ett annat.
 Device no longer available = Enheten är inte längre tillgänglig
 {count} selected = {count} valda
+
+# Taskbar text color
+Taskbar text color = Textfärg i aktivitetsfältet
+Automatic (follows Windows) = Automatiskt (följer Windows)
+White = Vit
+Black = Svart
+Pick White or Black if the text is hard to read on a restyled or transparent taskbar = Välj Vit eller Svart om texten är svår att läsa på ett genomskinligt eller ändrat aktivitetsfält

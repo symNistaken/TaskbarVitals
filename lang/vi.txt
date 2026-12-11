@@ -586,3 +586,10 @@ Shows the name of the new playback device or microphone in a corner of the scree
 You already use this shortcut for the other switch. Choose another one. = Bạn đã dùng phím tắt này cho lần chuyển kia. Hãy chọn phím tắt khác.
 Device no longer available = Thiết bị không còn khả dụng
 {count} selected = Đã chọn {count}
+
+# Taskbar text color
+Taskbar text color = Màu chữ trên thanh tác vụ
+Automatic (follows Windows) = Tự động (theo Windows)
+White = Trắng
+Black = Đen
+Pick White or Black if the text is hard to read on a restyled or transparent taskbar = Chọn Trắng hoặc Đen nếu chữ khó đọc trên thanh tác vụ trong suốt hoặc đã được tùy biến

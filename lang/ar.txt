@@ -574,3 +574,10 @@ Shows the name of the new playback device or microphone in a corner of the scree
 You already use this shortcut for the other switch. Choose another one. = أنت تستخدم هذا الاختصار بالفعل للتبديل الآخر. اختر اختصارًا آخر.
 Device no longer available = الجهاز لم يعد متاحًا
 {count} selected = {count} محدد
+
+# Taskbar text color
+Taskbar text color = لون نص شريط المهام
+Automatic (follows Windows) = تلقائي (يتبع Windows)
+White = أبيض
+Black = أسود
+Pick White or Black if the text is hard to read on a restyled or transparent taskbar = اختر الأبيض أو الأسود إذا كان النص صعب القراءة على شريط مهام شفاف أو معدّل

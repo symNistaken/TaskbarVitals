@@ -573,3 +573,10 @@ Shows the name of the new playback device or microphone in a corner of the scree
 You already use this shortcut for the other switch. Choose another one. = Vous utilisez déjà ce raccourci pour l'autre changement. Choisissez-en un autre.
 Device no longer available = Périphérique plus disponible
 {count} selected = {count} sélectionné(s)
+
+# Taskbar text color
+Taskbar text color = Couleur du texte de la barre des tâches
+Automatic (follows Windows) = Automatique (suit Windows)
+White = Blanc
+Black = Noir
+Pick White or Black if the text is hard to read on a restyled or transparent taskbar = Choisissez Blanc ou Noir si le texte est difficile à lire sur une barre des tâches transparente ou modifiée

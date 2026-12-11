@@ -140,6 +140,8 @@ extern bool g_trayDeviceIcons;
 extern bool g_runtimeWidget;
 extern std::wstring g_widgetMonitor;
 extern bool g_widgetBackground;
+extern int g_taskbarText;  // 0: follow Windows, 1: white, 2: black
+bool TaskbarTextDark();   // dark text and icons on the taskbar (widget, vitals strip, tray icons)
 extern bool g_stacked;
 extern bool g_twoRows;
 extern bool g_customIcons;

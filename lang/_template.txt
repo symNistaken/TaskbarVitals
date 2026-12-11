@@ -591,3 +591,10 @@ Shows the name of the new playback device or microphone in a corner of the scree
 You already use this shortcut for the other switch. Choose another one. = 
 Device no longer available = 
 {count} selected = 
+
+# Taskbar text color
+Taskbar text color = 
+Automatic (follows Windows) = 
+White = 
+Black = 
+Pick White or Black if the text is hard to read on a restyled or transparent taskbar = 

@@ -573,3 +573,10 @@ Shows the name of the new playback device or microphone in a corner of the scree
 You already use this shortcut for the other switch. Choose another one. = このショートカットはもう一方の切り替えで使用中です。別のものを選んでください。
 Device no longer available = デバイスはもう利用できません
 {count} selected = {count} 件選択
+
+# Taskbar text color
+Taskbar text color = タスクバーの文字色
+Automatic (follows Windows) = 自動 (Windows に合わせる)
+White = 白
+Black = 黒
+Pick White or Black if the text is hard to read on a restyled or transparent taskbar = 透明化や外観変更したタスクバーで文字が読みにくい場合は、白または黒を選んでください

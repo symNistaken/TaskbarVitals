@@ -582,3 +582,10 @@ Shows the name of the new playback device or microphone in a corner of the scree
 You already use this shortcut for the other switch. Choose another one. = Ezt a billentyűparancsot már a másik váltáshoz használod. Válassz másikat.
 Device no longer available = Az eszköz már nem érhető el
 {count} selected = {count} kiválasztva
+
+# Taskbar text color
+Taskbar text color = Tálca szövegszíne
+Automatic (follows Windows) = Automatikus (a Windowst követi)
+White = Fehér
+Black = Fekete
+Pick White or Black if the text is hard to read on a restyled or transparent taskbar = Válaszd a Fehéret vagy a Feketét, ha a szöveg nehezen olvasható egy átlátszó vagy átalakított tálcán

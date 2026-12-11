@@ -582,3 +582,10 @@ Shows the name of the new playback device or microphone in a corner of the scree
 You already use this shortcut for the other switch. Choose another one. = 此快速鍵已用於另一個切換。請選擇其他快速鍵。
 Device no longer available = 裝置已無法使用
 {count} selected = 已選 {count} 個
+
+# Taskbar text color
+Taskbar text color = 工作列文字顏色
+Automatic (follows Windows) = 自動 (跟隨 Windows)
+White = 白色
+Black = 黑色
+Pick White or Black if the text is hard to read on a restyled or transparent taskbar = 如果在透明或經過美化的工作列上文字難以閱讀，請選擇白色或黑色
