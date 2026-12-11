@@ -20,6 +20,6 @@ AppsAndFeaturesEntries:
 Installers:
 - Architecture: x64
   InstallerUrl: https://github.com/symNistaken/TaskbarVitals/releases/download/v2.3.1/TaskbarVitals-Setup-2.3.1.exe
-  InstallerSha256: 71CC4CC3ACA9F32F0A37F794D407FC47CABAEDAF6698620DBF18CACC8214DD17
+  InstallerSha256: FDC3D49F2EA48D143714ED5E5D1D7B84200D45AF6960595B68580F890BF0400D
 ManifestType: installer
 ManifestVersion: 1.6.0
