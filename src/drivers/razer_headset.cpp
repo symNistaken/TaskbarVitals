@@ -13,8 +13,9 @@
 // The Barracuda X reply header, voltage and percentage were confirmed on its 2.4 GHz receiver.
 // Request from https://github.com/openrazer/openrazer/issues/1280#issuecomment-1094116217.
 // Reply and power states documented in https://github.com/HeyOkay/HaloBattery/blob/main/providers/blackshark2020.py.
-// Nari Essential, receiver 1532:051E, is tried with the same query (same era, vendor interface 3); not yet
-// confirmed on a real receiver.
+// Nari Essential, receiver 1532:051E, answers the same query (same era, vendor interface 3), confirmed by a
+// user in December 2026. Its percent byte moves in steps, so its level comes from the voltage
+// (razer_nari_battery.h).
 //
 // BlackShark V2 Pro (2023), HyperSpeed dongle 1532:0555, vendor collection (usage page FF00).
 // 64-byte output report 02, "PA" envelope: [02][80][8+len][00 00]['P']['A'][08][00][type][cmd][flag][len].
@@ -47,6 +48,7 @@
 #include "drivers.h"
 #include "../audio_activity.h"
 #include "../refresh_policy.h"
+#include "razer_nari_battery.h"
 
 #include <algorithm>
 #include <iterator>
@@ -251,7 +253,9 @@ void PollRazerAvneraHeadset(PollContext& ctx, USHORT pid, const wchar_t* name, c
             if (s.connected) {
                 s.charging = r[11] == 0x09;
                 // A BlackShark receiver can jump to 80% as soon as charging starts, even from 10%.
-                if (!s.charging && r[14] <= 100) s.percent = r[14];
+                // The Nari Essential reports its percent only in steps; its voltage gives the exact level.
+                if (!s.charging && r[14] <= 100)
+                    s.percent = pid == 0x051E ? razer_nari::PercentFromMillivolts(s.millivolts) : r[14];
             }
             ctx.Add(s, vid, pid);
             return;

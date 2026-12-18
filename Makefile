@@ -73,6 +73,8 @@ test: test-update-core test-update-win test-update-signature
 	./build/alert_rules_test.exe
 	$(CXX) -std=c++17 -O2 -Wall -Wextra tests/refresh_policy_test.cpp -o build/refresh_policy_test.exe
 	./build/refresh_policy_test.exe
+	$(CXX) -std=c++17 -O2 -Wall -Wextra tests/razer_nari_battery_test.cpp -o build/razer_nari_battery_test.exe
+	./build/razer_nari_battery_test.exe
 	$(CXX) -std=c++17 -O2 -Wall -Wextra tests/speaker_keepalive_test.cpp -o build/speaker_keepalive_test.exe
 	./build/speaker_keepalive_test.exe
 	$(CXX) -std=c++17 -O2 -Wall -Wextra tests/audio_shortcuts_test.cpp -o build/audio_shortcuts_test.exe
