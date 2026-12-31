@@ -1,10 +1,44 @@
 #include "../src/battery_intelligence.h"
+#include "../src/battery_health.h"
+#include <windows.h>
 #include <cassert>
 #include <cstdio>
 #include <cmath>
+#include <fstream>
+#include <iterator>
+#include <string>
+
+// Points the module at an empty scratch folder, so the test never touches the user's own history files.
+static std::wstring UseScratchDataFolder() {
+    wchar_t temp[MAX_PATH] = {};
+    const DWORD n = GetTempPathW(MAX_PATH, temp);
+    assert(n > 0 && n < MAX_PATH);
+    const std::wstring root = std::wstring(temp) + L"battery_intelligence_test_" + std::to_wstring(GetCurrentProcessId());
+    CreateDirectoryW(root.c_str(), nullptr);
+    const std::wstring data = root + L"\\WirelessBattery";
+    CreateDirectoryW(data.c_str(), nullptr);
+    assert(GetFileAttributesW(data.c_str()) != INVALID_FILE_ATTRIBUTES);
+    assert(SetEnvironmentVariableW(L"LOCALAPPDATA", root.c_str()));
+    for (const wchar_t* name : { L"battery_health.tsv", L"battery_capacity.tsv", L"charging_history.tsv" })
+        DeleteFileW((data + L"\\" + name).c_str());
+    return data;
+}
+
+static void RemoveScratchDataFolder(const std::wstring& data) {
+    for (const wchar_t* name : { L"battery_health.tsv", L"battery_capacity.tsv", L"charging_history.tsv" })
+        DeleteFileW((data + L"\\" + name).c_str());
+    RemoveDirectoryW(data.c_str());
+    RemoveDirectoryW(data.substr(0, data.rfind(L'\\')).c_str());
+}
+
+static std::string ReadAll(const std::wstring& path) {
+    std::ifstream in(path.c_str(), std::ios::binary);
+    return std::string(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
+}
 
 int main() {
     using namespace battery_intelligence;
+    const std::wstring dataFolder = UseScratchDataFolder();
     const int64_t now = 1795000000;
     const std::wstring mouseKey = L"mouse:test1";
     const std::wstring mouseName = L"Gaming Mouse";
@@ -160,7 +194,7 @@ int main() {
         assert(history[0].startPercent == 20);
         assert(history[0].endPercent == 100);
         assert(history[0].completed == true);
-        ClearChargingHistory(mouseKey);
+        ClearDeviceRecords(mouseKey);
         assert(GetChargingHistory(mouseKey).empty());
     }
 
@@ -201,6 +235,76 @@ int main() {
         assert(compAll.size() == 3);
     }
 
+    // 13. Saving capacity readings leaves the 365-day wear history of battery_history.cpp untouched,
+    //     and the readings themselves survive a restart
+    {
+        battery_history::HealthStore wear;
+        wear.dailies.push_back({ mouseKey, now / battery_history::kSecondsPerDay, 40, 90, 12, false });
+        wear.cycles.push_back({ mouseKey, now - 100 * battery_history::kSecondsPerDay, 38.0 });
+        const std::string wearBytes = wear.Serialize();
+        assert(!wearBytes.empty());
+        const std::wstring wearFile = dataFolder + L"\\battery_health.tsv";
+        {
+            std::ofstream out(wearFile.c_str(), std::ios::binary);
+            out << wearBytes;
+        }
+
+        DeviceStatus pad;
+        pad.key = L"xinput:test";
+        pad.connected = true;
+        pad.hasCapacity = true;
+        pad.designCapacityMwh = 1000;
+        pad.fullChargeCapacityMwh = 920;
+
+        Initialize(false);
+        ObserveDevice(pad, now);
+        Shutdown();
+        assert(ReadAll(wearFile) == wearBytes);
+
+        Initialize(false);
+        pad.hasCapacity = false;
+        const auto health = GetBatteryHealth(pad.key, pad);
+        assert(health.supported);
+        assert(health.healthPercent == 92);
+        assert(health.history.size() == 1);
+    }
+
+    // 14. Clearing a device removes its charging sessions and capacity readings, on disk too,
+    //     and leaves the other devices alone
+    {
+        DeviceStatus pad;
+        pad.connected = true;
+        pad.hasCapacity = true;
+        pad.designCapacityMwh = 1000;
+        pad.fullChargeCapacityMwh = 920;
+        pad.percent = 50;
+        for (const wchar_t* key : { L"xinput:clear", L"xinput:keep" }) {
+            pad.key = key;
+            pad.charging = true;
+            ObserveDevice(pad, now);
+            pad.charging = false;
+            ObserveDevice(pad, now + 3600);
+            pad.charging = true;
+            ObserveDevice(pad, now + 7200);  // a charge still running when the user clears
+        }
+
+        ClearDeviceRecords(L"xinput:clear");
+        Initialize(false);  // reload from disk
+
+        DeviceStatus offline;
+        assert(GetChargingHistory(L"xinput:clear").empty());
+        assert(!GetBatteryHealth(L"xinput:clear", offline).supported);
+        assert(GetChargingHistory(L"xinput:keep").size() == 1);
+        assert(GetBatteryHealth(L"xinput:keep", offline).supported);
+
+        // The running charge must not come back with its start from before the clear.
+        pad.key = L"xinput:clear";
+        pad.charging = false;
+        ObserveDevice(pad, now + 10800);
+        assert(GetChargingHistory(L"xinput:clear").empty());
+    }
+
+    RemoveScratchDataFolder(dataFolder);
     std::puts("Battery Intelligence unit tests passed");
     return 0;
 }

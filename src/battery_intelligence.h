@@ -99,7 +99,8 @@ BatteryHealthResult GetBatteryHealth(const std::wstring& deviceKey,
 std::vector<ChargingSession> GetChargingHistory(const std::wstring& deviceKey);
 std::vector<ChargingSession> GetAllChargingHistory();
 void RecordChargingSession(const ChargingSession& session);
-void ClearChargingHistory(const std::wstring& deviceKey);
+// Removes the device's charging sessions and capacity readings.
+void ClearDeviceRecords(const std::wstring& deviceKey);
 
 // Device battery consumption comparisons
 std::vector<DeviceConsumptionEntry> CompareConsumption(

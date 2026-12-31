@@ -24,13 +24,14 @@ std::wstring ChargingHistoryPath() {
     return folder + L"\\charging_history.tsv";
 }
 
+// Not battery_health.tsv: battery_history.cpp keeps the 365-day wear history there, in another format.
 std::wstring BatteryHealthPath() {
     wchar_t appdata[MAX_PATH] = {};
     DWORD n = GetEnvironmentVariableW(L"LOCALAPPDATA", appdata, MAX_PATH);
     if (!n || n >= MAX_PATH) return {};
     std::wstring folder = std::wstring(appdata) + L"\\WirelessBattery";
     CreateDirectoryW(folder.c_str(), nullptr);
-    return folder + L"\\battery_health.tsv";
+    return folder + L"\\battery_capacity.tsv";
 }
 
 // Active in-progress charging session tracking
@@ -583,11 +584,14 @@ void RecordChargingSession(const ChargingSession& s) {
     ReleaseSRWLockExclusive(&g_lock);
 }
 
-void ClearChargingHistory(const std::wstring& deviceKey) {
+void ClearDeviceRecords(const std::wstring& deviceKey) {
     AcquireSRWLockExclusive(&g_lock);
     g_chargingSessions.erase(std::remove_if(g_chargingSessions.begin(), g_chargingSessions.end(),
         [&](const ChargingSession& s) { return s.deviceKey == deviceKey; }), g_chargingSessions.end());
+    g_activeCharges.erase(deviceKey);
+    g_healthHistory.erase(deviceKey);
     SaveChargingHistoryDisk();
+    SaveHealthDisk();
     ReleaseSRWLockExclusive(&g_lock);
 }
 
