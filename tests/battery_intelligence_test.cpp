@@ -194,7 +194,7 @@ int main() {
         assert(history[0].startPercent == 20);
         assert(history[0].endPercent == 100);
         assert(history[0].completed == true);
-        ClearChargingHistory(mouseKey);
+        ClearDeviceRecords(mouseKey);
         assert(GetChargingHistory(mouseKey).empty());
     }
 
@@ -267,6 +267,41 @@ int main() {
         assert(health.supported);
         assert(health.healthPercent == 92);
         assert(health.history.size() == 1);
+    }
+
+    // 14. Clearing a device removes its charging sessions and capacity readings, on disk too,
+    //     and leaves the other devices alone
+    {
+        DeviceStatus pad;
+        pad.connected = true;
+        pad.hasCapacity = true;
+        pad.designCapacityMwh = 1000;
+        pad.fullChargeCapacityMwh = 920;
+        pad.percent = 50;
+        for (const wchar_t* key : { L"xinput:clear", L"xinput:keep" }) {
+            pad.key = key;
+            pad.charging = true;
+            ObserveDevice(pad, now);
+            pad.charging = false;
+            ObserveDevice(pad, now + 3600);
+            pad.charging = true;
+            ObserveDevice(pad, now + 7200);  // a charge still running when the user clears
+        }
+
+        ClearDeviceRecords(L"xinput:clear");
+        Initialize(false);  // reload from disk
+
+        DeviceStatus offline;
+        assert(GetChargingHistory(L"xinput:clear").empty());
+        assert(!GetBatteryHealth(L"xinput:clear", offline).supported);
+        assert(GetChargingHistory(L"xinput:keep").size() == 1);
+        assert(GetBatteryHealth(L"xinput:keep", offline).supported);
+
+        // The running charge must not come back with its start from before the clear.
+        pad.key = L"xinput:clear";
+        pad.charging = false;
+        ObserveDevice(pad, now + 10800);
+        assert(GetChargingHistory(L"xinput:clear").empty());
     }
 
     RemoveScratchDataFolder(dataFolder);

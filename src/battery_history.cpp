@@ -1,5 +1,6 @@
 #include "battery_history.h"
 #include "battery_health.h"
+#include "battery_intelligence.h"
 #include "demo_history.h"
 #include "file_dialog.h"
 #include "history_model.h"
@@ -650,21 +651,7 @@ LRESULT CALLBACK ViewProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
                     ExportHistoryCsv(w);
                     return 0;
                 case kClear:
-                    if (!g_demo && MessageBoxW(w, T(L"Clear battery history for this device?"),
-                                               T(L"Battery history"), MB_YESNO | MB_ICONQUESTION) == IDYES) {
-                        Store before = g_store;
-                        HealthStore healthBefore = g_health;
-                        g_store.Clear(g_key);
-                        g_health.Clear(g_key);
-                        const bool ok = Rewrite() && (g_healthFile.empty() || RewriteHealth());
-                        if (!ok) {
-                            g_store = std::move(before);
-                            g_health = std::move(healthBefore);
-                            Rewrite();
-                            MessageBoxW(w, T(L"Could not save history changes."),
-                                        T(L"Battery history"), MB_OK | MB_ICONWARNING);
-                        }
-                    }
+                    ClearDeviceHistory(w, g_key);
                     break;
                 default: return 0;
             }
@@ -842,6 +829,7 @@ bool ClearDeviceHistory(HWND owner, const std::wstring& key) {
                     T(L"Battery history"), MB_OK | MB_ICONWARNING);
         return false;
     }
+    battery_intelligence::ClearDeviceRecords(key);
     if (g_view && key == g_key) InvalidateRect(g_view, nullptr, TRUE);
     return true;
 }

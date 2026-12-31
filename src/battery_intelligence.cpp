@@ -584,11 +584,14 @@ void RecordChargingSession(const ChargingSession& s) {
     ReleaseSRWLockExclusive(&g_lock);
 }
 
-void ClearChargingHistory(const std::wstring& deviceKey) {
+void ClearDeviceRecords(const std::wstring& deviceKey) {
     AcquireSRWLockExclusive(&g_lock);
     g_chargingSessions.erase(std::remove_if(g_chargingSessions.begin(), g_chargingSessions.end(),
         [&](const ChargingSession& s) { return s.deviceKey == deviceKey; }), g_chargingSessions.end());
+    g_activeCharges.erase(deviceKey);
+    g_healthHistory.erase(deviceKey);
     SaveChargingHistoryDisk();
+    SaveHealthDisk();
     ReleaseSRWLockExclusive(&g_lock);
 }
 
