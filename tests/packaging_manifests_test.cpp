@@ -104,7 +104,7 @@ void TestWingetManifests() {
     assert(ExtractYamlValue(verYaml, "PackageVersion:") == "2.3.1");
     assert(ExtractYamlValue(verYaml, "DefaultLocale:") == "en-US");
     assert(ExtractYamlValue(verYaml, "ManifestType:") == "version");
-    assert(ExtractYamlValue(verYaml, "ManifestVersion:") == "1.6.0");
+    assert(ExtractYamlValue(verYaml, "ManifestVersion:") == "1.28.0");
 
     assert(ExtractYamlValue(instYaml, "PackageIdentifier:") == "symNistaken.TaskbarVitals");
     assert(ExtractYamlValue(instYaml, "PackageVersion:") == "2.3.1");
@@ -112,7 +112,7 @@ void TestWingetManifests() {
     assert(ExtractYamlValue(instYaml, "Scope:") == "user");
     assert(ExtractYamlValue(instYaml, "UpgradeBehavior:") == "install");
     assert(ExtractYamlValue(instYaml, "ManifestType:") == "installer");
-    assert(ExtractYamlValue(instYaml, "ManifestVersion:") == "1.6.0");
+    assert(ExtractYamlValue(instYaml, "ManifestVersion:") == "1.28.0");
     assert(ExtractYamlValue(instYaml, "  ProductCode:") == expectedProductCode);
     assert(ExtractYamlValue(instYaml, "  InstallerUrl:") ==
            "https://github.com/symNistaken/TaskbarVitals/releases/download/v2.3.1/TaskbarVitals-Setup-2.3.1.exe");
@@ -124,8 +124,9 @@ void TestWingetManifests() {
     assert(ExtractYamlValue(locYaml, "Publisher:") == "symNistaken");
     assert(ExtractYamlValue(locYaml, "PackageName:") == "Taskbar Vitals");
     assert(ExtractYamlValue(locYaml, "License:") == "GPL-3.0-or-later");
+    assert(ExtractYamlValue(locYaml, "PrivacyUrl:") == "https://symnistaken.github.io/TaskbarVitals/privacy.html");
     assert(ExtractYamlValue(locYaml, "ManifestType:") == "defaultLocale");
-    assert(ExtractYamlValue(locYaml, "ManifestVersion:") == "1.6.0");
+    assert(ExtractYamlValue(locYaml, "ManifestVersion:") == "1.28.0");
 }
 
 void TestHelperScriptAndDocs() {
