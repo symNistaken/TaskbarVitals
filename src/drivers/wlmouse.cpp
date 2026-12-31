@@ -13,8 +13,14 @@
 //   No checksum. The receiver answers for the mouse; a silent receiver means the mouse is asleep or off.
 // From github.com/djnawara/mouse-gauge (verified on a Beast X 8K through its A883 receiver) and
 // github.com/Waturus/HaloBattery (providers/wlmouse.py; A880 receiver confirmed on hardware).
-// Not handled: A887 / A888 (Beast X 4K / original Beast X). The sources disagree on their protocol
-// (an output report 04 query, or a different CRC framing) and one reports they never answer this query.
+// The original Beast X / Beast X 4K (A887 receiver, A888 cable) never answers that query. It has a 64-byte
+// channel on FF1C:0092 instead:
+//   request [04][crc lo][crc hi][1A][00 ...], reply [04][crc lo][crc hi][1A][00 00 00 00][battery%][charging].
+//   The checksum is CRC-16/MODBUS over bytes 3..31. The cable answers only a request without one, and leaves
+//   it 00 00 in its reply; the receiver takes both.
+// From github.com/ferloom/Wireless-Device-Battery-Monitor (pull 1252, GPL-3.0, verified on an A887 and an
+// A888). The checksum also matches the vendor app frames recorded by github.com/rrroyal/wlmouse-beastx, and
+// github.com/mee7ya/wlmouse-cli reads the same byte. Not tested by us on hardware.
 #include "drivers.h"
 
 #include <algorithm>
@@ -68,9 +74,73 @@ Reply Query(HidDev& d, int& pct, bool& charging) {
     return Reply::None;
 }
 
+constexpr USHORT kBeastXReceiver = 0xA887, kBeastXCable = 0xA888;
+
+USHORT Crc16Modbus(const BYTE* p, size_t n) {
+    USHORT crc = 0xFFFF;
+    while (n--) {
+        crc ^= *p++;
+        for (int i = 0; i < 8; i++) crc = (USHORT)((crc & 1) ? (crc >> 1) ^ 0xA001 : crc >> 1);
+    }
+    return crc;
+}
+
+bool QueryBeastX(HidDev& d, bool withCrc, int& pct, bool& charging) {
+    std::vector<BYTE> req(64, 0);
+    req[0] = 0x04;
+    req[3] = 0x1A;
+    if (withCrc) {
+        USHORT crc = Crc16Modbus(&req[3], 29);
+        req[1] = (BYTE)crc;
+        req[2] = (BYTE)(crc >> 8);
+    }
+    d.Flush();
+    if (!d.Write(req)) return false;
+    const ULONGLONG end = GetTickCount64() + 350;
+    std::vector<BYTE> r;
+    for (;;) {
+        int left = (int)((LONGLONG)end - (LONGLONG)GetTickCount64());
+        if (left <= 0 || d.Read(r, left) < 0) return false;
+        if (r.size() < 32 || r[0] != 0x04 || r[3] != 0x1A) continue;
+        USHORT crc = (USHORT)(r[1] | (r[2] << 8));
+        if (crc != 0 && crc != Crc16Modbus(&r[3], 29)) continue;
+        if (r[8] < 1 || r[8] > 100) continue;  // 0: our own request echoed back
+        pct = r[8];
+        charging = r[9] != 0;
+        return true;
+    }
+}
+
+void PollBeastX(PollContext& ctx) {
+    const std::wstring key = L"wlmouse:" + Hex4(kBeastXReceiver);  // one entry for the mouse on either connection
+    for (USHORT pid : { kBeastXCable, kBeastXReceiver }) {  // the cable wins when both are connected
+        if (ctx.IsClaimed(kVid, pid)) continue;
+        for (const HidColl* c : ctx.Find(kVid, pid, [](const HidColl& c) {
+                 return c.page() == 0xFF1C && c.usage() == 0x0092 && c.inLen() == 64 && c.outLen() == 64;
+             })) {
+            HidDev d;
+            if (!d.Open(*c)) continue;
+            DeviceStatus s;
+            if (!QueryBeastX(d, false, s.percent, s.charging) && !QueryBeastX(d, true, s.percent, s.charging)) continue;
+            s.key = key;
+            s.name = L"WLMouse Beast X";
+            s.kind = DeviceKind::Mouse;
+            s.via = pid == kBeastXCable ? L"USB cable" : L"2.4 GHz receiver";
+            s.graceSec = 1800;  // a sleeping mouse leaves the receiver silent
+            ctx.Add(s, kVid, pid);
+            ctx.Claim(kVid, kBeastXReceiver);
+            break;
+        }
+    }
+    // Silent but read before: only asleep, so keep it out of the "No battery info" list. A receiver that never
+    // answered stays unclaimed, so its owner can still request support.
+    if (ctx.SeenBefore(key)) ctx.Claim(kVid, kBeastXReceiver);
+}
+
 }  // namespace
 
 void PollWlmouse(PollContext& ctx) {
+    PollBeastX(ctx);
     for (const Model& m : kModels) {
         if (ctx.IsClaimed(kVid, m.pid)) continue;
         auto colls = ctx.Find(kVid, m.pid, [](const HidColl& c) { return c.page() == 0xFFFF && c.featLen() >= 65; });

@@ -964,13 +964,15 @@
   {
     "vendor": "WLMouse",
     "category": "mice",
-    "models": "YING Magnesium (36A7:A874 8K, tested), Beast X 8K / Mini / Pro / MAX / V2 (36A7:A856), Sword X 8K, Beast G (36A7:A860/A861 untested; excludes Beast X 4K)",
-    "protocol": "Vendor feature report 0x83 (YING uses Glorious protocol)",
+    "models": "YING Magnesium (36A7:A874 8K, tested), Beast X 8K / Mini / Pro / MAX / V2 (36A7:A856), Sword X 8K, Beast G (36A7:A860/A861 untested), original Beast X / Beast X 4K (36A7:A887/A888 untested)",
+    "protocol": "Vendor feature report 0x83 (YING uses Glorious protocol); original Beast X: 1A on FF1C:0092",
     "vidPids": [
       "36A7:A874",
       "36A7:A856",
       "36A7:A860",
-      "36A7:A861"
+      "36A7:A861",
+      "36A7:A887",
+      "36A7:A888"
     ],
     "tested": true
   },
