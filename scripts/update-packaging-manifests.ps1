@@ -41,24 +41,24 @@ $scoop.autoupdate.architecture.'64bit'.url = "https://github.com/$Repo/releases/
 $scoopJson = ($scoop | ConvertTo-Json -Depth 8).Replace("`r`n", "`n") + "`n"
 [System.IO.File]::WriteAllText($scoopPath, $scoopJson, $utf8NoBom)
 
-# 2. Write / update winget 1.6.0 manifests for $Version
+# 2. Write / update winget 1.28.0 manifests for $Version
 $wingetDir = Join-Path $root "installer\packaging\winget\manifests\s\symNistaken\TaskbarVitals\$Version"
 if (-not (Test-Path -LiteralPath $wingetDir)) {
     New-Item -ItemType Directory -Path $wingetDir -Force | Out-Null
 }
 
 $versionYaml = @"
-# yaml-language-server: `$schema=https://aka.ms/winget-manifest.version.1.6.0.schema.json
+# yaml-language-server: `$schema=https://aka.ms/winget-manifest.version.1.28.0.schema.json
 
 PackageIdentifier: symNistaken.TaskbarVitals
 PackageVersion: $Version
 DefaultLocale: en-US
 ManifestType: version
-ManifestVersion: 1.6.0
+ManifestVersion: 1.28.0
 "@.Replace("`r`n", "`n") + "`n"
 
 $installerYaml = @"
-# yaml-language-server: `$schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+# yaml-language-server: `$schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
 
 PackageIdentifier: symNistaken.TaskbarVitals
 PackageVersion: $Version
@@ -82,11 +82,11 @@ Installers:
   InstallerUrl: https://github.com/$Repo/releases/download/v$Version/$setupName
   InstallerSha256: $setupHashUpper
 ManifestType: installer
-ManifestVersion: 1.6.0
+ManifestVersion: 1.28.0
 "@.Replace("`r`n", "`n") + "`n"
 
 $localeYaml = @"
-# yaml-language-server: `$schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+# yaml-language-server: `$schema=https://aka.ms/winget-manifest.defaultLocale.1.28.0.schema.json
 
 PackageIdentifier: symNistaken.TaskbarVitals
 PackageVersion: $Version
@@ -94,6 +94,7 @@ PackageLocale: en-US
 Publisher: symNistaken
 PublisherUrl: https://github.com/$Repo
 PublisherSupportUrl: https://github.com/$Repo/issues
+PrivacyUrl: https://symnistaken.github.io/TaskbarVitals/privacy.html
 PackageName: Taskbar Vitals
 PackageUrl: https://github.com/$Repo
 License: GPL-3.0-or-later
@@ -107,7 +108,7 @@ Tags:
 - taskbar
 - telemetry
 ManifestType: defaultLocale
-ManifestVersion: 1.6.0
+ManifestVersion: 1.28.0
 "@.Replace("`r`n", "`n") + "`n"
 
 [System.IO.File]::WriteAllText((Join-Path $wingetDir 'symNistaken.TaskbarVitals.yaml'), $versionYaml, $utf8NoBom)
